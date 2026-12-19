@@ -111,6 +111,15 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .game-status{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.78rem;font-weight:800;margin-top:.45rem}
 .game-date{color:var(--dim);font-weight:600;white-space:nowrap}
 .final{color:var(--red)} .kick{color:var(--dim);font-weight:600}
+/* Live games: a slowly flashing LIVE badge where "Final" sits on finished
+   games (under the scores), and the header football beside the team in
+   possession. The flash is opacity-only and honors reduced motion. */
+.live-badge{color:var(--red);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.live-badge{animation:live-flash 2s ease-in-out infinite}}
+@keyframes live-flash{0%,100%{opacity:1}50%{opacity:.3}}
+.live-detail{color:var(--red);white-space:nowrap}
+.possession{display:inline-flex;flex-shrink:0;line-height:0}
+.possession svg{width:1.4rem;height:auto}
 .empty{padding:3rem 1rem;text-align:center;color:var(--dim)}
 .forecast-top{margin-top:2.5rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.4rem 1rem 1rem;text-align:center}
 .forecast-top .cap{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
@@ -336,6 +345,7 @@ const STRINGS={
  endOfQuarter:{en:"End of {n} quarter",es:"Fin del cuarto {n}",de:"Ende des {n}. Viertels"},
  overtimeShort:{en:"OT",es:"TE",de:"OT"},
  live:{en:"Live",es:"En vivo",de:"Live"},
+ possession:{en:"Has possession",es:"Tiene la posesión",de:"In Ballbesitz"},
  upcoming:{en:"Upcoming",es:"Próximos",de:"Anstehend"},
  all:{en:"All",es:"Todos",de:"Alle"},
  allTeams:{en:"All teams",es:"Todos los equipos",de:"Alle Teams"},
@@ -914,14 +924,23 @@ function broadcastHtml(broadcast){
 }
 
 /* ---- shared pieces ---- */
+/* The same football as the header brand (it reuses that gradient), shown
+   beside the team in possession during a live game. */
+function footballIcon(){
+  return `<span class="possession" role="img" aria-label="${esc(t("possession"))}" title="${esc(t("possession"))}"><svg viewBox="0 16 64 32" aria-hidden="true" focusable="false"><path d="M3 32Q32 7 61 32Q32 57 3 32Z" fill="url(#brand-ball)" stroke="#e9dcc6" stroke-width="1.6"/><ellipse cx="25" cy="23" rx="14" ry="5.5" fill="#ffffff" opacity=".18" transform="rotate(-14 25 23)"/><path d="M21 27.5h22" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M24.5 24v7M29 24v7M33.5 24v7M38 24v7M42.5 24v7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg></span>`;
+}
 function gameCard(g){
   const isSB = g.venueName==="SoFi Stadium" && g.status==="scheduled" && new Date(g.date).getMonth()===1;
   const side=s=>`<div class="side">${logo(s.abbr,30)}
-    <span class="nm${g.status==="final"&&!s.winner?" loser":""}">${esc(s.name)}</span>
+    <span class="nm${g.status==="final"&&!s.winner?" loser":""}">${esc(s.name)}</span>${g.status==="inprogress"&&g.possession===s.abbr?footballIcon():""}
     <span class="rec">${esc(s.record)}</span>
     <span class="score">${s.score==null?"":s.score}</span></div>`;
+  /* Live games read LIVE (slowly flashing) where a finished game reads
+     Final, with the quarter/clock beside it; a stray "Final" detail from
+     the feed never shows while the game is still in progress. */
+  const liveDetail=/final/i.test(g.statusDetail||"")?"":statusDetailLabel(g.statusDetail);
   const status = g.status==="final" ? `<span class="final">${esc(t("final"))}</span>`
-    : g.status==="inprogress" ? `<span class="final">● ${esc(statusDetailLabel(g.statusDetail))}</span>`
+    : g.status==="inprogress" ? `<span><span class="live-badge">● ${esc(t("live"))}</span>${liveDetail?` <span class="live-detail">${esc(liveDetail)}</span>`:""}</span>`
     : `<span class="kick">${esc(t("kickoffAt",{time:kickoff(g.date)}))}</span>`;
   return `<article class="card${isSB?" gold":""}">
     <div class="game-meta"><span class="venue">${esc(g.venueName)}</span><span>${esc(g.venueCity)}</span>
@@ -1941,7 +1960,13 @@ function mapGame(ev,prevById){
   const weather=(ev.weather&&ev.weather.temperature!=null&&ev.weather.displayValue)
     ?{temp:Math.round(ev.weather.temperature),condition:ev.weather.displayValue}
     :(prev?prev.weather:null);
-  return {id:String(ev.id),date:ev.date,status,statusDetail:type.shortDetail||type.detail||"",
+  /* Who has the ball: ESPN's situation.possession is the possessing team's
+     id, matching a competitor id. Only meaningful while the game is live. */
+  const possId=comp.situation&&comp.situation.possession;
+  const possTeam=status==="inprogress"&&possId!=null
+    ?competitors.find(c=>String(c.id)===String(possId)):null;
+  const possession=possTeam&&possTeam.team?possTeam.team.abbreviation:null;
+  return {id:String(ev.id),date:ev.date,status,statusDetail:type.shortDetail||type.detail||"",possession,
     venueName:venue.fullName||"",venueCity:[addr.city,addr.state].filter(Boolean).join(", "),
     broadcast:broadcasts.join(" / "),weather,home:mapSide(home,status),away:mapSide(away,status)};
 }
