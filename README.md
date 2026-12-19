@@ -1,4 +1,4 @@
-NFL Companion
+<B>NFL Companion<B>
 
 A fan companion for the NFL season: weekly schedule and scores with game-day weather, division standings and the playoff picture, a tap-to-advance playoff bracket that reseeds by the NFL rulebook, all 32 teams and their stadiums, player and team stat leaders, and Monte Carlo predictions for the playoffs and Super Bowl LXI. Includes a plain-English guide to the NFL rulebook.
 
