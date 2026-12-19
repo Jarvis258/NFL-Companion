@@ -74,6 +74,23 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .net-sep{color:var(--dim)}
 .net-badge{height:1.18em;width:auto;flex-shrink:0;vertical-align:-.24em;border-radius:3px}
 .date-h .net-badge{height:1.05em}
+/* ---- Watch: region picker + international options ---- */
+.region-picker{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.9rem 0 .4rem}
+.region-picker .rp-label{font-family:Archivo,sans-serif;font-weight:800;font-size:.95rem;margin-right:.15rem}
+.watch-intro{max-width:46rem}
+.watch-opts{display:grid;gap:.75rem;margin:.9rem 0 .4rem}
+@media(min-width:640px){.watch-opts{grid-template-columns:1fr 1fr}}
+.watch-opt{display:flex;flex-direction:column;gap:.45rem}
+.watch-opt-head{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:1.3rem}
+.watch-opt-head .net-badge{height:1.25em}
+.watch-opt .wo-name{font-family:Archivo,sans-serif;font-size:1.02rem;font-weight:900;line-height:1.2}
+.watch-tag{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  border-radius:999px;padding:.22rem .6rem;white-space:nowrap;border:1px solid var(--border);color:var(--dim)}
+.watch-tag.free{color:#137a3a;border-color:#137a3a}
+.watch-tag.every{color:var(--gold);border-color:var(--gold);background:var(--gold-bg)}
+@media(prefers-color-scheme:dark){.watch-tag.free{color:#4cc38a;border-color:#4cc38a}}
+.watch-opt p{margin:0;font-size:.92rem;line-height:1.55;color:var(--dim)}
+.watch-opt p strong{color:var(--text)}
 .side{display:flex;align-items:center;gap:.6rem;margin-top:.55rem}
 .side .nm{font-family:Archivo,sans-serif;font-size:1rem;font-weight:800}
 .side .nm.loser{font-weight:600;color:var(--dim)}
@@ -256,7 +273,7 @@ const TABS = ["Games","Divisions","Bracket","Teams","Venues","Watch","Stats","Fo
 const TAB_LABELS = {Bracket:"Playoff Bracket"};
 const POSTSEASON = {wildCard:"Jan 16–18, 2027",divisional:"Jan 23–24, 2027",conference:"Jan 31, 2027",superBowl:"Sun, Feb 14, 2027 · SoFi Stadium, Inglewood, CA"};
 const state = {tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"ALL",
-  confFilter:"ALL", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:""};
+  confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:""};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const logo = (abbr,size) => `<img class="logo" src="assets/logos/${esc(String(abbr).toLowerCase())}.png" alt="" width="${size||28}" height="${size||28}" loading="lazy" onerror="this.style.visibility='hidden'">`;
@@ -357,6 +374,8 @@ function netBadge(name){
     `<rect width="${vb.split(" ")[2]}" height="16" rx="3" fill="${bg}"/>${extra||""}`+
     `<text x="${vb.split(" ")[2]/2}" y="12" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" `+
     `font-size="${size||10.5}" font-weight="900" font-style="italic" letter-spacing=".4" fill="${fill}">${txt}</text>`);
+  if(key.startsWith("fox sports"))
+    return word("0 0 64 16","#0a1e46","FOX SPORTS","#fff",8.5);
   if(key==="fox"||key.startsWith("fox "))
     return word("0 0 34 16","#0a1e46","FOX","#fff",11);
   if(key==="cbs"||key.startsWith("cbs "))
@@ -403,6 +422,71 @@ function netBadge(name){
   if(key.includes("youtube"))
     return svg("0 0 24 16",`<rect x="1" y="2" width="22" height="12" rx="3.5" fill="#ff0033"/>
       <path d="M10 5.2v5.6l5-2.8Z" fill="#fff"/>`);
+  /* International broadcasters (Watch tab region guide), same wordmark style. */
+  if(key.includes("dazn")||key.includes("game pass"))
+    return word("0 0 44 16","#0c1618","DAZN","#fff",10.5);
+  if(key.startsWith("sky sports"))
+    return word("0 0 64 16","#5e2b97","sky sports","#fff",9);
+  if(key.startsWith("sky sport"))
+    return word("0 0 58 16","#5e2b97","sky sport","#fff",9);
+  if(key==="now")
+    return word("0 0 38 16","#111","NOW","#fff",10);
+  if(key==="5"||key.startsWith("channel 5")||key.startsWith("5action"))
+    return svg("0 0 20 16",`<rect width="20" height="16" rx="3" fill="#111"/>
+      <text x="10" y="12.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="12" font-weight="900" fill="#fff">5</text>`);
+  if(key.startsWith("virgin"))
+    return word("0 0 66 16","#e10a0a","Virgin Media","#fff",8);
+  if(key==="tsn"||key.startsWith("tsn "))
+    return word("0 0 36 16","#e31837","TSN","#fff",11);
+  if(key==="ctv"||key.startsWith("ctv"))
+    return svg("0 0 38 16",`<rect width="38" height="16" rx="3" fill="#fff"/>
+      <text x="19" y="12" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="11" font-weight="900"><tspan fill="#e31837">C</tspan><tspan fill="#0057a8">T</tspan><tspan fill="#00a651">V</tspan></text>`);
+  if(key==="rds"||key.startsWith("rds"))
+    return word("0 0 36 16","#0057a8","RDS","#fff",11);
+  if(key.includes("crave"))
+    return word("0 0 44 16","#111","crave","#fff",10);
+  if(key.includes("tudn"))
+    return word("0 0 46 16","#8e2a7a","TUDN","#fff",10.5);
+  if(key.includes("vix"))
+    return word("0 0 34 16","#6c2bd9","ViX","#fff",10.5);
+  if(key.startsWith("canal"))
+    return word("0 0 54 16","#e87722",esc(name),"#fff",8.5);
+  if(key.startsWith("rtl")){
+    const plus=key.includes("+");
+    return svg(`0 0 ${plus?52:43} 16`,`<rect width="15" height="16" rx="3" fill="#e2001a"/><rect x="14" width="15" height="16" fill="#0057a8"/>
+      <rect x="28" width="15" height="16" ${plus?"":'rx="3"'} fill="#ffcc00"/>${plus?'<rect x="42" width="10" height="16" rx="3" fill="#111"/>':""}
+      <text x="7.5" y="12" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="10" font-weight="900" fill="#fff">R</text>
+      <text x="21.5" y="12" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="10" font-weight="900" fill="#fff">T</text>
+      <text x="35.5" y="12" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="10" font-weight="900" fill="#111">L</text>
+      ${plus?'<text x="47" y="12" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="10" font-weight="900" fill="#fff">+</text>':""}`);
+  }
+  if(key.includes("nitro"))
+    return word("0 0 46 16","#111","NITRO","#ffcc00",9.5);
+  if(key.includes("7plus")||key.includes("7 plus"))
+    return svg("0 0 48 16",`<rect width="48" height="16" rx="3" fill="#fff"/>
+      <text x="11" y="12.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="12" font-weight="900" fill="#e31837">7</text>
+      <text x="30" y="11.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="9" font-weight="800" fill="#111">plus</text>`);
+  if(key==="seven"||key.startsWith("7mate")||key.startsWith("channel 7"))
+    return svg("0 0 20 16",`<rect width="20" height="16" rx="3" fill="#e31837"/>
+      <text x="10" y="12.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="12" font-weight="900" fill="#fff">7</text>`);
+  if(key.includes("kayo"))
+    return word("0 0 44 16","#111","kayo","#00dc82",10.5);
+  if(key.includes("foxtel"))
+    return word("0 0 50 16","#f26522","Foxtel","#fff",9.5);
+  if(key.includes("tvnz"))
+    return word("0 0 52 16","#0057a8","TVNZ+","#fff",9.5);
+  if(key.includes("sportv"))
+    return word("0 0 50 16","#009444","sportv","#fff",10);
+  if(key.includes("globoplay"))
+    return word("0 0 64 16","#fb0234","globoplay","#fff",8.5);
+  if(key.startsWith("ge tv")||key==="ge")
+    return word("0 0 42 16","#06aa48","ge tv","#fff",10);
+  if(key.includes("bein"))
+    return word("0 0 56 16","#5c2d91","beIN SPORTS","#fff",7.5);
+  if(key.includes("quipe"))
+    return word("0 0 56 16","#d6002a","L'Équipe","#fff",8.5);
+  if(key.includes("cuatro"))
+    return word("0 0 50 16","#d6002a","cuatro","#fff",9.5);
   /* Unknown network: neutral initials badge, full name stays beside it. */
   const initials=String(name||"?").replace(/[^A-Za-z0-9+ ]/g,"").split(" ").filter(Boolean)
     .map(w=>w[0]).join("").slice(0,3).toUpperCase()||"?";
@@ -1067,19 +1151,113 @@ function venuesView(){
   return h;
 }
 
-/* ---- Watch ---- */
+/* ---- Watch ----
+   Region picker: the United States keeps the by-network guide below; every
+   other region gets its own how-to-watch cards with broadcaster logo badges.
+   Rights checked against DAZN/NFL and broadcaster listings for the 2026
+   season (Dec 2026); they can change, and prices vary by country, so the
+   guide names services and coverage rather than quoting prices. Game cards
+   keep their US network badges everywhere — outside the US that badge is
+   the American broadcaster, shown for reference. */
+const WATCH_REGIONS=[
+ {id:"us",label:"United States"},
+ {id:"ca",label:"Canada",
+  intro:"Bell Media has the TV rights and DAZN has every game — Canada is the one country where NFL Game Pass comes inside a regular DAZN subscription.",
+  options:[
+   [["DAZN"],"NFL Game Pass on DAZN","every","<strong>Every game</strong> — preseason, regular season, playoffs and Super Bowl LXI, live or on demand, plus NFL RedZone and NFL Network. Included with a DAZN Canada subscription; no separate Game Pass to buy."],
+   [["TSN"],"TSN","paid","Every primetime window nationally — Thursday, Sunday and Monday night football — plus extra Sunday afternoon games, the playoffs and the Super Bowl. TSN Premium adds NFL RedZone and an extra Sunday game."],
+   [["CTV"],"CTV / CTV2","free","Sunday afternoon games free over the air or on basic cable — which game you get depends on your local CTV station — plus the playoffs and Super Bowl."],
+   [["RDS"],"RDS","paid","The French-language home of the season: Sunday and primetime games in French, through the playoffs and Super Bowl."]]},
+ {id:"uk",label:"UK & Ireland",
+  intro:"Sky Sports carries most of the season, two Sunday games are free every week, and NFL Game Pass on DAZN has everything else.",
+  options:[
+   [["Sky Sports"],"Sky Sports","paid","More than half of all games live — first-pick Sunday games, every Thursday, Sunday and Monday night game, NFL RedZone, Thanksgiving, every playoff game and Super Bowl LXI, on Sky Sports NFL and Sky Sports+."],
+   [["NOW"],"NOW","paid","The same Sky Sports channels streamed with a NOW Sports membership — no long Sky contract needed."],
+   [["5"],"5 & 5Action","free","Two live Sunday games free every week in the UK (early game on 5Action, late game on 5), plus the European international games, playoff games and the Super Bowl. Streams free on 5."],
+   [["Virgin Media"],"Virgin Media","free","In Ireland, free Sunday night games on Virgin Media Television and Virgin Media Play, plus playoff games and the Super Bowl."],
+   [["DAZN"],"NFL Game Pass on DAZN","every","<strong>Every game</strong> live or on demand, plus RedZone and NFL Network — the only way to follow one team every week. Note: two Sunday games a week are shown on a 24-hour delay in the UK."]]},
+ {id:"mx",label:"Mexico",
+  intro:"Mexico splits the season across ESPN, Fox Sports and Televisa, with every game on NFL Game Pass — Spanish commentary throughout.",
+  options:[
+   [["DAZN"],"NFL Game Pass on DAZN","every","<strong>Every game</strong> live or on demand, plus NFL RedZone and NFL Network, with Spanish commentary on every game."],
+   [["ESPN","Disney+"],"ESPN on Disney+","paid","Sunday Night Football, Monday Night Football, the playoffs and the Super Bowl. ESPN's channels stream in Disney+ Premium (Star+ has merged into Disney+)."],
+   [["Fox Sports"],"Fox Sports","paid","Thursday Night Football, Sunday games, Thanksgiving and postseason action."],
+   [["Canal 5","Canal 9","TUDN","ViX"],"Canal 5 / Canal 9 · TUDN · ViX","free","Selected games free to air: Sunday coverage on Canal 9, postseason on Canal 5, and selected games streaming on ViX."],
+   [["Netflix"],"Netflix","paid","The special-event games — Thanksgiving and Christmas Day — stream on Netflix in Mexico."]]},
+ {id:"latam",label:"Latin America",
+  intro:"Across Spanish-speaking Latin America the season lives on ESPN (streaming in Disney+) and NFL Game Pass, with Spanish commentary. Brazil has its own split, below.",
+  options:[
+   [["DAZN"],"NFL Game Pass on DAZN","every","<strong>Every game</strong> live or on demand in 200+ countries, plus NFL RedZone and NFL Network, with Spanish (and Portuguese) commentary on every game."],
+   [["ESPN","Disney+"],"ESPN on Disney+","paid","Sunday and Monday night football, NFL RedZone, the playoffs and the Super Bowl in Spanish. ESPN streams in Disney+ Premium — Star+ has merged into Disney+."],
+   [["Fox Sports"],"Fox Sports","paid","In several countries Fox Sports carries Thursday night and Sunday games; check your local listings, as the split varies by country."],
+   [["sportv","Globoplay"],"sportv / Globoplay — Brazil","paid","Thursday and Sunday night games plus a Sunday afternoon game, playoff games and the Super Bowl, in Portuguese; RedZone streams on Globoplay."],
+   [["ge tv"],"ge tv — Brazil","free","One Sunday afternoon game free every week on YouTube and ge.globo, plus playoff games and the Super Bowl. Brazil's ESPN games stream on Disney+."]]},
+ {id:"de",label:"Germany",
+  intro:"Since the 2026 season RTL and Sky Sport share the German-language rights in Germany, Austria and Switzerland — with free games every Sunday.",
+  options:[
+   [["RTL","NITRO"],"RTL & NITRO","free","Two live Sunday games free to air, the Thursday, Sunday and Monday night games, every European international game and the Super Bowl. NITRO carries the German conference show on selected weeks."],
+   [["RTL+"],"RTL+","paid","Streams the RTL games live, plus one extra Sunday game each week only on RTL+."],
+   [["Sky Sport"],"Sky Sport","paid","Most games each week on the Sky Sport NFL channel, the German-language Sunday conference and NFL RedZone."],
+   [["DAZN"],"NFL Game Pass on DAZN","every","<strong>Every game</strong> live or on demand, plus RedZone and NFL Network — the only way to see your team every week. Sold as a standalone pass; no regular DAZN subscription needed."]]},
+ {id:"au",label:"Australia",
+  intro:"Free games every week on Seven, a bigger slate on ESPN, and every game on NFL Game Pass. New Zealand is similar — free games on TVNZ+, ESPN on Disney+, every game on Game Pass.",
+  options:[
+   [["7plus","Seven"],"Seven & 7plus","free","Three to four live games free every week — Thursday night and Sunday games — plus the playoffs and Super Bowl LXI, free to air and streaming on 7plus."],
+   [["ESPN","Disney+"],"ESPN on Disney+","paid","Six or more live games a week including every primetime window, NFL RedZone, every playoff game and the Super Bowl."],
+   [["Kayo"],"Kayo Sports","paid","ESPN and ESPN2 are in every Kayo plan, so Kayo carries the same NFL games as ESPN — also on Foxtel's sport pack."],
+   [["TVNZ+"],"TVNZ+ — New Zealand","free","Free games every week on TVNZ+ and DUKE, with the Super Bowl on TVNZ 1."],
+   [["DAZN"],"NFL Game Pass on DAZN","every","<strong>Every game</strong> live or on demand, plus NFL Network — the only way to follow one team every week."]]},
+ {id:"world",label:"Rest of world",
+  intro:"Wherever you are outside the United States and China, NFL Game Pass on DAZN is the one service with every game — and many countries also have a local broadcaster with free or selected games.",
+  options:[
+   [["DAZN"],"NFL Game Pass on DAZN","every","<strong>Every game</strong> — regular season, playoffs and Super Bowl LXI — live or on demand in more than 200 countries, plus NFL RedZone and NFL Network. Commentary in English, Spanish, Portuguese and French on every game, with German on many games."],
+   [["beIN SPORTS","L'Équipe","cuatro"],"Local TV in some countries","free","Examples for 2026: France has games on beIN SPORTS with free games on L'Équipe; Spain has DAZN with free games on Cuatro and Be Mad. Check your local listings — the split varies by country."],
+   [["Netflix"],"Netflix","paid","Special-event games such as Christmas Day stream on Netflix in many markets; availability varies by country."]]}
+];
+function regionPicker(activeId){
+  return `<div class="region-picker" role="group" aria-label="I'm watching from">
+    <span class="rp-label" id="rp-label">I'm watching from</span>
+    ${WATCH_REGIONS.map(r=>`<button class="chip${r.id===activeId?" on":""}" data-region="${r.id}"
+      aria-pressed="${r.id===activeId}" aria-describedby="rp-label">${esc(r.label)}</button>`).join("")}
+  </div>`;
+}
+function watchOption([badges,name,tag,desc]){
+  const tagLabel=tag==="every"?"Every game":tag==="free"?"Free":"Paid";
+  return `<section class="card watch-opt">
+    <div class="watch-opt-head">${badges.map(b=>netBadge(b)).join("")}
+      <span class="wo-name">${esc(name)}</span>
+      <span class="watch-tag ${tag}">${tagLabel}</span></div>
+    <p>${desc}</p></section>`;
+}
 function watchView(){
   const games=(DATA.weeks[currentWeekKey()]||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const byNet=new Map();
-  games.forEach(g=>{const k=g.broadcast||"TBA"; if(!byNet.has(k))byNet.set(k,[]); byNet.get(k).push(g);});
-  let h=pageHead("Watch",`${weekLabel()} broadcast guide`);
-  byNet.forEach((gs,net)=>{
-    h+=`<h2 class="date-h">${net==="TBA"?esc(net):broadcastHtml(net)}</h2><div class="grid2">${gs.map(gameCard).join("")}</div>`;
+  const region=WATCH_REGIONS.find(r=>r.id===state.watchRegion)||WATCH_REGIONS[0];
+  let h=pageHead("Watch",region.id==="us"?`${weekLabel()} broadcast guide`:`How to watch in ${region.label}`);
+  h+=regionPicker(region.id);
+  if(region.id==="us"){
+    const byNet=new Map();
+    games.forEach(g=>{const k=g.broadcast||"TBA"; if(!byNet.has(k))byNet.set(k,[]); byNet.get(k).push(g);});
+    byNet.forEach((gs,net)=>{
+      h+=`<h2 class="date-h">${net==="TBA"?esc(net):broadcastHtml(net)}</h2><div class="grid2">${gs.map(gameCard).join("")}</div>`;
+    });
+    h+=`<p class="note" style="margin-top:1.25rem">Kickoff times are shown in your local timezone. National windows:
+      Thursday night on ${broadcastHtml("Prime Video")}, Sunday afternoon on ${broadcastHtml("CBS")} and ${broadcastHtml("Fox")},
+      Sunday night on ${broadcastHtml("NBC")}, and Monday night on ${broadcastHtml("ESPN / ABC")} —
+      with Saturday games joining the slate late in the season. Watching from outside the US? Pick your region above.</p>`;
+    return h;
+  }
+  h+=`<p class="note watch-intro">${esc(region.intro)}</p>
+    <div class="watch-opts">${region.options.map(watchOption).join("")}</div>
+    <p class="note">Broadcast rights for the 2026 season, checked December 2026 — rights, blackouts and
+    packages can change, and prices vary by country, so confirm with the provider before you subscribe.
+    More detail: <a href="https://dazngroup.com/press-room/dazn-brings-fans-closer-to-every-moment-of-the-2026-nfl-season-with-nfl-game-pass/" target="_blank" rel="noopener">NFL Game Pass on DAZN</a>.</p>`;
+  const byDay=new Map();
+  games.forEach(g=>{const k=dateLabel(g.date); if(!byDay.has(k))byDay.set(k,[]); byDay.get(k).push(g);});
+  h+=`<h2 class="date-h">${weekLabel()} games — kickoff in your local time</h2>
+    <p class="note" style="margin-top:-.25rem">The network badge on each card is the US broadcaster, shown for reference.</p>`;
+  byDay.forEach((gs,day)=>{
+    h+=`<h3 class="date-h" style="font-size:1rem">${esc(day)}</h3><div class="grid2">${gs.map(gameCard).join("")}</div>`;
   });
-  h+=`<p class="note" style="margin-top:1.25rem">Kickoff times are shown in your local timezone. National windows:
-    Thursday night on ${broadcastHtml("Prime Video")}, Sunday afternoon on ${broadcastHtml("CBS")} and ${broadcastHtml("Fox")},
-    Sunday night on ${broadcastHtml("NBC")}, and Monday night on ${broadcastHtml("ESPN / ABC")} —
-    with Saturday games joining the slate late in the season.</p>`;
   return h;
 }
 
@@ -1412,6 +1590,11 @@ function bind(){
   document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{
     state.teamFilter=(state.teamFilter===b.dataset.team&&b.dataset.team!=="ALL")?"ALL":b.dataset.team; render();});
   document.querySelectorAll("[data-conf]").forEach(b=>b.onclick=()=>{state.confFilter=b.dataset.conf;render();});
+  document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{
+    state.watchRegion=b.dataset.region; render();
+    const sel=document.querySelector(`[data-region="${b.dataset.region}"]`);
+    if(sel) sel.focus({preventScroll:true});
+  });
   document.querySelectorAll("[data-team-games]").forEach(b=>b.onclick=()=>{
     state.teamFilter=b.dataset.teamGames; state.weekKey=currentWeekKey(); state.weekTouched=false; go("Games");});
   /* Bracket board: tap a team to advance them; HTML5 drag on desktop and
