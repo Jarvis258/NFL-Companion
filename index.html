@@ -146,6 +146,9 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .steps li::before{content:counter(step);flex-shrink:0;width:1.7rem;height:1.7rem;border-radius:999px;
   background:var(--pill-active-bg);color:var(--pill-active-text);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
 code{background:var(--surface-alt);border:1px solid var(--border);border-radius:.35rem;padding:.05rem .35rem;font-size:.88em}
+.tree{background:var(--surface-alt);border:1px solid var(--border);border-radius:.6rem;padding:.85rem 1rem;margin:.6rem 0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.65;overflow-x:auto;white-space:pre}
+.tree .dim{color:var(--dim)}
 footer{margin-top:3rem;border-top:1px solid var(--border);padding-top:1rem;text-align:center;font-size:.88rem;color:var(--dim);line-height:1.6}
 footer .credit{font-size:.82rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -573,10 +576,22 @@ function publishView(){
     <p>Everything here — scores, standings, stats, the forecast — is baked into <code>index.html</code>, with team logos
     and stadium photos in the <code>assets/</code> folder. That means it can live on GitHub Pages exactly like the
     World Cup companion it was reworked from. Data snapshot: <strong>${esc(updated)}</strong>.</p>
+    <p>The page loads its images from an <code>assets/</code> folder sitting next to it, so the repository root
+    needs to look exactly like this — <code>index.html</code> and <code>assets/</code> side by side:</p>
+    <div class="tree">index.html            <span class="dim">← the page itself (must be named exactly this)</span>
+assets/
+  logos/              <span class="dim">← 32 team logos, e.g. buf.png, kc.png, sf.png</span>
+  venues/             <span class="dim">← 29 stadium photos, e.g. 7065.jpg (SoFi Stadium)</span></div>
+    <p><code>index.html</code> references those files by relative path
+    (<code>assets/logos/buf.png</code>, <code>assets/venues/7065.jpg</code>), so keep the folder names lowercase
+    and don't nest <code>assets/</code> inside another folder — if the images show as broken, the folder is
+    almost always in the wrong place or missing from the repo.</p>
     <ol class="steps">
       <li><span>On GitHub, create a new <strong>public repository</strong> — for example <code>nfl-companion</code>.</span></li>
       <li><span>Upload <code>index.html</code> and the whole <code>assets/</code> folder to the repository root
-        (drag-and-drop on the repo's <em>Add file → Upload files</em> page works, or push with git).</span></li>
+        (drag-and-drop on the repo's <em>Add file → Upload files</em> page works, or push with git).
+        If the page file has any other name, rename it to <code>index.html</code> — GitHub Pages only serves
+        that exact name as the homepage.</span></li>
       <li><span>In the repo, open <strong>Settings → Pages</strong>, set the source to
         <em>Deploy from a branch</em>, choose <code>main</code> and <code>/ (root)</code>, and save.</span></li>
       <li><span>After a minute or two your site is live at
