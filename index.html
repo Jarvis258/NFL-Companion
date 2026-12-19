@@ -107,7 +107,7 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 /* ---- mirrored playoff bracket board (NFC left, AFC right, Super Bowl center) ---- */
 .bx-hint{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:.7rem 0 .6rem;font-size:.9rem;color:var(--dim)}
 .bx-hint strong{color:var(--text)}
-.bx-hint .bx-msg{color:var(--red);font-weight:700}
+.bx-hint .bx-msg{color:var(--text);font-weight:700}
 .bx{--bx-line:rgba(255,255,255,.22);--bx-dim:#9aa7bd;--bx-gold:#e3b341;
   background:radial-gradient(120% 90% at 50% 0%,#232f47 0%,#141b2a 55%,#0d1220 100%);
   border:1px solid #2a3550;border-radius:1.1rem;padding:1rem .8rem 1.1rem;color:#f2f5fb;
@@ -149,6 +149,8 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
   border-radius:.32rem;min-width:1.45rem;height:1.45rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .bx-team.mirror{flex-direction:row-reverse;text-align:right}
 .bx-team.selected{border-color:var(--bx-gold);outline:2px solid var(--bx-gold);outline-offset:1px}
+.bx-team.picked{border-color:var(--bx-gold);box-shadow:0 0 0 1px var(--bx-gold),0 2px 8px rgba(0,0,0,.35)}
+.bx-team.picked .seed{background:var(--bx-gold)}
 .bx-team.dragging{opacity:.45}
 .bx-slot{position:relative;width:100%}
 .bx-empty{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;min-height:2.55rem;
@@ -158,6 +160,7 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .bx-slot.drop-hover .bx-empty{background:rgba(227,179,65,.16);color:#fff}
 .bx-slot.drop-no .bx-empty,.bx-slot.drop-no .bx-team{border-color:#ff6b6b;outline:2px solid #ff6b6b;outline-offset:1px}
 .bx-slot.ready .bx-empty{border-color:rgba(227,179,65,.75);color:#e8d9ae}
+.bx-slot.target .bx-empty{border-color:var(--bx-gold);outline:2px solid var(--bx-gold);outline-offset:1px;background:rgba(227,179,65,.16);color:#fff}
 .bx-clear{position:absolute;top:-.45rem;right:-.35rem;z-index:2;width:1.25rem;height:1.25rem;min-height:0;
   border-radius:999px;background:#fff;color:#14181f;font-size:.8rem;font-weight:900;line-height:1;
   display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.45);padding:0}
@@ -247,7 +250,7 @@ const VENUE_PHOTOS = new Set(["3493","3622","3628","3673","3679","3687","3712","
 const TABS = ["Games","Divisions","Bracket","Teams","Venues","Watch","Stats","Forecast","Rulebook"];
 const POSTSEASON = {wildCard:"Jan 16–18, 2027",divisional:"Jan 23–24, 2027",conference:"Jan 31, 2027",superBowl:"Sun, Feb 14, 2027 · SoFi Stadium, Inglewood, CA"};
 const state = {tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"ALL",
-  confFilter:"ALL", bxSlots:{}, bxSelected:null, bxMsg:""};
+  confFilter:"ALL", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:""};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const logo = (abbr,size) => `<img class="logo" src="assets/logos/${esc(String(abbr).toLowerCase())}.png" alt="" width="${size||28}" height="${size||28}" loading="lazy" onerror="this.style.visibility='hidden'">`;
@@ -534,12 +537,15 @@ function divisionsView(){
 /* ---- Bracket: mirrored board, NFC left / AFC right / Super Bowl center.
    Wild Card teams sit on the outer edges; the Divisional, conference
    championship, Super Bowl and champion slots start open (the No. 1 seeds
-   pre-placed in the Divisional round off their bye). Drag a team chip into
-   an open slot, or tap a team then tap a slot, to simulate matchups.
-   A team only fits slots on its own conference's side (the champion slot
-   takes either); placing a team clears it from any other slot in the same
-   round, so a club can't play itself. Downstream copies stay, so a run to
-   the title reads down the board. ---- */
+   pre-placed in the Divisional round off their bye). Tapping a team
+   advances them into their next-round slot immediately — the opponent
+   can still be TBD — and Wild Card winners reseed provisionally as the
+   other winners are picked, settling once all three are in. Dragging a
+   chip into a slot (or tapping an open slot, then a team) still builds
+   custom matchups. A team only fits slots on its own conference's side
+   (the champion slot takes either); placing a team clears it from any
+   other slot in the same round, so a club can't play itself, and
+   replacing or clearing a team removes its now-broken downstream copies. ---- */
 const BX_SLOTS = {};
 ["NFC","AFC"].forEach(conf=>{
   BX_SLOTS[conf+"-div0a"]={conf,round:"div",match:conf+"-div0",label:"Divisional slot",aria:conf+" Divisional slot, opponent of the No. 1 seed"};
@@ -629,27 +635,194 @@ function bxSlotTeam(slotId){
   const conf=(teamByAbbr[abbr]||{}).conference||meta.conf;
   return bxSeedTeam(conf,abbr);
 }
-function bxPlace(slotId,abbr){
+const BX_ROUND_ORDER={div:0,champ:1,sb:2,champion:3};
+/* The slot a team advances into when tapped in slotId (null = already champion). */
+function bxNextSlot(slotId){
+  const meta=BX_SLOTS[slotId]; if(!meta) return null;
+  if(meta.round==="div") return meta.conf+"-champ"+(meta.match.endsWith("div0")?"0":"1");
+  if(meta.round==="champ") return "sb-"+meta.conf;
+  if(meta.round==="sb") return "champion";
+  return null;
+}
+const BX_NEXT_NAME={div:"the Divisional round",champ:"the conference championship",
+  sb:"the Super Bowl",champion:"the Super Bowl title"};
+/* Wild Card matchups by seed pair; a pick is keyed by the home seed. */
+const BX_WC_PAIRS=[[6,3],[5,4],[7,2]];
+function bxWcKey(conf,seed){
+  const pair=BX_WC_PAIRS.find(p=>p.includes(seed));
+  return pair?conf+"-wc"+pair[1]:null;
+}
+/* Remove abbr from every slot in a round after `round` (its path is broken). */
+function bxClearDownstream(abbr,round){
+  Object.keys(BX_SLOTS).forEach(id=>{
+    if(BX_ROUND_ORDER[BX_SLOTS[id].round]>BX_ROUND_ORDER[round]
+      &&bxSlotTeam(id)&&bxSlotTeam(id).abbr===abbr) state.bxSlots[id]=null;
+  });
+}
+function bxPlace(slotId,abbr,msg){
   const meta=BX_SLOTS[slotId], team=teamByAbbr[abbr];
   if(!meta||!team) return;
   if(meta.conf&&team.conference!==meta.conf){
     state.bxMsg=team.name+" plays in the "+team.conference+" — that slot is on the "+meta.conf+" side.";
     render(); return;
   }
+  const prev=bxSlotTeam(slotId);
   Object.keys(BX_SLOTS).forEach(id=>{
     if(id!==slotId&&BX_SLOTS[id].round===meta.round&&BX_SLOTS[id].conf===meta.conf
       &&bxSlotTeam(id)&&bxSlotTeam(id).abbr===abbr) state.bxSlots[id]=null;
   });
   state.bxSlots[slotId]=abbr;
-  state.bxSelected=null; state.bxMsg="";
+  if(meta.round==="div"){
+    /* Keep the Wild Card picks in step with manual Divisional placements. */
+    const seedTeam=bxSeedTeam(meta.conf,abbr);
+    const key=seedTeam&&seedTeam.seed>1?bxWcKey(meta.conf,seedTeam.seed):null;
+    if(key) state.bxWc[key]=abbr;
+    if(prev&&prev.abbr!==abbr){
+      const pk=bxWcKey(meta.conf,prev.seed);
+      if(pk&&state.bxWc[pk]===prev.abbr) delete state.bxWc[pk];
+    }
+  }
+  if(prev&&prev.abbr!==abbr) bxClearDownstream(prev.abbr,meta.round);
+  state.bxTarget=null; state.bxMsg=msg||"";
   render();
 }
-function bxChip(team,mirror,inSlot){
+/* Reseed the Divisional slots from the Wild Card winners picked so far.
+   Partial picks place immediately: the lowest seed picked so far draws
+   the No. 1 seed, the rest wait in the other matchup (opponent TBD), and
+   slots shuffle as the remaining winners come in. Slots holding a team
+   that isn't a picked winner (manual or live-default placements) are
+   left alone unless a winner reseeds into them. */
+function bxReseedDiv(conf){
+  const seeds=conferenceSeeds(conf).slice(0,7);
+  const bySeed={}; seeds.forEach(s=>bySeed[s.seed]=s);
+  const winners=[];
+  BX_WC_PAIRS.forEach(pair=>{
+    const abbr=state.bxWc[conf+"-wc"+pair[1]];
+    const team=abbr?seeds.find(s=>s.abbr===abbr):null;
+    if(team&&pair.includes(team.seed)) winners.push(team);
+  });
+  const desired={};
+  if(bySeed[1]) desired[conf+"-div0b"]=bySeed[1].abbr;
+  if(winners.length){
+    const sorted=[...winners].sort((a,b)=>a.seed-b.seed);
+    desired[conf+"-div0a"]=sorted[sorted.length-1].abbr;
+    const rest=sorted.slice(0,-1);
+    if(rest.length===1) desired[conf+"-div1a"]=rest[0].abbr;
+    if(rest.length===2){
+      desired[conf+"-div1a"]=rest[1].abbr;
+      desired[conf+"-div1b"]=rest[0].abbr;
+    }
+  }
+  /* Championship occupants follow their team if reseeding moves it to
+     the other Divisional matchup. */
+  const champOcc=[bxSlotTeam(conf+"-champ0"),bxSlotTeam(conf+"-champ1")];
+  const divSlots=[conf+"-div0a",conf+"-div0b",conf+"-div1a",conf+"-div1b"];
+  divSlots.forEach(id=>{
+    if(desired[id]) state.bxSlots[id]=desired[id];
+    else{
+      const occ=bxSlotTeam(id);
+      if(occ&&winners.some(w=>w.abbr===occ.abbr)) state.bxSlots[id]=null;
+    }
+  });
+  const newChamp=[undefined,undefined];
+  champOcc.forEach((team,i)=>{
+    if(!team) return;
+    const at=divSlots.findIndex(id=>{
+      const occ=bxSlotTeam(id); return occ&&occ.abbr===team.abbr;});
+    if(at>=0) newChamp[at<2?0:1]=team.abbr;
+  });
+  newChamp.forEach((abbr,i)=>{
+    if(abbr===undefined) return;
+    const id=conf+"-champ"+i, occ=bxSlotTeam(id);
+    if(occ&&occ.abbr!==abbr) bxClearDownstream(occ.abbr,"champ");
+    state.bxSlots[id]=abbr;
+  });
+  /* A championship slot whose team reseeded to the other matchup and
+     wasn't carried over (the other finalist took its place) empties. */
+  champOcc.forEach((team,i)=>{
+    if(!team||newChamp[i]!==undefined) return;
+    const stillDiv=divSlots.some(id=>{
+      const occ=bxSlotTeam(id); return occ&&occ.abbr===team.abbr;});
+    const occ=bxSlotTeam(conf+"-champ"+i);
+    if(stillDiv&&occ&&occ.abbr===team.abbr) state.bxSlots[conf+"-champ"+i]=null;
+  });
+}
+/* Tap a Wild Card team: they appear in the Divisional round right away,
+   even if their opponent hasn't been picked yet. */
+function bxPickWildCard(abbr){
+  const team=teamByAbbr[abbr]; if(!team) return;
+  const conf=team.conference, seedTeam=bxSeedTeam(conf,abbr);
+  if(!seedTeam) return;
+  if(seedTeam.seed===1){
+    const occ=bxSlotTeam(conf+"-div0b");
+    if(occ&&occ.abbr===abbr){
+      state.bxMsg=team.name+" are already in the Divisional round off their bye — tap them there to advance further.";
+      render(); return;
+    }
+    bxPlace(conf+"-div0b",abbr,team.name+" are in the Divisional round off their bye.");
+    return;
+  }
+  const key=bxWcKey(conf,seedTeam.seed);
+  const prev=state.bxWc[key];
+  if(prev===abbr){
+    state.bxMsg=team.name+" are already in the Divisional round — tap them there to advance further.";
+    render(); return;
+  }
+  state.bxWc[key]=abbr;
+  if(prev) bxClearDownstream(prev,"div");
+  bxReseedDiv(conf);
+  const slot=Object.keys(BX_SLOTS).find(id=>BX_SLOTS[id].round==="div"
+    &&BX_SLOTS[id].conf===conf&&bxSlotTeam(id)&&bxSlotTeam(id).abbr===abbr);
+  const oppId=slot?(slot.endsWith("a")?slot.slice(0,-1)+"b":slot.slice(0,-1)+"a"):null;
+  const opp=oppId?bxSlotTeam(oppId):null;
+  state.bxTarget=null;
+  state.bxMsg=team.name+" advance to the Divisional round"+(opp
+    ?" against the "+opp.name+".":" — opponent TBD.");
+  render();
+}
+/* Tap a team chip: advance them one round, immediately. If an open slot
+   was tapped first (custom placement), the team goes there instead. */
+function bxAdvance(abbr,inSlot,ctx){
+  const team=teamByAbbr[abbr]; if(!team) return;
+  if(state.bxTarget){ bxPlace(state.bxTarget,abbr); return; }
+  if(ctx==="wc"||ctx==="bye"){ bxPickWildCard(abbr); return; }
+  if(!inSlot) return;
+  const next=bxNextSlot(inSlot);
+  if(!next){
+    state.bxMsg=team.name+" are your Super Bowl LXI champions.";
+    render(); return;
+  }
+  const occ=bxSlotTeam(next);
+  if(occ&&occ.abbr===abbr){
+    state.bxMsg=team.name+" are already in "+BX_NEXT_NAME[BX_SLOTS[next].round]
+      +" — tap them there to advance further.";
+    render(); return;
+  }
+  const sibling=Object.keys(BX_SLOTS).find(id=>id!==next
+    &&BX_SLOTS[id].match===BX_SLOTS[next].match);
+  const opp=sibling?bxSlotTeam(sibling):null;
+  bxPlace(next,abbr,team.name+" advance to "+BX_NEXT_NAME[BX_SLOTS[next].round]
+    +(BX_SLOTS[next].round==="champion"?"."
+      :opp?" against the "+opp.name+".":" — opponent TBD."));
+}
+function bxChip(team,mirror,inSlot,ctx){
   const base=teamByAbbr[team.abbr]||{};
-  const sel=state.bxSelected===team.abbr;
-  return `<button type="button" class="bx-team${mirror?" mirror":""}${sel?" selected":""}"
-    draggable="true" data-drag-team="${esc(team.abbr)}"${inSlot?` data-in-slot="${esc(inSlot)}"`:""}
-    aria-pressed="${sel}" title="${esc(team.name)} · ${recordLabel(team)} · No. ${team.seed} seed — drag or tap, then tap a slot"
+  /* Picked = this team has already been advanced out of this chip's round. */
+  let picked=false;
+  if(ctx==="wc") picked=state.bxWc[bxWcKey(base.conference,team.seed)]===team.abbr;
+  else if(ctx==="bye"){
+    const occ=bxSlotTeam(base.conference+"-div0b");
+    picked=!!occ&&occ.abbr===team.abbr;
+  }else if(inSlot){
+    const next=bxNextSlot(inSlot);
+    if(!next) picked=true;
+    else{ const occ=bxSlotTeam(next); picked=!!occ&&occ.abbr===team.abbr; }
+  }
+  const nextName=ctx==="wc"||ctx==="bye"?"the Divisional round"
+    :inSlot&&bxNextSlot(inSlot)?BX_NEXT_NAME[BX_SLOTS[bxNextSlot(inSlot)].round]:null;
+  return `<button type="button" class="bx-team${mirror?" mirror":""}${picked?" picked":""}"
+    draggable="true" data-drag-team="${esc(team.abbr)}"${inSlot?` data-in-slot="${esc(inSlot)}"`:""}${ctx?` data-bx-ctx="${esc(ctx)}"`:""}
+    aria-pressed="${picked}" title="${esc(team.name)} · ${recordLabel(team)} · No. ${team.seed} seed — ${nextName?"tap to advance to "+nextName+", or drag into a slot":"Super Bowl LXI champions"}"
     style="background:${esc(base.color||"#333")}">
     ${logo(team.abbr,30)}
     <span class="who"><span class="abbr">${esc(team.abbr)}</span>
@@ -658,13 +831,17 @@ function bxChip(team,mirror,inSlot){
 }
 function bxSlot(slotId,mirror){
   const meta=BX_SLOTS[slotId], team=bxSlotTeam(slotId);
-  const ready=state.bxSelected&&(!meta.conf
-    ||(teamByAbbr[state.bxSelected]||{}).conference===meta.conf);
   if(!team){
-    return `<div class="bx-slot${ready?" ready":""}" data-slot="${slotId}">
+    /* One side filled, the other not: the empty side reads TBD, so an
+       advancing team shows up right away without waiting on its opponent. */
+    const sibling=Object.keys(BX_SLOTS).find(id=>id!==slotId
+      &&BX_SLOTS[id].match===meta.match);
+    const waiting=sibling&&bxSlotTeam(sibling);
+    const target=state.bxTarget===slotId;
+    return `<div class="bx-slot${target?" target":""}" data-slot="${slotId}">
       <button type="button" class="bx-empty" data-slot-btn="${slotId}"
-        aria-label="Open slot: ${esc(meta.aria||meta.label)}. ${state.bxSelected?"Tap to place the selected team here.":"Drag a team here, or tap a team first."}">
-        ${esc(meta.label)}</button></div>`;
+        aria-label="Open slot: ${esc(meta.aria||meta.label)}${waiting?", opponent to be decided":""}. ${target?"Now tap a team to place them here.":"Tap to choose this slot, then tap a team — or drag a team in."}">
+        ${waiting?"Opponent TBD":esc(meta.label)}</button></div>`;
   }
   return `<div class="bx-slot" data-slot="${slotId}">${bxChip(team,mirror,slotId)}
     <button type="button" class="bx-clear" data-clear-slot="${slotId}"
@@ -685,11 +862,11 @@ function bxConfColumns(conf){
   const mirror=conf==="AFC", link=mirror?"l":"r";
   const wcPairs=[[6,3],[5,4],[7,2]];
   const one=bySeed[1];
-  const bye=one?`<div class="bx-match"><p class="bx-bye">First-round bye</p>${bxChip(one,mirror)}</div>`:"";
+  const bye=one?`<div class="bx-match"><p class="bx-bye">First-round bye</p>${bxChip(one,mirror,null,"bye")}</div>`:"";
   const wc=bye+wcPairs.map(p=>{
     const away=bySeed[p[0]], home=bySeed[p[1]];
     if(!away||!home) return "";
-    return bxMatch(bxChip(away,mirror)+bxChip(home,mirror),bxProbLine(home,away),link);
+    return bxMatch(bxChip(away,mirror,null,"wc")+bxChip(home,mirror,null,"wc"),bxProbLine(home,away),link);
   }).join("");
   const div0a=bxSlotTeam(conf+"-div0a"), div0b=bxSlotTeam(conf+"-div0b");
   const div1a=bxSlotTeam(conf+"-div1a"), div1b=bxSlotTeam(conf+"-div1b");
@@ -728,23 +905,25 @@ function bracketView(){
   const nfc=bxConfColumns("NFC"), afc=bxConfColumns("AFC");
   const sbN=bxSlotTeam("sb-NFC"), sbA=bxSlotTeam("sb-AFC");
   const champ=bxSlotTeam("champion");
-  const selTeam=state.bxSelected?teamByAbbr[state.bxSelected]:null;
-  let h=pageHead("Playoff bracket","NFC on the left, AFC on the right — drag teams into the open slots to simulate the run to Super Bowl LXI");
+  const targetMeta=state.bxTarget?BX_SLOTS[state.bxTarget]:null;
+  let h=pageHead("Playoff bracket","NFC on the left, AFC on the right — tap a team to advance them toward Super Bowl LXI");
   h+=`<p class="note">Seeded as the standings sit today: division winners 1–4, wild cards 5–7, the No. 1 seeds
     resting on Wild Card weekend and pre-placed in the Divisional round. The board follows the live playoff
     picture, and once postseason games are scheduled and played their actual matchups and winners fill the
     slots — Wild Card winners reseed into the Divisional round, then the NFC and AFC Championship
-    games feed the Super Bowl in the middle. Until then the slots are yours: drag any playoff team into any
-    open slot on its conference's side and build the matchups you want to see. Percentages are each matchup's
+    games feed the Super Bowl in the middle. Until then the simulation is yours: tap a team and they show
+    up in the next round right away, opponent TBD if you haven't picked them yet — Divisional slots may
+    shuffle as the other Wild Card winners come in and reseeding settles. Dragging a team into any open
+    slot on its conference's side still builds custom matchups. Percentages are each matchup's
     win probability from record and point differential.</p>
     <div class="filters"><button class="chip" id="clear-bracket">Clear bracket</button>
     <button class="chip" id="restore-bracket">Restore current bracket</button>
     <button class="chip" id="auto-picks">Auto-fill favorites</button></div>
-    <div class="bx-hint" aria-live="polite">${selTeam
-      ?`<span><strong>${esc(selTeam.name)}</strong> selected — now tap an open ${selTeam.conference} slot
-        (or the champion slot) to place them.</span>
+    <div class="bx-hint" aria-live="polite">${targetMeta
+      ?`<span><strong>${esc(targetMeta.label)}</strong> slot chosen — now tap a team to place them there.</span>
         <button class="chip" id="bx-cancel">Cancel</button>`
-      :`<span><strong>Drag</strong> a team into an open slot — or <strong>tap a team, then tap a slot</strong>.
+      :`<span><strong>Tap a team</strong> to advance them to the next round right away — no need to pick
+        their opponent first. <strong>Drag</strong> for custom matchups, or tap an open slot, then a team.
         Tap × to clear a slot.</span>`}
       ${state.bxMsg?`<span class="bx-msg">${esc(state.bxMsg)}</span>`:""}</div>`;
   h+=`<div class="bx" aria-label="Playoff bracket board">
@@ -1157,7 +1336,8 @@ function bind(){
   document.querySelectorAll("[data-conf]").forEach(b=>b.onclick=()=>{state.confFilter=b.dataset.conf;render();});
   document.querySelectorAll("[data-team-games]").forEach(b=>b.onclick=()=>{
     state.teamFilter=b.dataset.teamGames; state.weekKey=currentWeekKey(); state.weekTouched=false; go("Games");});
-  /* Bracket board: HTML5 drag on desktop, tap-to-select + tap-slot anywhere. */
+  /* Bracket board: tap a team to advance them; HTML5 drag on desktop and
+     tap-slot-then-team anywhere for custom placements. */
   let dragAbbr=null;
   document.querySelectorAll("[data-drag-team]").forEach(b=>{
     b.addEventListener("dragstart",e=>{
@@ -1173,14 +1353,7 @@ function bind(){
       document.querySelectorAll(".bx-slot.drop-hover,.bx-slot.drop-no")
         .forEach(s=>s.classList.remove("drop-hover","drop-no"));
     });
-    b.onclick=()=>{
-      const abbr=b.dataset.dragTeam, inSlot=b.dataset.inSlot;
-      if(state.bxSelected&&state.bxSelected!==abbr&&inSlot){
-        bxPlace(inSlot,state.bxSelected); return;
-      }
-      state.bxSelected=state.bxSelected===abbr?null:abbr;
-      state.bxMsg=""; render();
-    };
+    b.onclick=()=>bxAdvance(b.dataset.dragTeam,b.dataset.inSlot,b.dataset.bxCtx);
   });
   document.querySelectorAll("[data-slot]").forEach(slotEl=>{
     const slotId=slotEl.dataset.slot, meta=BX_SLOTS[slotId];
@@ -1204,35 +1377,43 @@ function bind(){
     });
   });
   document.querySelectorAll("[data-slot-btn]").forEach(b=>b.onclick=()=>{
-    if(state.bxSelected) bxPlace(b.dataset.slotBtn,state.bxSelected);
-    else{
-      state.bxMsg="Tap a team first, then tap the slot — or drag the team in.";
-      render();
-    }
+    const slotId=b.dataset.slotBtn;
+    state.bxTarget=state.bxTarget===slotId?null:slotId;
+    state.bxMsg=""; render();
   });
   document.querySelectorAll("[data-clear-slot]").forEach(b=>b.onclick=e=>{
     e.stopPropagation();
-    state.bxSlots[b.dataset.clearSlot]=null;
+    const slotId=b.dataset.clearSlot, meta=BX_SLOTS[slotId], occ=bxSlotTeam(slotId);
+    state.bxSlots[slotId]=null;
+    if(occ){
+      if(meta.round==="div"){
+        const key=bxWcKey(meta.conf,occ.seed);
+        if(key&&state.bxWc[key]===occ.abbr) delete state.bxWc[key];
+      }
+      bxClearDownstream(occ.abbr,meta.round);
+    }
+    if(state.bxTarget===slotId) state.bxTarget=null;
     state.bxMsg=""; render();
   });
   const bxCancel=document.getElementById("bx-cancel");
-  if(bxCancel) bxCancel.onclick=()=>{state.bxSelected=null;state.bxMsg="";render();};
+  if(bxCancel) bxCancel.onclick=()=>{state.bxTarget=null;state.bxMsg="";render();};
   const clear=document.getElementById("clear-bracket");
   if(clear) clear.onclick=()=>{
     Object.keys(BX_SLOTS).forEach(id=>state.bxSlots[id]=null);
-    state.bxSelected=null;
-    state.bxMsg="Bracket cleared — drag the playoff teams in from the outer edges.";
+    state.bxWc={}; state.bxTarget=null;
+    state.bxMsg="Bracket cleared — tap a Wild Card team to advance them, or drag teams in from the outer edges.";
     render();};
   const restore=document.getElementById("restore-bracket");
   if(restore) restore.onclick=()=>{
-    state.bxSlots={}; state.bxSelected=null; state.bxMsg=""; render();};
+    state.bxSlots={}; state.bxWc={}; state.bxTarget=null; state.bxMsg=""; render();};
   const auto=document.getElementById("auto-picks");
   if(auto) auto.onclick=()=>{
-    state.bxSlots={}; state.bxSelected=null; state.bxMsg="";
+    state.bxSlots={}; state.bxWc={}; state.bxTarget=null; state.bxMsg="";
     const fav=(a,b,neutral)=>winProb(a,b,neutral)>=0.5?a:b;
     ["NFC","AFC"].forEach(conf=>{
       const seeds=conferenceSeeds(conf).slice(0,7);
       const wcWinners=wildCard(seeds).map(m=>fav(m.home,m.away));
+      wcWinners.forEach(w=>{const k=bxWcKey(conf,w.seed); if(k) state.bxWc[k]=w.abbr;});
       const div=divisional(seeds,wcWinners);
       /* div[0] = No. 1 seed vs lowest remaining; div[1] = the other two. */
       state.bxSlots[conf+"-div0a"]=div[0].away.abbr;
