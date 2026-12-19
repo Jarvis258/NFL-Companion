@@ -42,7 +42,7 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .sub{color:var(--dim);font-size:.9rem}
 .banner{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;
   border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.45rem 1rem;font-size:.9rem}
-.banner .top3{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.banner .top4{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
 .banner .t{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
 .link-btn{color:var(--accent);font-weight:700;font-size:.9rem;padding:.3rem .2rem}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.6rem 0}
@@ -78,18 +78,17 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .game-date{color:var(--dim);font-weight:600;white-space:nowrap}
 .final{color:var(--red)} .kick{color:var(--dim);font-weight:600}
 .empty{padding:3rem 1rem;text-align:center;color:var(--dim)}
-.podium{margin-top:2.5rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.4rem 1rem 1rem;text-align:center}
-.podium .cap{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.podium-row{display:flex;align-items:flex-end;justify-content:center;gap:1rem;margin-top:1rem}
-.podium-col{width:7rem;display:flex;flex-direction:column;align-items:center}
-.podium-col .nm{font-family:Archivo,sans-serif;font-weight:800;line-height:1.15;margin-top:.3rem}
-.podium-col .pct{font-size:.85rem;color:var(--dim)}
-.podium-col .place-icon{display:inline-flex;line-height:0;margin-bottom:.25rem}
-.podium-col .place{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:.2rem}
-.podium-col .place.first{color:var(--gold)}
-.podium .hardware-note{font-size:.78rem;color:var(--dim);line-height:1.5;max-width:34rem;margin:.9rem auto 0}
-.step{width:100%;border-radius:.6rem .6rem 0 0;margin-top:.6rem;border:1px solid var(--border);background:var(--surface-alt)}
-.step.first{background:var(--gold-bg);border-color:var(--gold)}
+.forecast-top{margin-top:2.5rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.4rem 1rem 1rem;text-align:center}
+.forecast-top .cap{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.top4-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1rem}
+.top4-card{display:flex;flex-direction:column;align-items:center;border:1px solid var(--border);background:var(--surface-alt);border-radius:.9rem;padding:1rem .6rem}
+.top4-card.first{border-color:var(--gold);background:var(--gold-bg)}
+.top4-card .nm{font-family:Archivo,sans-serif;font-weight:800;line-height:1.15;margin-top:.35rem}
+.top4-card .pct{font-size:.85rem;color:var(--dim);margin-top:.2rem}
+.top4-card .place-icon{display:inline-flex;line-height:0;margin-bottom:.35rem}
+.top4-card .place{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:.45rem}
+.top4-card .place.first{color:var(--gold)}
+@media(max-width:720px){.top4-row{grid-template-columns:1fr 1fr}}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:right;padding:.35rem .3rem;font-weight:700}
 th:first-child,td:first-child{text-align:left}
@@ -154,7 +153,7 @@ footer .credit{font-size:.82rem}
 @media(prefers-reduced-motion:no-preference){.live-status.is-live .dot{animation:live-pulse 2s infinite}}
 @keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(26,158,75,.45)}70%{box-shadow:0 0 0 6px rgba(26,158,75,0)}100%{box-shadow:0 0 0 0 rgba(26,158,75,0)}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:560px){.bar-row{grid-template-columns:7.2rem 1fr 3.2rem}.podium-col{width:5.6rem}}
+@media(max-width:560px){.bar-row{grid-template-columns:7.2rem 1fr 3.2rem}}
 </style>
 </head>
 <body>
@@ -279,10 +278,10 @@ function gameCard(g){
     <p class="game-status"><span class="game-date">${gameDate(g.date)}</span>${status}</p></article>`;
 }
 /* Place icons, NFL-style: 1st = Vince Lombardi Trophy (football on its
-   kicking-tee pedestal); 2nd and 3rd = NFL coins (silver and bronze),
-   since the league has no official second- or third-place trophy — the
+   kicking-tee pedestal); 2nd, 3rd and 4th = NFL coins (silver, bronze
+   and copper), since the league has no official runner-up trophy — the
    runner-up's hardware is its conference title (George Halas Trophy in
-   the NFC, Lamar Hunt Trophy in the AFC), and third gets nothing. */
+   the NFC, Lamar Hunt Trophy in the AFC), and third/fourth get nothing. */
 function lombardiIcon(size){
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
     <g transform="translate(3 0) rotate(16 24 14)">
@@ -301,6 +300,8 @@ function lombardiIcon(size){
 function nflCoinIcon(size, metal, place){
   const c = metal==="silver"
     ? {face:"#d7dce3",light:"#f4f6f9",mid:"#aeb6c1",edge:"#8b94a1",dark:"#5d6673"}
+    : metal==="copper"
+    ? {face:"#b0662f",light:"#d99a5f",mid:"#96501f",edge:"#743c14",dark:"#552b0e"}
     : {face:"#cd8f52",light:"#eebd8a",mid:"#b5763a",edge:"#8a5a2b",dark:"#6e421c"};
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
     <circle cx="24" cy="24" r="22.4" fill="${c.face}"/>
@@ -323,23 +324,19 @@ function nflCoinIcon(size, metal, place){
       font-weight="800" fill="${c.dark}">${place}</text>
   </svg>`;
 }
-function podium(){
-  const rows=forecast().slice(0,3); if(rows.length<3)return"";
-  const order=[rows[1],rows[0],rows[2]], heights=[40,64,28];
+function forecastTop4(){
+  const rows=forecast().slice(0,4); if(rows.length<4)return"";
   const places=[
-    {icon:nflCoinIcon(38,"silver",2),label:"Runner-up",title:"Super Bowl runner-up — silver NFL coin (no official second-place trophy; the runner-up's hardware is its conference title)"},
-    {icon:lombardiIcon(42),label:"Champion",title:"Super Bowl champion — Vince Lombardi Trophy",first:true},
-    {icon:nflCoinIcon(34,"bronze",3),label:"Third",title:"Third — bronze NFL coin (the NFL awards no trophy for third)"}];
-  return `<div class="podium"><p class="cap">Super Bowl LXI forecast · ${DATA.season} season</p>
-    <div class="podium-row">${order.map((r,i)=>`<div class="podium-col">
+    {icon:lombardiIcon(40),label:"Champion",title:"Super Bowl champion — Vince Lombardi Trophy",first:true},
+    {icon:nflCoinIcon(40,"silver",2),label:"Runner-up",title:"Super Bowl runner-up — silver NFL coin (no official second-place trophy; the runner-up's hardware is its conference title)"},
+    {icon:nflCoinIcon(40,"bronze",3),label:"",title:"Third — bronze NFL coin (the NFL awards no trophy for third)"},
+    {icon:nflCoinIcon(40,"copper",4),label:"",title:"Fourth — copper NFL coin (the NFL awards no trophy for fourth)"}];
+  return `<div class="forecast-top"><p class="cap">Super Bowl LXI forecast · ${DATA.season} season</p>
+    <div class="top4-row">${rows.map((r,i)=>`<div class="top4-card${places[i].first?" first":""}">
       <span class="place-icon" title="${esc(places[i].title)}">${places[i].icon}</span>${logo(r.team.abbr,44)}
       <p class="nm">${esc(r.team.name)}</p><p class="pct">${r.sbPct.toFixed(1)}% to win it all</p>
-      <p class="place${places[i].first?" first":""}">${places[i].label}</p>
-      <div class="step${i===1?" first":""}" style="height:${heights[i]}px"></div></div>`).join("")}
+      ${places[i].label?`<p class="place${places[i].first?" first":""}">${places[i].label}</p>`:""}</div>`).join("")}
     </div>
-    <p class="hardware-note">The NFL has no second- or third-place trophy — the runner-up's hardware
-      is its conference title, the George Halas Trophy (NFC) or Lamar Hunt Trophy (AFC) — so second
-      and third are shown here as silver and bronze NFL coins, like the coin used for the toss.</p>
     <div style="text-align:right;margin-top:.6rem">
     <button class="link-btn" data-go="Bracket">Full playoff bracket →</button></div></div>`;
 }
@@ -360,9 +357,9 @@ function gamesView(){
   const byDate=new Map();
   filtered.forEach(g=>{const k=dateLabel(g.date); if(!byDate.has(k))byDate.set(k,[]); byDate.get(k).push(g);});
   const sel=WEEK_OPTIONS.find(w=>w.key===state.weekKey);
-  const top3=forecast().slice(0,3);
-  let h=`<div class="banner"><div class="top3"><span class="place-icon" style="display:inline-flex;line-height:0" title="Super Bowl champion — Vince Lombardi Trophy">${lombardiIcon(22)}</span>
-    ${top3.map(r=>`<span class="t">${logo(r.team.abbr,20)}<strong>${esc(r.team.abbr)}</strong>
+  const top4=forecast().slice(0,4);
+  let h=`<div class="banner"><div class="top4"><span class="place-icon" style="display:inline-flex;line-height:0" title="Super Bowl champion — Vince Lombardi Trophy">${lombardiIcon(22)}</span>
+    ${top4.map(r=>`<span class="t">${logo(r.team.abbr,20)}<strong>${esc(r.team.abbr)}</strong>
       <span class="sub">${r.sbPct.toFixed(0)}%</span></span>`).join('<span style="color:var(--border)">|</span>')}
     <span class="sub">Super Bowl forecast</span></div>
     <button class="link-btn" data-go="Bracket">Run your own simulation →</button></div>`;
@@ -388,7 +385,7 @@ function gamesView(){
   byDate.forEach((dayGames,date)=>{
     h+=`<h2 class="date-h">${esc(date)}</h2><div class="grid2">${dayGames.map(gameCard).join("")}</div>`;
   });
-  h+=podium();
+  h+=forecastTop4();
   return h;
 }
 
@@ -494,7 +491,7 @@ function bracketView(){
       <p class="nm">${esc(sbWinner.name)}</p>
       <p class="sub">Your Super Bowl LXI champions · ${recordLabel(sbWinner)} · ${sbWinner.conference} No. ${sbWinner.seed} seed</p></div>`;
   }
-  h+=podium();
+  h+=forecastTop4();
   return h;
 }
 
@@ -595,7 +592,7 @@ function forecastView(){
     point differential, then the bracket — Wild Card, reseeded Divisional, conference championships, and a neutral-site
     Super Bowl at SoFi Stadium on Feb 14, 2027 — is simulated 8,000 times. It's a model estimate from today's standings,
     not betting odds, and it will swing as the final weeks shake up the seeds.</p>`;
-  h+=podium();
+  h+=forecastTop4();
   h+=`<div class="grid2" style="margin-top:1.25rem">
     <section class="card"><div class="div-h"><h3>Win Super Bowl LXI</h3></div>
     ${rows.map(r=>bar(r,r.sbPct,maxSb,true)).join("")}</section>
