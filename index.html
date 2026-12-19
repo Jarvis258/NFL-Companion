@@ -74,7 +74,8 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .side .nm.loser{font-weight:600;color:var(--dim)}
 .side .rec{font-size:.78rem;color:var(--dim)}
 .side .score{margin-left:auto;font-family:Archivo,sans-serif;font-size:1.3rem;font-weight:900;font-variant-numeric:tabular-nums}
-.game-status{text-align:right;font-size:.78rem;font-weight:800;margin-top:.45rem}
+.game-status{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.78rem;font-weight:800;margin-top:.45rem}
+.game-date{color:var(--dim);font-weight:600;white-space:nowrap}
 .final{color:var(--red)} .kick{color:var(--dim);font-weight:600}
 .empty{padding:3rem 1rem;text-align:center;color:var(--dim)}
 .podium{margin-top:2.5rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.4rem 1rem 1rem;text-align:center}
@@ -177,6 +178,8 @@ const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<"
 const logo = (abbr,size) => `<img class="logo" src="assets/logos/${esc(String(abbr).toLowerCase())}.png" alt="" width="${size||28}" height="${size||28}" loading="lazy" onerror="this.style.visibility='hidden'">`;
 const teamByAbbr = {}; DATA.teams.forEach(t=>teamByAbbr[t.abbr]=t);
 const kickoff = iso => new Date(iso).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+const gameDate = iso => { const d=new Date(iso);
+  return d.toLocaleDateString([], {weekday:"long"})+" "+(d.getMonth()+1)+"/"+d.getDate(); };
 const dateLabel = iso => new Date(iso).toLocaleDateString([], {weekday:"long",month:"long",day:"numeric",year:"numeric"});
 const recordLabel = t => t.ties ? `${t.wins}-${t.losses}-${t.ties}` : `${t.wins}-${t.losses}`;
 
@@ -267,13 +270,13 @@ function gameCard(g){
     <span class="score">${s.score==null?"":s.score}</span></div>`;
   const status = g.status==="final" ? '<span class="final">Final</span>'
     : g.status==="inprogress" ? `<span class="final">● ${esc(g.statusDetail)}</span>`
-    : `<span class="kick">${kickoff(g.date)}</span>`;
+    : `<span class="kick">Kickoff ${kickoff(g.date)}</span>`;
   return `<article class="card${isSB?" gold":""}">
     <div class="game-meta"><span class="venue">${esc(g.venueName)}</span><span>${esc(g.venueCity)}</span>
     ${g.broadcast?`<span>· ${esc(g.broadcast)}</span>`:""}
     ${g.weather?`<span class="weather">${weatherIcon(g.weather.condition)}<span>${g.weather.temp}°F · ${esc(g.weather.condition)}</span></span>`:""}
     </div>${side(g.away)}${side(g.home)}
-    <p class="game-status">${status}</p></article>`;
+    <p class="game-status"><span class="game-date">${gameDate(g.date)}</span>${status}</p></article>`;
 }
 /* Place icons, NFL-style: 1st = Vince Lombardi Trophy (football on its
    kicking-tee pedestal); 2nd and 3rd = NFL coins (silver and bronze),
