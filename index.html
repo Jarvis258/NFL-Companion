@@ -31,7 +31,8 @@ h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif}
 .wrap{max-width:72rem;margin:0 auto;padding:0 1rem 2.5rem}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
 .head-in{max-width:72rem;margin:0 auto;padding:.65rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
-.brand{font-family:Archivo,sans-serif;font-size:1.25rem;font-weight:900;letter-spacing:.01em;word-spacing:.22em;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-family:Archivo,sans-serif;font-size:1.25rem;font-weight:900;letter-spacing:.01em;word-spacing:.22em;white-space:nowrap}
+.brand-icon{width:2.05rem;height:auto;flex-shrink:0}
 .week-label{font-size:.9rem;font-weight:600;color:var(--dim);white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:.25rem}
 nav button{border-radius:999px;padding:.35rem .85rem;font-size:.9rem;font-weight:500;color:var(--dim)}
@@ -65,6 +66,8 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .team-chip.on{border-width:2px;font-weight:800}
 .logo{object-fit:contain;flex-shrink:0}
 .date-h{font-size:1.1rem;font-weight:800;margin:1.4rem 0 .5rem}
+.date-h .count{color:var(--dim);font-size:.9rem;font-weight:700}
+.season-week-h{font-size:.95rem;font-weight:800;color:var(--dim);margin:1rem 0 .45rem}
 .grid2{display:grid;gap:.75rem}
 @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
 .grid3{display:grid;gap:.75rem}
@@ -268,7 +271,7 @@ footer .credit{font-size:.82rem}
 </head>
 <body>
 <header><div class="head-in">
-  <div class="brand" id="brand">2026 NFL Companion</div>
+  <div class="brand"><svg class="brand-icon" viewBox="0 16 64 32" aria-hidden="true" focusable="false"><defs><radialGradient id="brand-ball" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#b57e4d"/><stop offset=".55" stop-color="#8a5527"/><stop offset="1" stop-color="#5a3315"/></radialGradient></defs><path d="M3 32Q32 7 61 32Q32 57 3 32Z" fill="url(#brand-ball)" stroke="#e9dcc6" stroke-width="1.6"/><ellipse cx="25" cy="23" rx="14" ry="5.5" fill="#ffffff" opacity=".18" transform="rotate(-14 25 23)"/><path d="M21 27.5h22" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M24.5 24v7M29 24v7M33.5 24v7M38 24v7M42.5 24v7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg><span id="brand">2026 NFL Companion</span></div>
   <span class="week-label" id="week-label"></span>
   <nav id="nav" aria-label="Sections"></nav>
   <span class="live-status" id="live-status"></span>
@@ -343,6 +346,19 @@ const STRINGS={
  showTeamGames:{en:"Show {name} games",es:"Ver partidos de {name}",de:"Spiele von {name} anzeigen"},
  gamesCount:{en:"{shown} of {total} games · {week}",es:"{shown} de {total} partidos · {week}",
    de:"{shown} von {total} Spielen · {week}"},
+ venueGamesCount:{en:"{shown} of {total} games at {venue} · full {season} season",
+   es:"{shown} de {total} partidos en {venue} · temporada {season} completa",
+   de:"{shown} von {total} Spielen · {venue} · gesamte Saison {season}"},
+ teamGamesCount:{en:"{shown} of {total} {team} games · full {season} season",
+   es:"{shown} de {total} partidos de {team} · temporada {season} completa",
+   de:"{shown} von {total} Spielen · {team} · gesamte Saison {season}"},
+ teamVenueGamesCount:{en:"{shown} of {total} {team} games at {venue} · full {season} season",
+   es:"{shown} de {total} partidos de {team} en {venue} · temporada {season} completa",
+   de:"{shown} von {total} Spielen · {team} · {venue} · gesamte Saison {season}"},
+ fullSeason:{en:"Full season",es:"Temporada completa",de:"Gesamte Saison"},
+ liveGames:{en:"Live now",es:"En vivo ahora",de:"Jetzt live"},
+ upcomingGames:{en:"Upcoming games",es:"Próximos partidos",de:"Anstehende Spiele"},
+ pastGames:{en:"Past games",es:"Partidos anteriores",de:"Vergangene Spiele"},
  sbForecast:{en:"Super Bowl forecast",es:"Pronóstico del Super Bowl",de:"Super-Bowl-Prognose"},
  runSim:{en:"Run your own simulation →",es:"Haz tu propia simulación →",de:"Eigene Simulation starten →"},
  noGames:{en:"No games match these filters.",es:"Ningún partido coincide con estos filtros.",
@@ -1012,15 +1028,44 @@ function weekOptions(){
     {label:t("wildCard"),key:"3-1"},{label:t("divisional"),key:"3-2"},
     {label:t("confChampShort"),key:"3-3"},{label:t("superBowl"),key:"3-4"}];
 }
+/* Every game in the season across all weeks (regular season + postseason),
+   tagged with its week so a venue listing can label each group. Sorted
+   chronologically; duplicate ids (a week refreshed live) collapse to one. */
+function allSeasonGames(){
+  const seen=new Set(), out=[], opts=weekOptions();
+  const keys=[...opts.map(w=>w.key),
+    ...Object.keys(DATA.weeks).filter(k=>!opts.some(w=>w.key===k))];
+  keys.forEach(key=>{
+    const opt=opts.find(w=>w.key===key);
+    (DATA.weeks[key]||[]).forEach(g=>{
+      if(g.id&&seen.has(g.id)) return;
+      if(g.id) seen.add(g.id);
+      out.push(Object.assign({},g,{_weekKey:key,_weekLabel:opt?opt.label:key}));
+    });
+  });
+  return out.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+}
 function gamesView(){
-  const games=DATA.weeks[state.weekKey]||[];
-  const venues=[...new Set(games.map(g=>g.venueName).filter(Boolean))].sort();
-  const filtered=games.filter(g=>
+  /* Picking a venue or a team switches from the single-week list to the
+     whole season for that stadium / club: past finals, live and upcoming
+     games alike, grouped below with week labels. The two filters stack
+     (a team's games at one venue). The week dropdown then reads "Full
+     season"; choosing a week returns to the week-by-week view, and the
+     status chips narrow the season list when tapped after filtering. */
+  const venueMode=state.venueFilter!=="ALL";
+  const teamMode=state.teamFilter!=="ALL";
+  const seasonMode=venueMode||teamMode;
+  const seasonGames=allSeasonGames();
+  const weekGames=DATA.weeks[state.weekKey]||[];
+  const games=seasonMode?seasonGames:weekGames;
+  const venues=[...new Set(seasonGames.map(g=>g.venueName).filter(Boolean))].sort();
+  const baseFiltered=games.filter(g=>
     (state.teamFilter==="ALL"||g.home.abbr===state.teamFilter||g.away.abbr===state.teamFilter)&&
-    (state.venueFilter==="ALL"||g.venueName===state.venueFilter)&&
-    (state.statusFilter==="ALL"||g.status===state.statusFilter));
-  const byDate=new Map();
-  filtered.forEach(g=>{const k=dateLabel(g.date); if(!byDate.has(k))byDate.set(k,[]); byDate.get(k).push(g);});
+    (state.venueFilter==="ALL"||g.venueName===state.venueFilter));
+  const filtered=baseFiltered.filter(g=>
+    state.statusFilter==="ALL"||g.status===state.statusFilter);
+  const teamName=teamMode&&teamByAbbr[state.teamFilter]
+    ?teamByAbbr[state.teamFilter].name:state.teamFilter;
   const sel=weekOptions().find(w=>w.key===state.weekKey);
   const top4=forecast().slice(0,4);
   let h=`<div class="banner"><div class="top4"><span class="place-icon" style="display:inline-flex;line-height:0" title="${esc(t("placeTitle1"))}">${lombardiIcon(22)}</span>
@@ -1028,15 +1073,18 @@ function gamesView(){
       <span class="sub">${fmtPct(r.sbPct,0)}</span></span>`).join('<span style="color:var(--border)">|</span>')}
     <span class="sub">${esc(t("sbForecast"))}</span></div>
     <button class="link-btn" data-go="Bracket">${esc(t("runSim"))}</button></div>`;
-  h+=pageHead(t("tab.Games"), esc(t("gamesCount",
-    {shown:filtered.length,total:games.length,week:sel?sel.label:""})));
+  h+=pageHead(t("tab.Games"), seasonMode
+    ?esc(t(teamMode&&venueMode?"teamVenueGamesCount":teamMode?"teamGamesCount":"venueGamesCount",
+        {shown:filtered.length,total:baseFiltered.length,team:teamName,
+         venue:state.venueFilter,season:DATA.season}))
+    :esc(t("gamesCount",{shown:filtered.length,total:weekGames.length,week:sel?sel.label:""})));
   h+=`<div class="filters">
     <label class="sr-only" for="week-select">${esc(t("weekWord"))}</label>
-    <select id="week-select">${weekOptions().map(w=>`<option value="${w.key}"${w.key===state.weekKey?" selected":""}>${esc(w.label)}${w.key===currentWeekKey()?" "+esc(t("current")):""}</option>`).join("")}</select>
+    <select id="week-select">${seasonMode?`<option value="" selected>${esc(t("fullSeason"))}</option>`:""}${weekOptions().map(w=>`<option value="${w.key}"${!seasonMode&&w.key===state.weekKey?" selected":""}>${esc(w.label)}${w.key===currentWeekKey()?" "+esc(t("current")):""}</option>`).join("")}</select>
     <label class="sr-only" for="venue-select">${esc(t("venueWord"))}</label>
     <select id="venue-select"><option value="ALL">${esc(t("allVenues"))}</option>
       ${venues.map(v=>`<option value="${esc(v)}"${v===state.venueFilter?" selected":""}>${esc(v)}</option>`).join("")}</select>
-    ${[["ALL",t("all")],["inprogress",t("live")],["scheduled",t("upcoming")],["final",t("final")]].map(([v,l])=>
+    ${[["ALL",t("all")],["inprogress",t("live")],["scheduled",t("upcoming")]].map(([v,l])=>
       `<button class="chip${state.statusFilter===v?" on":""}" data-status="${v}" aria-pressed="${state.statusFilter===v}">${l}</button>`).join("")}
     </div>`;
   h+=`<div class="team-chips" role="group" aria-label="${esc(t("filterByTeam"))}">
@@ -1046,11 +1094,39 @@ function gamesView(){
       ${state.teamFilter===tm.abbr?`style="border-color:${esc(tm.color)}"`:""}>${logo(tm.abbr,18)}${tm.abbr}</button>`).join("")}
     </div>`;
   if(!filtered.length){
-    h+=`<p class="empty">${esc(t(state.weekKey.startsWith("3-")?"noGamesPost":"noGames"))}</p>`;
+    h+=`<p class="empty">${esc(t(!seasonMode&&state.weekKey.startsWith("3-")?"noGamesPost":"noGames"))}</p>`;
   }
-  byDate.forEach((dayGames,date)=>{
-    h+=`<h2 class="date-h">${esc(date)}</h2><div class="grid2">${dayGames.map(gameCard).join("")}</div>`;
-  });
+  if(seasonMode){
+    /* A team's schedule reads chronologically, Week 1 through the finale:
+       past results, then live, then upcoming. A venue-only list leads
+       with what's still to be played there (live, then upcoming
+       soonest-first) and puts past results, most recent first, below.
+       Either way each section is broken up by week. */
+    const liveSec={title:t("liveGames"),games:filtered.filter(g=>g.status==="inprogress")};
+    const upcomingSec={title:t("upcomingGames"),games:filtered.filter(g=>g.status==="scheduled")};
+    const pastSec={title:t("pastGames"),
+      games:teamMode?filtered.filter(g=>g.status==="final")
+        :filtered.filter(g=>g.status==="final").slice().reverse()};
+    const sections=teamMode?[pastSec,liveSec,upcomingSec]:[liveSec,upcomingSec,pastSec];
+    sections.forEach(sec=>{
+      if(!sec.games.length) return;
+      h+=`<h2 class="date-h">${esc(sec.title)} <span class="count">(${sec.games.length})</span></h2>`;
+      const byWeek=new Map();
+      sec.games.forEach(g=>{
+        if(!byWeek.has(g._weekKey)) byWeek.set(g._weekKey,{label:g._weekLabel,games:[]});
+        byWeek.get(g._weekKey).games.push(g);
+      });
+      byWeek.forEach(wk=>{
+        h+=`<h3 class="season-week-h">${esc(wk.label)}</h3><div class="grid2">${wk.games.map(gameCard).join("")}</div>`;
+      });
+    });
+  }else{
+    const byDate=new Map();
+    filtered.forEach(g=>{const k=dateLabel(g.date); if(!byDate.has(k))byDate.set(k,[]); byDate.get(k).push(g);});
+    byDate.forEach((dayGames,date)=>{
+      h+=`<h2 class="date-h">${esc(date)}</h2><div class="grid2">${dayGames.map(gameCard).join("")}</div>`;
+    });
+  }
   h+=forecastTop4();
   return h;
 }
@@ -1825,7 +1901,7 @@ function rulebookView(){
    Polls about every 60s while games are in progress, every 5 minutes otherwise. */
 if(!DATA.seasonType) DATA.seasonType=2;
 const SNAPSHOT_AT=DATA.fetchedAt;
-const live={isLive:false,updatedAt:null,inProgress:false,inFlight:false,timer:null,signature:"",leadersAt:0,weekFetches:{}};
+const live={isLive:false,updatedAt:null,inProgress:false,inFlight:false,timer:null,signature:"",leadersAt:0,postseasonAt:0,weekFetches:{}};
 const ESPN_SCOREBOARD="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
 const ESPN_STANDINGS="https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3";
 const ESPN_TEAM_ABBR={"1":"ATL","2":"BUF","3":"CHI","4":"CIN","5":"CLE","6":"DAL","7":"DEN","8":"DET","9":"GB","10":"TEN",
@@ -2022,11 +2098,31 @@ async function refreshWeek(key){
     if(applyScoreboard(payload,key)){
       if(!live.isLive){live.isLive=true;live.updatedAt=Date.now();}
       updateLiveIndicator();
-      if((state.weekKey===key&&(state.tab==="Games"||state.tab==="Watch"))
+      const seasonFilter=state.venueFilter!=="ALL"||state.teamFilter!=="ALL";
+      if(((state.weekKey===key||seasonFilter)&&state.tab==="Games")
+        ||(state.weekKey===key&&state.tab==="Watch")
         ||(key.startsWith("3-")&&state.tab==="Bracket")) render();
     }
   }catch(e){/* keep the snapshot week */}
   finally{ delete live.weekFetches[key]; }
+}
+/* A venue/team season list is only as fresh as its oldest week: the
+   snapshot's future weeks turn into finals as the season moves on, and
+   postseason venues/teams are unassigned in the snapshot until January.
+   When a season filter is picked, refresh any week whose games should
+   already be over, plus the postseason rounds (throttled) so playoff
+   games land in the right stadium / on the right team's schedule. */
+function refreshSeasonFilterWeeks(){
+  const now=Date.now();
+  weekOptions().forEach(w=>{
+    const games=DATA.weeks[w.key]||[];
+    if(games.some(g=>g.status!=="final"&&new Date(g.date).getTime()<now-4*60*60*1000))
+      refreshWeek(w.key);
+  });
+  if(now-live.postseasonAt>5*60*1000){
+    live.postseasonAt=now;
+    ["3-1","3-2","3-3","3-4"].forEach(k=>refreshWeek(k));
+  }
 }
 function startLive(){
   updateLiveIndicator();
@@ -2079,12 +2175,30 @@ function bind(){
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   const wk=document.getElementById("week-select");
-  if(wk) wk.onchange=()=>{state.weekKey=wk.value;state.weekTouched=true;state.venueFilter="ALL";render();refreshWeek(state.weekKey);};
+  if(wk) wk.onchange=()=>{
+    if(!wk.value) return; /* "Full season" placeholder while a venue/team filter is on */
+    state.weekKey=wk.value; state.weekTouched=true;
+    state.venueFilter="ALL"; state.teamFilter="ALL"; state.statusFilter="ALL";
+    render(); refreshWeek(state.weekKey);
+  };
   const vn=document.getElementById("venue-select");
-  if(vn) vn.onchange=()=>{state.venueFilter=vn.value;render();};
+  if(vn) vn.onchange=()=>{
+    state.venueFilter=vn.value;
+    /* A fresh venue pick shows every game there, past and upcoming, so
+       clear any status narrowing; a team filter already on still stacks. */
+    state.statusFilter="ALL";
+    render();
+    if(state.venueFilter!=="ALL") refreshSeasonFilterWeeks();
+  };
   document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{state.statusFilter=b.dataset.status;render();});
   document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{
-    state.teamFilter=(state.teamFilter===b.dataset.team&&b.dataset.team!=="ALL")?"ALL":b.dataset.team; render();});
+    state.teamFilter=(state.teamFilter===b.dataset.team&&b.dataset.team!=="ALL")?"ALL":b.dataset.team;
+    /* Same as a venue pick: a fresh team pick shows the club's whole
+       season, past and future, so clear any status narrowing. */
+    state.statusFilter="ALL";
+    render();
+    if(state.teamFilter!=="ALL") refreshSeasonFilterWeeks();
+  });
   document.querySelectorAll("[data-conf]").forEach(b=>b.onclick=()=>{state.confFilter=b.dataset.conf;render();});
   document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{
     state.watchRegion=b.dataset.region; render();
@@ -2092,7 +2206,10 @@ function bind(){
     if(sel) sel.focus({preventScroll:true});
   });
   document.querySelectorAll("[data-team-games]").forEach(b=>b.onclick=()=>{
-    state.teamFilter=b.dataset.teamGames; state.weekKey=currentWeekKey(); state.weekTouched=false; go("Games");});
+    /* Team card click: that club's full-season schedule, past and future. */
+    state.teamFilter=b.dataset.teamGames; state.venueFilter="ALL"; state.statusFilter="ALL";
+    state.weekKey=currentWeekKey(); state.weekTouched=false;
+    go("Games"); refreshSeasonFilterWeeks();});
   /* Bracket board: tap a team to advance them; HTML5 drag on desktop and
      tap-slot-then-team anywhere for custom placements. */
   let dragAbbr=null;
