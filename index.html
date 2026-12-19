@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A fan companion for the NFL season: games, divisions, playoff bracket, teams, venues, stats, forecast and a rulebook guide.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23013369'/><g transform='rotate(-32 32 32)'><ellipse cx='32' cy='32' rx='13' ry='22' fill='%237a4a2b' stroke='%23ffffff' stroke-width='2.5'/><path d='M21.5 20Q32 25 42.5 20M21.5 44Q32 49 42.5 44' fill='none' stroke='%23ffffff' stroke-width='3'/><path d='M32 25v14M28.5 28h7M28.5 32h7M28.5 36h7' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/></g></svg>">
-<title>NFL Companion</title>
+<title>2026 NFL Companion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -31,8 +31,8 @@ h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif}
 .wrap{max-width:72rem;margin:0 auto;padding:0 1rem 2.5rem}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
 .head-in{max-width:72rem;margin:0 auto;padding:.65rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
-.brand{font-family:Archivo,sans-serif;font-size:1.25rem;font-weight:900;letter-spacing:-.02em}
-.brand span{font-size:.9rem;font-weight:600;color:var(--dim);margin-left:.45rem;letter-spacing:0}
+.brand{font-family:Archivo,sans-serif;font-size:1.25rem;font-weight:900;letter-spacing:.01em;word-spacing:.22em;white-space:nowrap}
+.week-label{font-size:.9rem;font-weight:600;color:var(--dim);white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:.25rem}
 nav button{border-radius:999px;padding:.35rem .85rem;font-size:.9rem;font-weight:500;color:var(--dim)}
 nav button:hover{color:var(--text)}
@@ -158,7 +158,8 @@ footer .credit{font-size:.82rem}
 </head>
 <body>
 <header><div class="head-in">
-  <div class="brand" id="brand">NFL</div>
+  <div class="brand" id="brand">2026 NFL Companion</div>
+  <span class="week-label" id="week-label"></span>
   <nav id="nav" aria-label="Sections"></nav>
   <span class="live-status" id="live-status"></span>
 </div></header>
@@ -855,7 +856,8 @@ function footer(){
   </footer>`;
 }
 function render(){
-  document.getElementById("brand").innerHTML=`${DATA.season} NFL<span>${esc(weekLabel())}</span>`;
+  document.getElementById("brand").textContent=`${DATA.season} NFL Companion`;
+  document.getElementById("week-label").textContent=weekLabel();
   document.getElementById("nav").innerHTML=TABS.map(t=>
     `<button data-tab="${t}" class="${state.tab===t?"on":""}" ${state.tab===t?'aria-current="page"':""}>${t}</button>`).join("");
   $main.innerHTML=VIEWS[state.tab]()+footer();
