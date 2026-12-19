@@ -1,0 +1,1 @@
+Based on the 2026 World Cup Open Source Companion by Tom Chen, used under the MIT License. Layout and structure adapted for the NFL; NFL teams, venues, stats, and predictions are original to this version.
