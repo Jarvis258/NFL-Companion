@@ -136,6 +136,14 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .bar-fill.gold{background:var(--gold)}
 .bar-row .who{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;min-width:0}
 .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.conf-row{display:grid;grid-template-columns:1.3rem auto 1fr auto;align-items:center;gap:.35rem .6rem;
+  padding:.55rem .5rem;border-top:1px solid var(--border)}
+.conf-row.fav{background:var(--gold-bg);border:1px solid var(--gold);border-radius:.7rem}
+.conf-row .rank{color:var(--dim);font-weight:800;text-align:center}
+.conf-row .nm{font-family:Archivo,sans-serif;font-weight:800;line-height:1.15}
+.conf-row .meta{font-size:.78rem;color:var(--dim)}
+.conf-row .pct{font-family:Archivo,sans-serif;font-size:1.15rem;font-weight:900;font-variant-numeric:tabular-nums}
+.conf-row .conf-bar{grid-column:3/-1;height:.5rem}
 .leader-row{display:flex;align-items:center;gap:.55rem;padding:.45rem 0;border-top:1px solid var(--border);font-size:.92rem}
 .leader-row:first-of-type{border-top:none}
 .leader-row .rank{color:var(--dim);font-weight:800;width:1.1rem;text-align:center}
@@ -340,6 +348,33 @@ function forecastTop4(){
     <div style="text-align:right;margin-top:.6rem">
     <button class="link-btn" data-go="Bracket">Full playoff bracket →</button></div></div>`;
 }
+/* Conference-title odds come from the same Monte Carlo run as the Super
+   Bowl forecast: confPct is how often each team won its conference
+   championship game across the 8,000 simulated brackets. */
+function conferenceForecast(){
+  const rows=forecast();
+  const trophies={AFC:"Lamar Hunt Trophy",NFC:"George Halas Trophy"};
+  let h=`<h2 class="date-h">Conference championship forecast</h2><div class="grid2">`;
+  ["AFC","NFC"].forEach(conf=>{
+    const contenders=rows.filter(r=>r.team.conference===conf)
+      .sort((a,b)=>b.confPct-a.confPct).slice(0,4);
+    const max=Math.max(...contenders.map(r=>r.confPct),1);
+    h+=`<section class="card"><div class="div-h"><h3>${conf} Championship</h3>
+      <span class="conf-tag">${trophies[conf]}</span></div>
+      <p class="sub" style="margin:.1rem 0 .6rem">${POSTSEASON.conference} · chance to win the ${conf} title</p>
+      ${contenders.map((r,i)=>`<div class="conf-row${i===0?" fav":""}"><span class="rank">${i+1}</span>${logo(r.team.abbr,36)}
+        <span><span class="nm">${esc(r.team.name)}</span><br>
+        <span class="meta">${recordLabel(r.team)} · No. ${r.team.seed} seed</span></span>
+        <span class="pct">${r.confPct.toFixed(1)}%</span>
+        <span class="bar-track conf-bar"><span class="bar-fill${i===0?" gold":""}"
+          style="display:block;width:${Math.max(2,r.confPct/max*100)}%"></span></span></div>`).join("")}
+      </section>`;
+  });
+  h+=`</div><p class="note" style="margin-top:.6rem">Top four contenders per conference from the same
+    8,000-simulation model as the Super Bowl forecast — it recomputes as the live standings change.
+    <button class="link-btn" data-go="Forecast">Full forecast →</button></p>`;
+  return h;
+}
 function pageHead(title, sub){
   return `<div class="page-head"><h1>${esc(title)}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>`;
 }
@@ -416,8 +451,9 @@ function divisionsView(){
       ${seeds.slice(0,7).map(row).join("")}
       <p class="round-h">In the hunt</p>${seeds.slice(7,11).map(row).join("")}</section>`;
   });
-  h+=`</div>
-  <section class="card" style="margin-top:1.25rem"><h3 class="disp" style="margin:0 0 .5rem">How seeding works</h3>
+  h+=`</div>`;
+  h+=conferenceForecast();
+  h+=`<section class="card" style="margin-top:1.25rem"><h3 class="disp" style="margin:0 0 .5rem">How seeding works</h3>
   <p class="note">Per the NFL playoff format, the four <strong>division winners</strong> in each conference are seeded
   <strong>1–4</strong> by record, and the three best remaining teams take the <strong>wild-card seeds 5–7</strong> —
   a wild-card team can never out-seed a division winner, even with a better record. The No. 1 seed gets a first-round bye
