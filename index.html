@@ -50,10 +50,19 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5rem;margin:1.25rem 0 .75rem}
 .page-head h1{font-size:1.9rem;font-weight:900;letter-spacing:-.02em;margin:0}
 .sub{color:var(--dim);font-size:.9rem}
-.banner{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;
-  border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.45rem 1rem;font-size:.9rem}
-.banner .top4{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
-.banner .t{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+/* Forecast bubble: generous padding and a softened radius (not a full
+   pill) so when the top-4 wraps to several rows on a phone, the curved
+   corners don't crowd or clip the trophy, teams, or the simulation link. */
+.banner{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.85rem 1.6rem;
+  border:1px solid var(--border);background:var(--surface);border-radius:1.6rem;padding:1.05rem 1.45rem;font-size:.9rem}
+.banner .top4{display:flex;align-items:center;gap:.75rem 1.15rem;flex-wrap:wrap;min-width:0}
+.banner .t{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
+@media(max-width:640px){
+  .banner{padding:1.15rem 1.3rem;gap:.9rem 1.25rem}
+  /* Separators would dangle at the end of a wrapped row; spacing alone
+     keeps the teams distinct on narrow screens. */
+  .banner .banner-sep{display:none}
+}
 .link-btn{color:var(--accent);font-weight:700;font-size:.9rem;padding:.3rem .2rem}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.6rem 0}
 .filters select{border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:.35rem .8rem;font-size:.9rem}
@@ -374,6 +383,12 @@ const STRINGS={
    de:"{shown} von {total} Spielen · {team} · {venue} · gesamte Saison {season}"},
  fullSeason:{en:"Full season",es:"Temporada completa",de:"Gesamte Saison"},
  liveGames:{en:"Live now",es:"En vivo ahora",de:"Jetzt live"},
+ noLiveUpcoming:{en:"No games live right now — showing upcoming games.",
+   es:"No hay partidos en vivo ahora — mostrando los próximos partidos.",
+   de:"Gerade keine Spiele live — anstehende Spiele werden gezeigt."},
+ noLiveAll:{en:"No games live right now — showing all games.",
+   es:"No hay partidos en vivo ahora — mostrando todos los partidos.",
+   de:"Gerade keine Spiele live — alle Spiele werden gezeigt."},
  upcomingGames:{en:"Upcoming games",es:"Próximos partidos",de:"Anstehende Spiele"},
  pastGames:{en:"Past games",es:"Partidos anteriores",de:"Vergangene Spiele"},
  sbForecast:{en:"Super Bowl forecast",es:"Pronóstico del Super Bowl",de:"Super-Bowl-Prognose"},
@@ -703,7 +718,7 @@ function fmtLeaderVal(v){
   }
   return s;
 }
-const state = {lang:detectLang(), tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"ALL",
+const state = {lang:detectLang(), tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"inprogress",
   confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:"", bxScroll:0};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1091,15 +1106,24 @@ function gamesView(){
   const baseFiltered=games.filter(g=>
     (state.teamFilter==="ALL"||g.home.abbr===state.teamFilter||g.away.abbr===state.teamFilter)&&
     (state.venueFilter==="ALL"||g.venueName===state.venueFilter));
-  const filtered=baseFiltered.filter(g=>
+  let filtered=baseFiltered.filter(g=>
     state.statusFilter==="ALL"||g.status===state.statusFilter);
+  /* Live is the default filter, but most of the week nothing is live:
+     keep the Live chip selected and fall back to upcoming games (or all
+     games when none are upcoming either) instead of an empty list. */
+  let liveFallback=null;
+  if(state.statusFilter==="inprogress"&&!filtered.length&&baseFiltered.length){
+    const upcoming=baseFiltered.filter(g=>g.status==="scheduled");
+    if(upcoming.length){filtered=upcoming;liveFallback="upcoming";}
+    else{filtered=baseFiltered;liveFallback="all";}
+  }
   const teamName=teamMode&&teamByAbbr[state.teamFilter]
     ?teamByAbbr[state.teamFilter].name:state.teamFilter;
   const sel=weekOptions().find(w=>w.key===state.weekKey);
   const top4=forecast().slice(0,4);
   let h=`<div class="banner"><div class="top4"><span class="place-icon" style="display:inline-flex;line-height:0" title="${esc(t("placeTitle1"))}">${lombardiIcon(22)}</span>
     ${top4.map(r=>`<span class="t">${logo(r.team.abbr,20)}<strong>${esc(r.team.abbr)}</strong>
-      <span class="sub">${fmtPct(r.sbPct,0)}</span></span>`).join('<span style="color:var(--border)">|</span>')}
+      <span class="sub">${fmtPct(r.sbPct,0)}</span></span>`).join('<span class="banner-sep" style="color:var(--border)">|</span>')}
     <span class="sub">${esc(t("sbForecast"))}</span></div>
     <button class="link-btn" data-go="Bracket">${esc(t("runSim"))}</button></div>`;
   h+=pageHead(t("tab.Games"), seasonMode
@@ -1122,6 +1146,9 @@ function gamesView(){
       aria-pressed="${state.teamFilter===tm.abbr}" aria-label="${esc(t("showTeamGames",{name:tm.name}))}"
       ${state.teamFilter===tm.abbr?`style="border-color:${esc(tm.color)}"`:""}>${logo(tm.abbr,18)}${tm.abbr}</button>`).join("")}
     </div>`;
+  if(liveFallback){
+    h+=`<p class="note" style="margin:.2rem 0 .4rem">${esc(t(liveFallback==="upcoming"?"noLiveUpcoming":"noLiveAll"))}</p>`;
+  }
   if(!filtered.length){
     h+=`<p class="empty">${esc(t(!seasonMode&&state.weekKey.startsWith("3-")?"noGamesPost":"noGames"))}</p>`;
   }
@@ -1150,8 +1177,15 @@ function gamesView(){
       });
     });
   }else{
+    /* Live games lead, ahead of the by-date list, so a game in progress
+       is never buried under earlier finals from the same week. */
+    const liveNow=filtered.filter(g=>g.status==="inprogress");
+    const rest=filtered.filter(g=>g.status!=="inprogress");
+    if(liveNow.length){
+      h+=`<h2 class="date-h">${esc(t("liveGames"))} <span class="count">(${liveNow.length})</span></h2><div class="grid2">${liveNow.map(gameCard).join("")}</div>`;
+    }
     const byDate=new Map();
-    filtered.forEach(g=>{const k=dateLabel(g.date); if(!byDate.has(k))byDate.set(k,[]); byDate.get(k).push(g);});
+    rest.forEach(g=>{const k=dateLabel(g.date); if(!byDate.has(k))byDate.set(k,[]); byDate.get(k).push(g);});
     byDate.forEach((dayGames,date)=>{
       h+=`<h2 class="date-h">${esc(date)}</h2><div class="grid2">${dayGames.map(gameCard).join("")}</div>`;
     });
@@ -2215,7 +2249,9 @@ function bind(){
   if(wk) wk.onchange=()=>{
     if(!wk.value) return; /* "Full season" placeholder while a venue/team filter is on */
     state.weekKey=wk.value; state.weekTouched=true;
-    state.venueFilter="ALL"; state.teamFilter="ALL"; state.statusFilter="ALL";
+    /* Keep the status filter (Live by default) when browsing weeks;
+       its no-live fallback covers weeks with nothing in progress. */
+    state.venueFilter="ALL"; state.teamFilter="ALL";
     render(); refreshWeek(state.weekKey);
   };
   const vn=document.getElementById("venue-select");
