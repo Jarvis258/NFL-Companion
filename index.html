@@ -240,6 +240,18 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
   text-align:center;gap:.45rem;padding:.4rem .2rem}
 .bx-sb-title{font-family:Archivo,sans-serif;font-weight:900;font-size:1.45rem;letter-spacing:.05em;line-height:1.05}
 .bx-sb-sub{font-size:.72rem;color:var(--bx-dim);line-height:1.4;max-width:15rem}
+/* Broadcast block directly under the SUPER BOWL LXI title: the Watch
+   region/language label, station logo badges + channel names, and a
+   short caveat where a regional Super Bowl listing is not confirmed.
+   Everything centers and wraps inside the narrow center column. */
+.bx-sb-broadcast-wrap{display:flex;flex-direction:column;align-items:center;gap:.28rem;max-width:15rem}
+.bx-sb-region{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.02em;color:var(--bx-dim);line-height:1.3}
+.bx-sb-broadcast{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:.3rem .45rem;margin:0;max-width:15rem;font-size:.82rem;font-weight:700;color:#fff;line-height:1.3}
+.bx-sb-note{margin:0;max-width:15rem;font-size:.66rem;color:#e8d9ae;line-height:1.35}
+/* No slash separators here: they would dangle at the end of a wrapped
+   row in the narrow center column; the gap alone separates channels. */
+.bx-sb-broadcast .net-sep{display:none}
 .bx-center .bx-match{width:100%;max-width:15rem}
 .bx-vs{font-family:Archivo,sans-serif;font-weight:900;font-size:.72rem;letter-spacing:.14em;color:var(--bx-dim)}
 .bx-champ-slot{width:100%;max-width:15rem}
@@ -846,6 +858,8 @@ function netBadge(name){
       <text x="21" y="10.5" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="9.5" font-weight="800" fill="#fff">prime</text>
       <path d="M9 12.2Q21 16.4 32 11.6" fill="none" stroke="#ff9900" stroke-width="1.7" stroke-linecap="round"/>
       <path d="M29.6 10.4 32.6 11.4 30.8 13.4Z" fill="#ff9900"/>`);
+  if(key==="espn deportes")
+    return word("0 0 74 16","#d6002a","ESPN Deportes","#fff",7.5);
   if(key==="espn"||key.startsWith("espn"))
     return word("0 0 40 16","#d6002a","ESPN","#fff",10.5);
   if(key==="abc"||key.startsWith("abc "))
@@ -903,6 +917,8 @@ function netBadge(name){
     return word("0 0 46 16","#8e2a7a","TUDN","#fff",10.5);
   if(key.includes("vix"))
     return word("0 0 34 16","#6c2bd9","ViX","#fff",10.5);
+  if(key.includes("univision"))
+    return word("0 0 62 16","#4b2e83","Univision","#fff",8.5);
   if(key.startsWith("canal"))
     return word("0 0 54 16","#e87722",esc(name),"#fff",8.5);
   if(key.startsWith("rtl")){
@@ -1616,6 +1632,8 @@ function bracketView(){
   }
   const nfc=bxConfColumns("NFC"), afc=bxConfColumns("AFC");
   const sbN=bxSlotTeam("sb-NFC"), sbA=bxSlotTeam("sb-AFC");
+  /* Super Bowl broadcasters under the LXI title follow the Watch region
+     and the selected language; the mapping lives with the Watch data. */
   const champ=bxSlotTeam("champion");
   const targetMeta=state.bxTarget?BX_SLOTS[state.bxTarget]:null;
   let h=pageHead(t("tab.Bracket"),esc(t("bracketSub")));
@@ -1636,6 +1654,7 @@ function bracketView(){
       <div class="bx-center-in">
         <div title="Vince Lombardi Trophy">${lombardiIcon(72)}</div>
         <div class="bx-sb-title">SUPER BOWL LXI</div>
+        ${superBowlBroadcastHtml()}
         <p class="bx-sb-sub">${esc(t("ps.superBowl"))}<br>${esc(t("neutralSite"))}</p>
         ${bxMatch(bxSlot("sb-NFC",false)+`<p class="bx-vs">VS</p>`+bxSlot("sb-AFC",true),
           bxProbLine(sbN,sbA,true))}
@@ -1835,6 +1854,55 @@ const WATCH_REGIONS=[
      es:"Los partidos de eventos especiales, como el día de Navidad, se transmiten en Netflix en muchos mercados; la disponibilidad varía según el país.",
      de:"Special-Event-Spiele wie am Weihnachtstag streamen in vielen Märkten auf Netflix; die Verfügbarkeit variiert je nach Land."}]]}
 ];
+/* Super Bowl LXI broadcasters for the bracket center, keyed by the Watch
+   region. The selected language matters in the United States: Spanish
+   gets ESPN Deportes and Univision instead of the English ESPN / ABC /
+   Disney+ line. Other regions keep their local broadcasters, with the
+   broadcast language named in the label; Canada and Mexico carry a
+   caveat where the Super Bowl listing is not yet confirmed. */
+const SB_BROADCASTS={
+ us:{channels:["ESPN","ABC","Disney+"],
+   language:{en:"English",es:"inglés",de:"Englisch"}},
+ usEs:{channels:["ESPN Deportes","Univision"],
+   label:{en:"United States · Spanish",es:"Estados Unidos · español",de:"USA · Spanisch"}},
+ ca:{channels:["CTV","TSN","RDS"],
+   language:{en:"English / French",es:"inglés / francés",de:"Englisch / Französisch"},
+   note:{en:"Not yet officially announced for Super Bowl LXI",
+     es:"Aún no anunciado oficialmente para el Super Bowl LXI",
+     de:"Für Super Bowl LXI noch nicht offiziell angekündigt"}},
+ uk:{channels:["Sky Sports","5","Virgin Media"],
+   language:{en:"English",es:"inglés",de:"Englisch"},
+   note:{en:"5 in the UK · Virgin Media in Ireland",
+     es:"5 en el Reino Unido · Virgin Media en Irlanda",
+     de:"5 im Vereinigten Königreich · Virgin Media in Irland"}},
+ mx:{channels:["Canal 5","ESPN","FOX"],
+   language:{en:"Spanish",es:"español",de:"Spanisch"},
+   note:{en:"ESPN coverage not yet confirmed",
+     es:"Cobertura de ESPN aún por confirmar",
+     de:"ESPN-Übertragung noch nicht bestätigt"}},
+ latam:{channels:["ESPN","Disney+"],
+   language:{en:"Spanish / Portuguese",es:"español / portugués",de:"Spanisch / Portugiesisch"}},
+ de:{channels:["RTL","RTL+"],
+   language:{en:"German",es:"alemán",de:"Deutsch"}},
+ au:{channels:["Seven","7plus","Disney+"],
+   language:{en:"English",es:"inglés",de:"Englisch"}},
+ world:{channels:["DAZN"],
+   language:{en:"multiple languages",es:"varios idiomas",de:"mehrere Sprachen"},
+   note:{en:"Availability varies by country",
+     es:"La disponibilidad varía según el país",
+     de:"Verfügbarkeit je nach Land"}}
+};
+function superBowlBroadcastHtml(){
+  const region=WATCH_REGIONS.find(r=>r.id===state.watchRegion)||WATCH_REGIONS[0];
+  const entry=(region.id==="us"&&state.lang==="es")
+    ?SB_BROADCASTS.usEs:(SB_BROADCASTS[region.id]||SB_BROADCASTS.world);
+  const label=entry.label?L(entry.label):`${L(region.label)} · ${L(entry.language)}`;
+  return `<div class="bx-sb-broadcast-wrap" data-sb-broadcast-region="${region.id}" data-sb-broadcast-lang="${state.lang}">
+    <p class="bx-sb-region">${esc(label)}</p>
+    <p class="bx-sb-broadcast broadcast">${broadcastHtml(entry.channels.join(" / "))}</p>
+    ${entry.note?`<p class="bx-sb-note">${esc(L(entry.note))}</p>`:""}
+  </div>`;
+}
 function regionPicker(activeId){
   return `<div class="region-picker" role="group" aria-label="${esc(t("watchingFrom"))}">
     <span class="rp-label" id="rp-label">${esc(t("watchingFrom"))}</span>
