@@ -151,16 +151,25 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .bx-hint{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:.7rem 0 .6rem;font-size:.9rem;color:var(--dim)}
 .bx-hint strong{color:var(--text)}
 .bx-hint .bx-msg{color:var(--text);font-weight:700}
+/* The board is always one mirrored row — NFC Wild Card through the Super
+   Bowl in the middle to the AFC Wild Card — at a fixed readable width.
+   On screens too narrow for it (phones), the wrapper scrolls sideways
+   instead of stacking the conferences vertically; on desktop it fits. */
+.bx-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;border-radius:1.1rem;
+  padding-bottom:.35rem;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#3d4a68 transparent}
+.bx-scroll::-webkit-scrollbar{height:8px}
+.bx-scroll::-webkit-scrollbar-thumb{background:#3d4a68;border-radius:999px}
+.bx-scroll::-webkit-scrollbar-track{background:transparent}
+.bx-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bx-scroll-hint{display:none;margin:.1rem 0 .5rem;font-size:.85rem;font-weight:600;color:var(--dim)}
+@media(max-width:1059px){.bx-scroll-hint{display:block}}
 .bx{--bx-line:rgba(255,255,255,.22);--bx-dim:#9aa7bd;--bx-gold:#e3b341;
   background:radial-gradient(120% 90% at 50% 0%,#232f47 0%,#141b2a 55%,#0d1220 100%);
-  border:1px solid #2a3550;border-radius:1.1rem;padding:1rem .8rem 1.1rem;color:#f2f5fb;
-  display:grid;gap:.55rem;align-items:stretch;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  grid-template-areas:"nwc ndiv nchamp" "center center center" "achamp adiv awc";}
-@media(min-width:980px){
-  .bx{grid-template-columns:repeat(7,minmax(0,1fr));gap:.7rem;padding:1.1rem 1rem 1.2rem;
-    grid-template-areas:"nwc ndiv nchamp center achamp adiv awc";}
-}
+  border:1px solid #2a3550;border-radius:1.1rem;padding:1.1rem 1rem 1.2rem;color:#f2f5fb;
+  display:grid;gap:.7rem;align-items:stretch;min-width:64rem;
+  grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr) repeat(3,minmax(0,1fr));
+  grid-template-areas:"nwc ndiv nchamp center achamp adiv awc";}
 .bx-col{display:flex;flex-direction:column;min-width:0}
 .bx-col.nwc{grid-area:nwc}.bx-col.ndiv{grid-area:ndiv}.bx-col.nchamp{grid-area:nchamp}
 .bx-col.awc{grid-area:awc}.bx-col.adiv{grid-area:adiv}.bx-col.achamp{grid-area:achamp}
@@ -172,12 +181,10 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .bx-conf-big{font-family:Archivo,sans-serif;font-weight:900;font-size:1.7rem;letter-spacing:.06em;line-height:1}
 .bx-col-body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:.7rem}
 .bx-match{position:relative;display:flex;flex-direction:column;gap:.28rem}
-@media(min-width:980px){
-  .bx-match.link-r::after,.bx-match.link-l::after{content:"";position:absolute;top:50%;width:.72rem;
-    border-top:2px solid var(--bx-line)}
-  .bx-match.link-r::after{left:100%}
-  .bx-match.link-l::after{right:100%}
-}
+.bx-match.link-r::after,.bx-match.link-l::after{content:"";position:absolute;top:50%;width:.72rem;
+  border-top:2px solid var(--bx-line)}
+.bx-match.link-r::after{left:100%}
+.bx-match.link-l::after{right:100%}
 .bx-prob{font-size:.66rem;color:var(--bx-dim);text-align:center;font-variant-numeric:tabular-nums;line-height:1.25}
 .bx-team{display:flex;align-items:center;gap:.42rem;width:100%;min-height:2.55rem;text-align:left;color:#fff;
   border-radius:.5rem;padding:.3rem .45rem;border:2px solid rgba(255,255,255,.28);cursor:grab;
@@ -447,6 +454,9 @@ const STRINGS={
  bxHint:{en:"<strong>Tap a team</strong> to advance them to the next round right away — no need to pick their opponent first. <strong>Drag</strong> for custom matchups, or tap an open slot, then a team. Tap × to clear a slot.",
    es:"<strong>Toca un equipo</strong> para avanzarlo enseguida a la siguiente ronda, sin necesidad de elegir primero a su rival. <strong>Arrastra</strong> para crear cruces a medida, o toca un espacio libre y luego un equipo. Toca × para vaciar un espacio.",
    de:"<strong>Tippe auf ein Team</strong>, um es sofort in die nächste Runde vorrücken zu lassen — du musst seinen Gegner nicht zuerst wählen. <strong>Ziehen</strong> für eigene Paarungen, oder tippe auf einen freien Platz und dann auf ein Team. Tippe auf ×, um einen Platz zu leeren."},
+ bxScrollHint:{en:"Scroll sideways to follow the bracket — NFC → Super Bowl → AFC.",
+   es:"Desliza hacia los lados para seguir el cuadro: NFC → Super Bowl → AFC.",
+   de:"Scrolle seitlich, um dem Bracket zu folgen — NFC → Super Bowl → AFC."},
  boardAria:{en:"Playoff bracket board",es:"Cuadro de playoffs",de:"Playoff-Bracket"},
  neutralSite:{en:"Neutral site — no home-field edge",es:"Sede neutral: sin ventaja de local",
    de:"Neutraler Ort — kein Heimvorteil"},
@@ -694,7 +704,7 @@ function fmtLeaderVal(v){
   return s;
 }
 const state = {lang:detectLang(), tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"ALL",
-  confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:""};
+  confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:"", bxScroll:0};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const logo = (abbr,size) => `<img class="logo" src="assets/logos/${esc(String(abbr).toLowerCase())}.png" alt="" width="${size||28}" height="${size||28}" loading="lazy" onerror="this.style.visibility='hidden'">`;
@@ -1571,7 +1581,9 @@ function bracketView(){
         <button class="chip" id="bx-cancel">${esc(t("cancel"))}</button>`
       :`<span>${t("bxHint")}</span>`}
       ${state.bxMsg?`<span class="bx-msg">${esc(state.bxMsg)}</span>`:""}</div>`;
-  h+=`<div class="bx" aria-label="${esc(t("boardAria"))}">
+  h+=`<p class="bx-scroll-hint">${esc(t("bxScrollHint"))}</p>
+  <div class="bx-scroll" id="bx-scroll" tabindex="0" role="region" aria-label="${esc(t("boardAria"))}">
+  <div class="bx">
     ${nfc.wc}${nfc.div}${nfc.champ}
     <section class="bx-col bx-center" aria-label="Super Bowl LXI">
       <div class="bx-center-in">
@@ -1588,7 +1600,7 @@ function bracketView(){
       </div>
     </section>
     ${afc.champ}${afc.div}${afc.wc}
-  </div>`;
+  </div></div>`;
   h+=forecastTop4();
   return h;
 }
@@ -2236,7 +2248,14 @@ function bind(){
     state.weekKey=currentWeekKey(); state.weekTouched=false;
     go("Games"); refreshSeasonFilterWeeks();});
   /* Bracket board: tap a team to advance them; HTML5 drag on desktop and
-     tap-slot-then-team anywhere for custom placements. */
+     tap-slot-then-team anywhere for custom placements. The board scrolls
+     sideways on narrow screens, so keep its scroll position across the
+     re-render a tap triggers instead of snapping back to the NFC edge. */
+  const bxScroll=document.getElementById("bx-scroll");
+  if(bxScroll){
+    bxScroll.scrollLeft=state.bxScroll||0;
+    bxScroll.addEventListener("scroll",()=>{state.bxScroll=bxScroll.scrollLeft;},{passive:true});
+  }
   let dragAbbr=null;
   document.querySelectorAll("[data-drag-team]").forEach(b=>{
     b.addEventListener("dragstart",e=>{
