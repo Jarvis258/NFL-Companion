@@ -84,9 +84,21 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 @media(min-width:960px){.grid3{grid-template-columns:1fr 1fr 1fr}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem}
 .card.gold{border-color:var(--gold);background:var(--gold-bg)}
-.game-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;font-size:.78rem;color:var(--dim)}
-.game-meta .venue{font-weight:700;color:var(--text)}
-.weather{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+/* Game card ("bubble"): a flex column so the day/date + kickoff row
+   (.game-status) always sits at the very bottom, even when a neighboring
+   card in the grid is taller. */
+.card.game-card{display:flex;flex-direction:column}
+/* Card header in two aligned columns: venue name with the city/state
+   right below it on the left; station logo with the weather right below
+   it on the right, the logo's left edge lined up with the weather icon.
+   Explicit grid areas keep that placement when broadcast or weather is
+   missing, and let the venue wrap instead of squeezing the right column. */
+.game-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+  column-gap:1rem;row-gap:.3rem;font-size:.78rem;color:var(--dim);line-height:1.35}
+.game-meta .venue{grid-area:1/1;font-weight:700;color:var(--text)}
+.game-meta .venue-city{grid-area:2/1}
+.game-meta .broadcast{grid-area:1/2;justify-self:start}
+.weather{grid-area:2/2;justify-self:start;display:inline-flex;align-items:center;gap:.35rem;min-width:0}
 .weather svg{width:17px;height:17px;flex-shrink:0}
 .w-sun,.w-cloudSun{color:var(--gold)} .w-cloud,.w-fog,.w-wind{color:var(--dim)}
 .w-rain,.w-snow,.w-storm{color:var(--accent)}
@@ -117,7 +129,7 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .side .nm.loser{font-weight:600;color:var(--dim)}
 .side .rec{font-size:.78rem;color:var(--dim)}
 .side .score{margin-left:auto;font-family:Archivo,sans-serif;font-size:1.3rem;font-weight:900;font-variant-numeric:tabular-nums}
-.game-status{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.78rem;font-weight:800;margin-top:.45rem}
+.game-status{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.78rem;font-weight:800;margin:auto 0 0;padding-top:.6rem}
 .game-date{color:var(--dim);font-weight:600;white-space:nowrap}
 .final{color:var(--red)} .kick{color:var(--dim);font-weight:600}
 /* Live games: a slowly flashing LIVE badge where "Final" sits on finished
@@ -383,12 +395,6 @@ const STRINGS={
    de:"{shown} von {total} Spielen · {team} · {venue} · gesamte Saison {season}"},
  fullSeason:{en:"Full season",es:"Temporada completa",de:"Gesamte Saison"},
  liveGames:{en:"Live now",es:"En vivo ahora",de:"Jetzt live"},
- noLiveUpcoming:{en:"No games live right now — showing upcoming games.",
-   es:"No hay partidos en vivo ahora — mostrando los próximos partidos.",
-   de:"Gerade keine Spiele live — anstehende Spiele werden gezeigt."},
- noLiveAll:{en:"No games live right now — showing all games.",
-   es:"No hay partidos en vivo ahora — mostrando todos los partidos.",
-   de:"Gerade keine Spiele live — alle Spiele werden gezeigt."},
  upcomingGames:{en:"Upcoming games",es:"Próximos partidos",de:"Anstehende Spiele"},
  pastGames:{en:"Past games",es:"Partidos anteriores",de:"Vergangene Spiele"},
  sbForecast:{en:"Super Bowl forecast",es:"Pronóstico del Super Bowl",de:"Super-Bowl-Prognose"},
@@ -718,7 +724,7 @@ function fmtLeaderVal(v){
   }
   return s;
 }
-const state = {lang:detectLang(), tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"inprogress",
+const state = {lang:detectLang(), tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"inprogress", statusAuto:true,
   confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:"", bxScroll:0};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -967,9 +973,13 @@ function gameCard(g){
   const status = g.status==="final" ? `<span class="final">${esc(t("final"))}</span>`
     : g.status==="inprogress" ? `<span><span class="live-badge">● ${esc(t("live"))}</span>${liveDetail?` <span class="live-detail">${esc(liveDetail)}</span>`:""}</span>`
     : `<span class="kick">${esc(t("kickoffAt",{time:kickoff(g.date)}))}</span>`;
-  return `<article class="card${isSB?" gold":""}">
-    <div class="game-meta"><span class="venue">${esc(g.venueName)}</span><span>${esc(g.venueCity)}</span>
-    ${g.broadcast?`<span class="broadcast"><span aria-hidden="true">·</span>${broadcastHtml(g.broadcast)}</span>`:""}
+  /* Header: venue over city/state (left), station logo over weather
+     (right, left edges aligned); day/date + kickoff pinned to the
+     bottom of the card by .game-status. DOM order stays venue, city,
+     station, weather for screen readers; grid areas do the placing. */
+  return `<article class="card game-card${isSB?" gold":""}">
+    <div class="game-meta"><span class="venue">${esc(g.venueName)}</span>${g.venueCity?`<span class="venue-city">${esc(g.venueCity)}</span>`:""}
+    ${g.broadcast?`<span class="broadcast">${broadcastHtml(g.broadcast)}</span>`:""}
     ${g.weather?`<span class="weather">${weatherIcon(g.weather.condition)}<span>${tempLabel(g.weather.temp)} · ${esc(weatherLabel(g.weather.condition))}</span></span>`:""}
     </div>${side(g.away)}${side(g.home)}
     <p class="game-status"><span class="game-date">${gameDate(g.date)}</span>${status}</p></article>`;
@@ -1106,17 +1116,23 @@ function gamesView(){
   const baseFiltered=games.filter(g=>
     (state.teamFilter==="ALL"||g.home.abbr===state.teamFilter||g.away.abbr===state.teamFilter)&&
     (state.venueFilter==="ALL"||g.venueName===state.venueFilter));
-  let filtered=baseFiltered.filter(g=>
-    state.statusFilter==="ALL"||g.status===state.statusFilter);
-  /* Live is the default filter, but most of the week nothing is live:
-     keep the Live chip selected and fall back to upcoming games (or all
-     games when none are upcoming either) instead of an empty list. */
-  let liveFallback=null;
-  if(state.statusFilter==="inprogress"&&!filtered.length&&baseFiltered.length){
-    const upcoming=baseFiltered.filter(g=>g.status==="scheduled");
-    if(upcoming.length){filtered=upcoming;liveFallback="upcoming";}
-    else{filtered=baseFiltered;liveFallback="all";}
+  /* The status chip follows the games until the visitor picks one
+     themselves: Live while a game in view is in progress, Upcoming when
+     none is, All once the week is finished. Every data refresh
+     re-renders, so the view flips on its own as games start and end.
+     Picking Live with nothing in progress moves to Upcoming (or All)
+     instead of an empty list, and re-arms the auto switch so the next
+     kickoff brings Live back; a manual All/Upcoming pick is respected. */
+  const hasLive=baseFiltered.some(g=>g.status==="inprogress");
+  const hasUpcoming=baseFiltered.some(g=>g.status==="scheduled");
+  if(baseFiltered.length&&state.statusAuto){
+    state.statusFilter=hasLive?"inprogress":hasUpcoming?"scheduled":"ALL";
+  }else if(baseFiltered.length&&state.statusFilter==="inprogress"&&!hasLive){
+    state.statusFilter=hasUpcoming?"scheduled":"ALL";
+    state.statusAuto=true;
   }
+  const filtered=baseFiltered.filter(g=>
+    state.statusFilter==="ALL"||g.status===state.statusFilter);
   const teamName=teamMode&&teamByAbbr[state.teamFilter]
     ?teamByAbbr[state.teamFilter].name:state.teamFilter;
   const sel=weekOptions().find(w=>w.key===state.weekKey);
@@ -1146,9 +1162,6 @@ function gamesView(){
       aria-pressed="${state.teamFilter===tm.abbr}" aria-label="${esc(t("showTeamGames",{name:tm.name}))}"
       ${state.teamFilter===tm.abbr?`style="border-color:${esc(tm.color)}"`:""}>${logo(tm.abbr,18)}${tm.abbr}</button>`).join("")}
     </div>`;
-  if(liveFallback){
-    h+=`<p class="note" style="margin:.2rem 0 .4rem">${esc(t(liveFallback==="upcoming"?"noLiveUpcoming":"noLiveAll"))}</p>`;
-  }
   if(!filtered.length){
     h+=`<p class="empty">${esc(t(!seasonMode&&state.weekKey.startsWith("3-")?"noGamesPost":"noGames"))}</p>`;
   }
@@ -1963,7 +1976,9 @@ function rulebookView(){
    fetches ESPN's public scoreboard + standings (CORS-open) and swaps them in,
    recomputing the playoff picture and forecast from the live standings. Stat
    leaders refresh in the background. Any failure quietly keeps the snapshot.
-   Polls about every 60s while games are in progress, every 5 minutes otherwise. */
+   Polls every minute while games are in progress and every 3 minutes
+   otherwise, so scores, standings and the Live/Upcoming view stay
+   current without a reload. */
 if(!DATA.seasonType) DATA.seasonType=2;
 const SNAPSHOT_AT=DATA.fetchedAt;
 const live={isLive:false,updatedAt:null,inProgress:false,inFlight:false,timer:null,signature:"",leadersAt:0,postseasonAt:0,weekFetches:{}};
@@ -2083,7 +2098,7 @@ async function resolveAthlete(ref){
   return info;
 }
 async function refreshLeaders(){
-  if(Date.now()-live.leadersAt<10*60*1000) return;
+  if(Date.now()-live.leadersAt<5*60*1000) return;
   live.leadersAt=Date.now();
   try{
     const url="https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/"+DATA.season+"/types/2/leaders?limit=5";
@@ -2126,15 +2141,17 @@ function updateLiveIndicator(){
     el.title=t("snapshotTitle");
   }
 }
+/* One timer at a time: a minute between polls while a game is in
+   progress, three minutes otherwise. */
 function schedulePoll(){
   if(live.timer) clearTimeout(live.timer);
   live.timer=setTimeout(()=>{
     if(document.hidden){schedulePoll();return;}
     refreshLive();
-  },live.inProgress?60000:300000);
+  },live.inProgress?60000:180000);
 }
 async function refreshLive(){
-  if(live.inFlight) return;
+  if(live.inFlight){schedulePoll();return;}
   live.inFlight=true;
   try{
     const results=await Promise.allSettled([fetchJSON(ESPN_SCOREBOARD),fetchJSON(ESPN_STANDINGS)]);
@@ -2149,6 +2166,10 @@ async function refreshLive(){
       const ae=document.activeElement;
       const editing=ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&$main.contains(ae);
       if(changed&&!editing) render();
+      /* Keep whatever else is on screen current too: a browsed week
+         other than the current one, or a team/venue season list. */
+      if(state.teamFilter!=="ALL"||state.venueFilter!=="ALL") refreshSeasonFilterWeeks();
+      else if(state.weekKey!==currentWeekKey()) refreshWeek(state.weekKey);
       refreshLeaders();
     }else{
       updateLiveIndicator();
@@ -2166,13 +2187,19 @@ async function refreshWeek(key){
   live.weekFetches[key]=true;
   try{
     const payload=await fetchJSON(ESPN_SCOREBOARD+"?seasontype="+parts[0]+"&week="+parts[1]);
+    const before=JSON.stringify(DATA.weeks[key]||null);
     if(applyScoreboard(payload,key)){
       if(!live.isLive){live.isLive=true;live.updatedAt=Date.now();}
       updateLiveIndicator();
+      /* Periodic refreshes land here too; only re-render when the
+         week's games actually changed, so reading isn't disturbed. */
+      const changed=JSON.stringify(DATA.weeks[key])!==before;
+      const ae=document.activeElement;
+      const editing=ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&$main.contains(ae);
       const seasonFilter=state.venueFilter!=="ALL"||state.teamFilter!=="ALL";
-      if(((state.weekKey===key||seasonFilter)&&state.tab==="Games")
+      if(changed&&!editing&&(((state.weekKey===key||seasonFilter)&&state.tab==="Games")
         ||(state.weekKey===key&&state.tab==="Watch")
-        ||(key.startsWith("3-")&&state.tab==="Bracket")) render();
+        ||(key.startsWith("3-")&&state.tab==="Bracket"))) render();
     }
   }catch(e){/* keep the snapshot week */}
   finally{ delete live.weekFetches[key]; }
@@ -2249,8 +2276,8 @@ function bind(){
   if(wk) wk.onchange=()=>{
     if(!wk.value) return; /* "Full season" placeholder while a venue/team filter is on */
     state.weekKey=wk.value; state.weekTouched=true;
-    /* Keep the status filter (Live by default) when browsing weeks;
-       its no-live fallback covers weeks with nothing in progress. */
+    /* The status chip re-resolves for the new week (Live/Upcoming/All)
+       unless the visitor picked All/Upcoming themselves. */
     state.venueFilter="ALL"; state.teamFilter="ALL";
     render(); refreshWeek(state.weekKey);
   };
@@ -2259,16 +2286,16 @@ function bind(){
     state.venueFilter=vn.value;
     /* A fresh venue pick shows every game there, past and upcoming, so
        clear any status narrowing; a team filter already on still stacks. */
-    state.statusFilter="ALL";
+    state.statusFilter="ALL"; state.statusAuto=false;
     render();
     if(state.venueFilter!=="ALL") refreshSeasonFilterWeeks();
   };
-  document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{state.statusFilter=b.dataset.status;render();});
+  document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{state.statusFilter=b.dataset.status;state.statusAuto=false;render();});
   document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{
     state.teamFilter=(state.teamFilter===b.dataset.team&&b.dataset.team!=="ALL")?"ALL":b.dataset.team;
     /* Same as a venue pick: a fresh team pick shows the club's whole
        season, past and future, so clear any status narrowing. */
-    state.statusFilter="ALL";
+    state.statusFilter="ALL"; state.statusAuto=false;
     render();
     if(state.teamFilter!=="ALL") refreshSeasonFilterWeeks();
   });
@@ -2280,7 +2307,7 @@ function bind(){
   });
   document.querySelectorAll("[data-team-games]").forEach(b=>b.onclick=()=>{
     /* Team card click: that club's full-season schedule, past and future. */
-    state.teamFilter=b.dataset.teamGames; state.venueFilter="ALL"; state.statusFilter="ALL";
+    state.teamFilter=b.dataset.teamGames; state.venueFilter="ALL"; state.statusFilter="ALL"; state.statusAuto=false;
     state.weekKey=currentWeekKey(); state.weekTouched=false;
     go("Games"); refreshSeasonFilterWeeks();});
   /* Bracket board: tap a team to advance them; HTML5 drag on desktop and
