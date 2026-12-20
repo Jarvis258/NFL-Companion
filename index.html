@@ -592,6 +592,7 @@ const STRINGS={
  outdoor:{en:"Outdoor",es:"Al aire libre",de:"Freiluft"},
  grass:{en:"Grass",es:"Césped",de:"Rasen"},
  venuesSub:{en:"{n} stadiums across the league",es:"{n} estadios en la liga",de:"{n} Stadien in der Liga"},
+ venueOpened:{en:"Opened {date}",es:"Inaugurado el {date}",de:"Eröffnet am {date}"},
  indoorRetractable:{en:"Indoor / retractable",es:"Techado / retráctil",de:"Halle / schließbares Dach"},
  openAir:{en:"Open air",es:"Al aire libre",de:"Freiluft"},
  naturalGrass:{en:"Natural grass",es:"Césped natural",de:"Naturrasen"},
@@ -1687,6 +1688,47 @@ function teamsView(){
 }
 
 /* ---- Venues ---- */
+/* Official opening date per stadium, keyed by ESPN venue id: the
+   ribbon-cutting / first-event date each venue lists as its opening
+   (Soldier Field keeps its original 1924 opening, before the 2003
+   rebuild; Highmark is the new Bills stadium that opened in 2026). */
+const VENUE_OPENED={
+ "3687":"2009-05-27", /* AT&T Stadium */
+ "3752":"2001-08-18", /* Acrisure Stadium */
+ "6501":"2020-07-31", /* Allegiant Stadium */
+ "3622":"1972-08-12", /* Arrowhead Stadium */
+ "3628":"1996-08-03", /* Bank of America Stadium */
+ "3493":"1975-08-03", /* Caesars Superdome */
+ "3937":"2001-08-11", /* Empower Field at Mile High */
+ "3712":"1995-08-18", /* EverBank Stadium */
+ "3727":"2002-08-24", /* Ford Field */
+ "3738":"2002-05-11", /* Gillette Stadium */
+ "3948":"1987-08-16", /* Hard Rock Stadium */
+ "11938":"2026-06-23", /* Highmark Stadium */
+ "3679":"1999-09-12", /* Huntington Bank Field */
+ "3798":"1957-09-29", /* Lambeau Field */
+ "4738":"2014-07-17", /* Levi's Stadium */
+ "3806":"2003-08-03", /* Lincoln Financial Field */
+ "3812":"2008-08-16", /* Lucas Oil Stadium */
+ "3673":"2002-07-28", /* Lumen Field */
+ "3814":"1998-08-08", /* M&T Bank Stadium */
+ "5348":"2017-08-26", /* Mercedes-Benz Stadium */
+ "3839":"2010-04-10", /* MetLife Stadium */
+ "3891":"2002-08-24", /* NRG Stadium */
+ "3810":"1999-08-27", /* Nissan Stadium */
+ "3719":"1997-09-14", /* Northwest Stadium */
+ "3874":"2000-08-19", /* Paycor Stadium */
+ "3886":"1998-09-20", /* Raymond James Stadium */
+ "7065":"2020-09-08", /* SoFi Stadium */
+ "3933":"1924-10-09", /* Soldier Field */
+ "3970":"2006-08-01", /* State Farm Stadium */
+ "5239":"2016-07-22"  /* U.S. Bank Stadium */
+};
+function venueOpenedLabel(iso){
+  const [y,m,d]=iso.split("-").map(Number);
+  return new Date(Date.UTC(y,m-1,d)).toLocaleDateString(locale(),
+    {month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+}
 function venuesView(){
   const map=new Map();
   DATA.teams.forEach(t=>{
@@ -1702,9 +1744,11 @@ function venuesView(){
     const media=VENUE_PHOTOS.has(String(v.id))
       ? `<img class="ph" src="assets/venues/${esc(v.id)}.jpg" alt="${esc(v.name)}" loading="lazy">`
       : `<div class="noph" style="background:${esc(t0.color)}">${logo(t0.abbr,52)}<span>${esc(v.name)}</span></div>`;
+    const opened=VENUE_OPENED[String(v.id)];
     return `<article class="card venue-card">${media}<div class="in">
       <h3>${esc(v.name)}</h3>
       <p class="sub" style="margin:.25rem 0">${esc(v.city)}, ${esc(v.state)} · ${esc(t(v.indoor?"indoorRetractable":"openAir"))} · ${esc(t(v.grass?"naturalGrass":"artificial"))}</p>
+      ${opened?`<p class="sub" style="margin:.25rem 0"><time datetime="${esc(opened)}">${esc(t("venueOpened",{date:venueOpenedLabel(opened)}))}</time></p>`:""}
       <p style="margin:.4rem 0 0;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
       ${v.teams.map(t=>`<span style="display:inline-flex;gap:.3rem;align-items:center;font-weight:700;font-size:.88rem">${logo(t.abbr,22)}${esc(t.name)}</span>`).join("")}</p>
       ${v.name==="SoFi Stadium"?`<p class="clinch" style="margin-top:.45rem">${esc(t("hostSb"))}</p>`:""}
