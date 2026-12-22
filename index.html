@@ -13,7 +13,7 @@
 :root{
   color-scheme:light dark;
   --bg:#eef0f6; --surface:#fff; --surface-alt:#f6f7fb; --text:#14181f; --dim:#5d6474;
-  --border:#dde0ec; --accent:#013369; --red:#d50a0a; --gold:#966f00; --gold-bg:#fdf6e0;
+  --border:#dde0ec; --accent:#013369; --red:#d50a0a; --gold:#7d5c00; --gold-bg:#fdf6e0;
   --pill-active-bg:#14181f; --pill-active-text:#fff;
 }
 @media (prefers-color-scheme:dark){
@@ -164,7 +164,7 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .seed-badge.out{background:var(--surface-alt);color:var(--dim);border:1px solid var(--border)}
 .clinch{font-size:.72rem;color:var(--gold);font-weight:800}
 .div-h{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.3rem}
-.div-h h3{margin:0;font-size:1.05rem;font-weight:900}
+.div-h h2,.div-h h3{margin:0;font-size:1.05rem;font-weight:900}
 .conf-tag{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:var(--dim)}
 .note{font-size:.88rem;color:var(--dim);line-height:1.55}
 .note strong{color:var(--text)}
@@ -232,7 +232,7 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .bx-slot.drop-no .bx-empty,.bx-slot.drop-no .bx-team{border-color:#ff6b6b;outline:2px solid #ff6b6b;outline-offset:1px}
 .bx-slot.ready .bx-empty{border-color:rgba(227,179,65,.75);color:#e8d9ae}
 .bx-slot.target .bx-empty{border-color:var(--bx-gold);outline:2px solid var(--bx-gold);outline-offset:1px;background:rgba(227,179,65,.16);color:#fff}
-.bx-clear{position:absolute;top:-.45rem;right:-.35rem;z-index:2;width:1.25rem;height:1.25rem;min-height:0;
+.bx-clear{position:absolute;top:-.55rem;right:-.45rem;z-index:2;width:1.5rem;height:1.5rem;min-height:0;
   border-radius:999px;background:#fff;color:#14181f;font-size:.8rem;font-weight:900;line-height:1;
   display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.45);padding:0}
 .bx-bye{font-size:.66rem;color:var(--bx-dim);text-align:center;line-height:1.3}
@@ -282,7 +282,7 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .venue-card .noph{height:10rem;display:flex;align-items:center;justify-content:center;gap:.8rem;color:#fff;
   font-family:Archivo,sans-serif;font-weight:900;font-size:1.1rem}
 .venue-card .in{padding:.85rem 1rem 1rem}
-.venue-card h3{margin:0;font-size:1.05rem;font-weight:900}
+.venue-card h2,.venue-card h3{margin:0;font-size:1.05rem;font-weight:900}
 .bar-row{display:grid;grid-template-columns:9.5rem 1fr 3.6rem;align-items:center;gap:.6rem;padding:.4rem 0;border-top:1px solid var(--border);font-size:.9rem}
 .bar-row:first-of-type{border-top:none}
 .bar-track{height:.65rem;border-radius:999px;background:var(--surface-alt);overflow:hidden}
@@ -302,7 +302,7 @@ td .tcell{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
 .leader-row:first-of-type{border-top:none}
 .leader-row .rank{color:var(--dim);font-weight:800;width:1.1rem;text-align:center}
 .leader-row .val{margin-left:auto;font-family:Archivo,sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
-.rule-card h3{margin:0 0 .5rem;font-size:1.05rem;font-weight:900}
+.rule-card h2,.rule-card h3{margin:0 0 .5rem;font-size:1.05rem;font-weight:900}
 .rule-card p,.rule-card li{font-size:.92rem;line-height:1.55;color:var(--text)}
 .rule-card p{margin:.4rem 0}
 .rule-card ul{margin:.4rem 0;padding-left:1.15rem}
@@ -312,6 +312,8 @@ footer .credit{font-size:.82rem}
 .live-status{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;
   color:var(--dim);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.3rem .7rem;white-space:nowrap}
 .live-status .dot{width:.55rem;height:.55rem;border-radius:999px;background:#1a9e4b;flex-shrink:0}
+.live-status.is-partial .dot{background:#c98a00}
+.live-status.is-stale .dot{background:#b03a3a}
 @media(prefers-reduced-motion:no-preference){.live-status.is-live .dot{animation:live-pulse 2s infinite}}
 @keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(26,158,75,.45)}70%{box-shadow:0 0 0 6px rgba(26,158,75,0)}100%{box-shadow:0 0 0 0 rgba(26,158,75,0)}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -329,6 +331,7 @@ footer .credit{font-size:.82rem}
   </select></span>
 </div></header>
 <main class="wrap" id="main"></main>
+<noscript><p style="text-align:center;padding:2rem 1rem">This NFL companion needs JavaScript enabled to show games, standings and the playoff bracket.</p></noscript>
 <script>
 "use strict";
 const DATA = {"season":2026,"week":15,"fetchedAt":"2026-12-19T17:20:48.376041+00:00","weeks":{"2-1":[{"id":"401872656","date":"2026-09-10T00:20Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"NBC","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"1-0","score":13,"winner":true},"away":{"abbr":"NE","name":"New England Patriots","record":"0-1","score":10,"winner":false}},{"id":"401872657","date":"2026-09-11T00:35Z","status":"final","statusDetail":"Final","venueName":"Melbourne Cricket Ground","venueCity":"Melbourne, VIC","broadcast":"Netflix","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"0-1","score":7,"winner":false},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"1-0","score":27,"winner":true}},{"id":"401872925","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"Fox","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"1-0","score":33,"winner":true},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"0-1","score":27,"winner":false}},{"id":"401872923","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final/OT","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"Fox","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"1-0","score":31,"winner":true},"away":{"abbr":"NO","name":"New Orleans Saints","record":"0-1","score":30,"winner":false}},{"id":"401872924","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"CBS","weather":null,"home":{"abbr":"TEN","name":"Tennessee Titans","record":"0-1","score":10,"winner":false},"away":{"abbr":"NYJ","name":"New York Jets","record":"1-0","score":23,"winner":true}},{"id":"401872659","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"CBS","weather":null,"home":{"abbr":"IND","name":"Indianapolis Colts","record":"0-1","score":23,"winner":false},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"1-0","score":41,"winner":true}},{"id":"401872658","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"Fox","weather":null,"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"1-0","score":20,"winner":true},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"0-1","score":13,"winner":false}},{"id":"401872661","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"Fox","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"0-1","score":37,"winner":false},"away":{"abbr":"CHI","name":"Chicago Bears","record":"1-0","score":59,"winner":true}},{"id":"401872922","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final","venueName":"EverBank Stadium","venueCity":"Jacksonville, FL","broadcast":"CBS","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"1-0","score":34,"winner":true},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"0-1","score":10,"winner":false}},{"id":"401872660","date":"2026-09-13T17:00Z","status":"final","statusDetail":"Final","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"CBS","weather":null,"home":{"abbr":"HOU","name":"Houston Texans","record":"0-1","score":31,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"1-0","score":36,"winner":true}},{"id":"401872928","date":"2026-09-13T20:25Z","status":"final","statusDetail":"Final","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"Fox","weather":null,"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"1-0","score":27,"winner":true},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"0-1","score":13,"winner":false}},{"id":"401872927","date":"2026-09-13T20:25Z","status":"final","statusDetail":"Final","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"CBS","weather":null,"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"1-0","score":39,"winner":true},"away":{"abbr":"GB","name":"Green Bay Packers","record":"0-1","score":22,"winner":false}},{"id":"401872929","date":"2026-09-13T20:25Z","status":"final","statusDetail":"Final","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"Fox","weather":null,"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"1-0","score":24,"winner":true},"away":{"abbr":"WSH","name":"Washington Commanders","record":"0-1","score":22,"winner":false}},{"id":"401872926","date":"2026-09-13T20:25Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"CBS","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-1","score":14,"winner":false},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"1-0","score":26,"winner":true}},{"id":"401872930","date":"2026-09-14T00:20Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"NBC","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"1-0","score":28,"winner":true},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"0-1","score":20,"winner":false}},{"id":"401872931","date":"2026-09-15T00:15Z","status":"final","statusDetail":"Final","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"ESPN / ABC","weather":null,"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"1-0","score":31,"winner":true},"away":{"abbr":"DEN","name":"Denver Broncos","record":"0-1","score":10,"winner":false}}],"2-2":[{"id":"401872932","date":"2026-09-18T00:15Z","status":"final","statusDetail":"Final","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"Prime Video","weather":null,"home":{"abbr":"BUF","name":"Buffalo Bills","record":"2-0","score":41,"winner":true},"away":{"abbr":"DET","name":"Detroit Lions","record":"1-1","score":31,"winner":false}},{"id":"401872933","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"Fox","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"0-2","score":3,"winner":false},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"1-1","score":34,"winner":true}},{"id":"401872937","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"Fox","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"1-1","score":3,"winner":false},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"2-0","score":9,"winner":true}},{"id":"401872939","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"Fox","weather":null,"home":{"abbr":"TEN","name":"Tennessee Titans","record":"0-2","score":20,"winner":false},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-0","score":24,"winner":true}},{"id":"401872946","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"CBS","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"1-1","score":20,"winner":true},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"1-1","score":3,"winner":false}},{"id":"401872936","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final/OT","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"Fox","weather":null,"home":{"abbr":"NYJ","name":"New York Jets","record":"1-1","score":17,"winner":false},"away":{"abbr":"GB","name":"Green Bay Packers","record":"1-1","score":20,"winner":true}},{"id":"401872935","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"CBS","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"0-2","score":19,"winner":false},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"1-1","score":23,"winner":true}},{"id":"401872938","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"CBS","weather":null,"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"1-1","score":17,"winner":false},"away":{"abbr":"NO","name":"New Orleans Saints","record":"1-1","score":24,"winner":true}},{"id":"401872934","date":"2026-09-20T17:00Z","status":"final","statusDetail":"Final","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"CBS","weather":null,"home":{"abbr":"HOU","name":"Houston Texans","record":"0-2","score":6,"winner":false},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"2-0","score":20,"winner":true}},{"id":"401872940","date":"2026-09-20T20:05Z","status":"final","statusDetail":"Final","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"CBS","weather":null,"home":{"abbr":"DEN","name":"Denver Broncos","record":"1-1","score":20,"winner":true},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"1-1","score":13,"winner":false}},{"id":"401872941","date":"2026-09-20T20:05Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"CBS","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-2","score":14,"winner":false},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"2-0","score":26,"winner":true}},{"id":"401872944","date":"2026-09-20T20:25Z","status":"final","statusDetail":"Final","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"Fox","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"1-1","score":37,"winner":true},"away":{"abbr":"WSH","name":"Washington Commanders","record":"0-2","score":20,"winner":false}},{"id":"401872943","date":"2026-09-20T20:25Z","status":"final","statusDetail":"Final","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"Fox","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"1-1","score":7,"winner":false},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"2-0","score":31,"winner":true}},{"id":"401872942","date":"2026-09-20T20:25Z","status":"final","statusDetail":"Final","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"Fox","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"2-0","score":35,"winner":true},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"0-2","score":13,"winner":false}},{"id":"401872945","date":"2026-09-21T00:20Z","status":"final","statusDetail":"Final/OT","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"NBC","weather":null,"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"2-0","score":33,"winner":true},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"0-2","score":30,"winner":false}},{"id":"401872947","date":"2026-09-22T00:15Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"ESPN / ABC","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"1-1","score":28,"winner":true},"away":{"abbr":"NYG","name":"New York Giants","record":"1-1","score":6,"winner":false}}],"2-3":[{"id":"401872948","date":"2026-09-25T00:15Z","status":"final","statusDetail":"Final","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"Prime Video","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"1-2","score":14,"winner":false},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"1-2","score":35,"winner":true}},{"id":"401872953","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"Fox","weather":null,"home":{"abbr":"BUF","name":"Buffalo Bills","record":"3-0","score":24,"winner":true},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-3","score":16,"winner":false}},{"id":"401872949","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"Fox","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"2-1","score":21,"winner":true},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"1-2","score":18,"winner":false}},{"id":"401872954","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"Fox","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"2-1","score":31,"winner":true},"away":{"abbr":"NYJ","name":"New York Jets","record":"1-2","score":24,"winner":false}},{"id":"401872951","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"CBS","weather":null,"home":{"abbr":"IND","name":"Indianapolis Colts","record":"1-2","score":19,"winner":true},"away":{"abbr":"HOU","name":"Houston Texans","record":"0-3","score":17,"winner":false}},{"id":"401872952","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"CBS","weather":null,"home":{"abbr":"MIA","name":"Miami Dolphins","record":"0-3","score":10,"winner":false},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"3-0","score":24,"winner":true}},{"id":"401872956","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"2-1","score":12,"winner":true},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"0-3","score":7,"winner":false}},{"id":"401872950","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"CBS","weather":null,"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"2-1","score":30,"winner":true},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"2-1","score":27,"winner":false}},{"id":"401872955","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"Fox","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"1-2","score":33,"winner":true},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"2-1","score":31,"winner":false}},{"id":"401872957","date":"2026-09-27T17:00Z","status":"final","statusDetail":"Final","venueName":"EverBank Stadium","venueCity":"Jacksonville, FL","broadcast":"CBS","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"2-1","score":35,"winner":true},"away":{"abbr":"NE","name":"New England Patriots","record":"1-2","score":6,"winner":false}},{"id":"401872958","date":"2026-09-27T20:05Z","status":"final","statusDetail":"Final","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"Fox","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"3-0","score":36,"winner":true},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"1-2","score":30,"winner":false}},{"id":"401872959","date":"2026-09-27T20:05Z","status":"final","statusDetail":"Final","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"Fox","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"0-3","score":16,"winner":false},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"3-0","score":23,"winner":true}},{"id":"401872960","date":"2026-09-27T20:25Z","status":"final","statusDetail":"Final","venueName":"Maracan\u00e3 Stadium","venueCity":"Rio De Janeiro","broadcast":"CBS","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"1-2","score":31,"winner":false},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"2-1","score":34,"winner":true}},{"id":"401872961","date":"2026-09-27T20:25Z","status":"final","statusDetail":"Final","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"CBS","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"1-2","score":27,"winner":false},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"3-0","score":35,"winner":true}},{"id":"401872962","date":"2026-09-28T00:20Z","status":"final","statusDetail":"Final","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"NBC","weather":null,"home":{"abbr":"DEN","name":"Denver Broncos","record":"2-1","score":30,"winner":true},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"1-2","score":26,"winner":false}},{"id":"401872963","date":"2026-09-29T00:15Z","status":"final","statusDetail":"Final","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"ESPN / ABC","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"2-1","score":27,"winner":true},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-1","score":7,"winner":false}}],"2-4":[{"id":"401872964","date":"2026-10-02T00:15Z","status":"final","statusDetail":"Final","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"Prime Video","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"3-1","score":27,"winner":true},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"2-2","score":24,"winner":false}},{"id":"401872965","date":"2026-10-04T13:30Z","status":"final","statusDetail":"Final","venueName":"Tottenham Hotspur Stadium","venueCity":"London","broadcast":"NFL Net","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"1-3","score":13,"winner":false},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"2-2","score":30,"winner":true}},{"id":"401872971","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"CBS","weather":null,"home":{"abbr":"BUF","name":"Buffalo Bills","record":"3-1","score":26,"winner":false},"away":{"abbr":"NE","name":"New England Patriots","record":"2-2","score":29,"winner":true}},{"id":"401872972","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"Fox","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"3-1","score":23,"winner":true},"away":{"abbr":"NYJ","name":"New York Jets","record":"1-3","score":12,"winner":false}},{"id":"401872969","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"CBS","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"2-2","score":17,"winner":false},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"3-1","score":22,"winner":true}},{"id":"401872966","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"3-1","score":36,"winner":true},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"1-3","score":24,"winner":false}},{"id":"401872970","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"Fox","weather":null,"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-2","score":20,"winner":false},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"2-2","score":24,"winner":true}},{"id":"401872968","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"Fox","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"0-4","score":14,"winner":false},"away":{"abbr":"GB","name":"Green Bay Packers","record":"2-2","score":17,"winner":true}},{"id":"401872973","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"CBS","weather":null,"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"3-1","score":24,"winner":true},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"0-4","score":18,"winner":false}},{"id":"401872967","date":"2026-10-04T17:00Z","status":"final","statusDetail":"Final","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"Fox","weather":null,"home":{"abbr":"HOU","name":"Houston Texans","record":"0-4","score":30,"winner":false},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"2-2","score":34,"winner":true}},{"id":"401872974","date":"2026-10-04T20:05Z","status":"final","statusDetail":"Final","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"Fox","weather":null,"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"4-0","score":15,"winner":true},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"0-4","score":10,"winner":false}},{"id":"401872976","date":"2026-10-04T20:25Z","status":"final","statusDetail":"Final","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"CBS","weather":null,"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"3-1","score":27,"winner":false},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"4-0","score":30,"winner":true}},{"id":"401872975","date":"2026-10-04T20:25Z","status":"final","statusDetail":"Final","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"CBS","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"4-0","score":24,"winner":true},"away":{"abbr":"DEN","name":"Denver Broncos","record":"2-2","score":14,"winner":false}},{"id":"401872977","date":"2026-10-04T20:25Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"CBS","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"3-1","score":30,"winner":true},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-4","score":23,"winner":false}},{"id":"401872978","date":"2026-10-05T00:20Z","status":"final","statusDetail":"Final","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"NBC","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"2-2","score":32,"winner":true},"away":{"abbr":"DET","name":"Detroit Lions","record":"2-2","score":26,"winner":false}},{"id":"401872979","date":"2026-10-06T00:15Z","status":"final","statusDetail":"Final","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"ESPN","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"1-3","score":24,"winner":false},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"2-2","score":45,"winner":true}}],"2-5":[{"id":"401872980","date":"2026-10-09T00:15Z","status":"final","statusDetail":"Final","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"Prime Video","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"2-3","score":16,"winner":false},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"1-4","score":24,"winner":true}},{"id":"401872981","date":"2026-10-11T13:30Z","status":"final","statusDetail":"Final","venueName":"Tottenham Hotspur Stadium","venueCity":"London","broadcast":"NFL Net","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"4-1","score":19,"winner":true},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-3","score":17,"winner":false}},{"id":"401872990","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"Fox","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"3-2","score":31,"winner":true},"away":{"abbr":"CHI","name":"Chicago Bears","record":"3-2","score":7,"winner":false}},{"id":"401872984","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"CBS","weather":null,"home":{"abbr":"TEN","name":"Tennessee Titans","record":"0-5","score":3,"winner":false},"away":{"abbr":"HOU","name":"Houston Texans","record":"1-4","score":26,"winner":true}},{"id":"401872982","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"Fox","weather":null,"home":{"abbr":"MIA","name":"Miami Dolphins","record":"0-5","score":24,"winner":false},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"3-2","score":31,"winner":true}},{"id":"401872986","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"CBS","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"3-2","score":45,"winner":true},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"3-2","score":17,"winner":false}},{"id":"401872987","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"Fox","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"1-4","score":13,"winner":false},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"5-0","score":23,"winner":true}},{"id":"401872983","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYJ","name":"New York Jets","record":"2-3","score":17,"winner":true},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"3-2","score":12,"winner":false}},{"id":"401872985","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"CBS","weather":null,"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"3-2","score":34,"winner":true},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"2-3","score":22,"winner":false}},{"id":"401872988","date":"2026-10-11T17:00Z","status":"final","statusDetail":"Final/OT","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"Fox","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"1-3-1","score":27,"winner":false},"away":{"abbr":"NYG","name":"New York Giants","record":"3-1-1","score":27,"winner":false}},{"id":"401872989","date":"2026-10-11T20:05Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"CBS","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-5","score":17,"winner":false},"away":{"abbr":"DEN","name":"Denver Broncos","record":"3-2","score":23,"winner":true}},{"id":"401872991","date":"2026-10-11T20:25Z","status":"final","statusDetail":"Final","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"Fox","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"1-4","score":21,"winner":false},"away":{"abbr":"DET","name":"Detroit Lions","record":"3-2","score":45,"winner":true}},{"id":"401872992","date":"2026-10-11T20:25Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"Fox","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"3-2","score":29,"winner":false},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"5-0","score":32,"winner":true}},{"id":"401872993","date":"2026-10-12T00:20Z","status":"final","statusDetail":"Final/OT","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"NBC","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"2-3","score":23,"winner":false},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-1","score":30,"winner":true}},{"id":"401872994","date":"2026-10-13T00:15Z","status":"final","statusDetail":"Final/OT","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"ESPN / ABC","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"2-3","score":34,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"4-1","score":37,"winner":true}}],"2-6":[{"id":"401872995","date":"2026-10-16T00:15Z","status":"final","statusDetail":"Final/OT","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"Prime Video","weather":null,"home":{"abbr":"DEN","name":"Denver Broncos","record":"4-2","score":17,"winner":true},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"3-3","score":14,"winner":false}},{"id":"401872996","date":"2026-10-18T13:30Z","status":"final","statusDetail":"Final","venueName":"Wembley Stadium","venueCity":"London","broadcast":"NFL Net","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"4-2","score":31,"winner":false},"away":{"abbr":"HOU","name":"Houston Texans","record":"2-4","score":34,"winner":true}},{"id":"401872999","date":"2026-10-18T17:00Z","status":"final","statusDetail":"Final","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"Fox","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"2-4","score":23,"winner":false},"away":{"abbr":"CHI","name":"Chicago Bears","record":"4-2","score":31,"winner":true}},{"id":"401872997","date":"2026-10-18T17:00Z","status":"final","statusDetail":"Final","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"Fox","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"4-2","score":13,"winner":true},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-2","score":10,"winner":false}},{"id":"401873003","date":"2026-10-18T17:00Z","status":"final","statusDetail":"Final","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"Fox","weather":null,"home":{"abbr":"IND","name":"Indianapolis Colts","record":"2-4","score":20,"winner":false},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"1-5","score":26,"winner":true}},{"id":"401873001","date":"2026-10-18T17:00Z","status":"final","statusDetail":"Final","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"CBS","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"4-2","score":26,"winner":true},"away":{"abbr":"NYJ","name":"New York Jets","record":"2-4","score":19,"winner":false}},{"id":"401873000","date":"2026-10-18T17:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"Fox","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"3-2-1","score":27,"winner":false},"away":{"abbr":"NO","name":"New Orleans Saints","record":"2-4","score":34,"winner":true}},{"id":"401872998","date":"2026-10-18T17:00Z","status":"final","statusDetail":"Final","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"CBS","weather":null,"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-4","score":14,"winner":false},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"3-2","score":25,"winner":true}},{"id":"401873002","date":"2026-10-18T17:00Z","status":"final","statusDetail":"Final/OT","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"CBS","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"1-5","score":19,"winner":false},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"4-2","score":26,"winner":true}},{"id":"401873004","date":"2026-10-18T20:05Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"Fox","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"2-4","score":16,"winner":false},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"2-4","score":18,"winner":true}},{"id":"401873006","date":"2026-10-18T20:25Z","status":"final","statusDetail":"Final","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"CBS","weather":null,"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"5-0","score":22,"winner":true},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-6","score":6,"winner":false}},{"id":"401873005","date":"2026-10-18T20:25Z","status":"final","statusDetail":"Final","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"CBS","weather":null,"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"3-3","score":30,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"5-1","score":33,"winner":true}},{"id":"401873007","date":"2026-10-19T00:20Z","status":"final","statusDetail":"Final","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"NBC","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"4-2","score":23,"winner":true},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"2-4","score":13,"winner":false}},{"id":"401873008","date":"2026-10-20T00:15Z","status":"final","statusDetail":"Final","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"ESPN / ABC","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"6-0","score":23,"winner":true},"away":{"abbr":"WSH","name":"Washington Commanders","record":"1-4-1","score":17,"winner":false}}],"2-7":[{"id":"401873010","date":"2026-10-23T00:15Z","status":"final","statusDetail":"Final","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"Prime Video","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"5-2","score":30,"winner":true},"away":{"abbr":"NE","name":"New England Patriots","record":"4-3","score":24,"winner":false}},{"id":"401873011","date":"2026-10-25T13:30Z","status":"final","statusDetail":"Final","venueName":"Stade de France","venueCity":"Saint-Denis","broadcast":"NFL Net","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"2-5","score":10,"winner":false},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"5-2","score":16,"winner":true}},{"id":"401873017","date":"2026-10-25T17:00Z","status":"final","statusDetail":"Final","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"Fox","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-4","score":29,"winner":true},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"6-1","score":20,"winner":false}},{"id":"401873013","date":"2026-10-25T17:00Z","status":"final","statusDetail":"Final","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"CBS","weather":null,"home":{"abbr":"TEN","name":"Tennessee Titans","record":"1-6","score":24,"winner":false},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"5-2","score":27,"winner":true}},{"id":"401873014","date":"2026-10-25T17:00Z","status":"final","statusDetail":"Final","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"CBS","weather":null,"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"6-0","score":16,"winner":true},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"2-5","score":10,"winner":false}},{"id":"401873015","date":"2026-10-25T17:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYJ","name":"New York Jets","record":"2-5","score":25,"winner":false},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"1-5","score":28,"winner":true}},{"id":"401873018","date":"2026-10-25T17:00Z","status":"final","statusDetail":"Final","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"Fox","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"3-3","score":13,"winner":false},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"2-5","score":43,"winner":true}},{"id":"401873012","date":"2026-10-25T17:00Z","status":"final","statusDetail":"Final","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"CBS","weather":null,"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-3","score":13,"winner":false},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"4-2","score":35,"winner":true}},{"id":"401873016","date":"2026-10-25T17:00Z","status":"final","statusDetail":"Final/OT","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"Fox","weather":null,"home":{"abbr":"HOU","name":"Houston Texans","record":"2-5","score":21,"winner":false},"away":{"abbr":"NYG","name":"New York Giants","record":"4-2-1","score":27,"winner":true}},{"id":"401873019","date":"2026-10-25T20:05Z","status":"final","statusDetail":"Final","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"CBS","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"2-5","score":16,"winner":false},"away":{"abbr":"DEN","name":"Denver Broncos","record":"5-2","score":30,"winner":true}},{"id":"401873020","date":"2026-10-25T20:25Z","status":"final","statusDetail":"Final","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"Fox","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"4-2","score":20,"winner":true},"away":{"abbr":"GB","name":"Green Bay Packers","record":"4-3","score":17,"winner":false}},{"id":"401873021","date":"2026-10-25T20:25Z","status":"final","statusDetail":"Final","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"Fox","weather":null,"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"3-4","score":21,"winner":false},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"3-4","score":35,"winner":true}},{"id":"401873022","date":"2026-10-26T00:20Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"NBC","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"4-3","score":20,"winner":true},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"5-1","score":3,"winner":false}},{"id":"401873009","date":"2026-10-27T00:15Z","status":"final","statusDetail":"Final","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"ESPN / ABC / Disney+","weather":null,"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-5","score":21,"winner":false},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"3-4","score":38,"winner":true}}],"2-8":[{"id":"401873023","date":"2026-10-30T00:15Z","status":"final","statusDetail":"Final","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"Prime Video","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"5-3","score":27,"winner":true},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"3-4","score":19,"winner":false}},{"id":"401873026","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"CBS","weather":null,"home":{"abbr":"BUF","name":"Buffalo Bills","record":"6-1","score":36,"winner":true},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-4","score":10,"winner":false}},{"id":"401873031","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final/OT","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"CBS","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"5-2","score":43,"winner":true},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"1-7","score":36,"winner":false}},{"id":"401873024","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final/OT","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"Fox","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"3-5","score":30,"winner":false},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"3-5","score":33,"winner":true}},{"id":"401873030","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"Fox","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"5-2","score":19,"winner":true},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"6-1","score":15,"winner":false}},{"id":"401873029","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"Fox","weather":null,"home":{"abbr":"NYJ","name":"New York Jets","record":"2-6","score":33,"winner":false},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"4-4","score":38,"winner":true}},{"id":"401873027","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"CBS","weather":null,"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"6-2","score":27,"winner":true},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"5-3","score":6,"winner":false}},{"id":"401873025","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"Fox","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"3-5","score":16,"winner":true},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-5","score":0,"winner":false}},{"id":"401873028","date":"2026-11-01T18:00Z","status":"final","statusDetail":"Final","venueName":"EverBank Stadium","venueCity":"Jacksonville, FL","broadcast":"CBS","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"5-2","score":42,"winner":true},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"2-6","score":7,"winner":false}},{"id":"401873032","date":"2026-11-01T21:05Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"Fox","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"4-4","score":24,"winner":true},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-7","score":9,"winner":false}},{"id":"401873033","date":"2026-11-01T21:25Z","status":"final","statusDetail":"Final","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"CBS","weather":null,"home":{"abbr":"DEN","name":"Denver Broncos","record":"6-2","score":28,"winner":true},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"5-2","score":24,"winner":false}},{"id":"401873034","date":"2026-11-01T21:25Z","status":"final","statusDetail":"Final","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"CBS","weather":null,"home":{"abbr":"MIA","name":"Miami Dolphins","record":"1-6","score":19,"winner":false},"away":{"abbr":"NE","name":"New England Patriots","record":"5-3","score":24,"winner":true}},{"id":"401873035","date":"2026-11-02T01:20Z","status":"final","statusDetail":"Final","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"NBC","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"2-4-1","score":27,"winner":true},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-6","score":10,"winner":false}},{"id":"401873036","date":"2026-11-03T01:15Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"ESPN","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"4-4","score":17,"winner":false},"away":{"abbr":"CHI","name":"Chicago Bears","record":"6-2","score":34,"winner":true}}],"2-9":[{"id":"401873037","date":"2026-11-06T01:15Z","status":"final","statusDetail":"Final","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"Prime Video","weather":null,"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-5","score":10,"winner":false},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"6-2","score":33,"winner":true}},{"id":"401873038","date":"2026-11-08T14:30Z","status":"final","statusDetail":"Final","venueName":"Santiago Bernab\u00e9u","venueCity":"Madrid","broadcast":"NFL Net","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-6","score":17,"winner":false},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"6-2","score":34,"winner":true}},{"id":"401873040","date":"2026-11-08T18:00Z","status":"final","statusDetail":"Final","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"Fox","weather":null,"home":{"abbr":"IND","name":"Indianapolis Colts","record":"2-7","score":23,"winner":false},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"4-5","score":27,"winner":true}},{"id":"401873045","date":"2026-11-08T18:00Z","status":"final","statusDetail":"Final","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"CBS","weather":null,"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"6-2","score":35,"winner":true},"away":{"abbr":"NYJ","name":"New York Jets","record":"2-7","score":12,"winner":false}},{"id":"401873042","date":"2026-11-08T18:00Z","status":"final","statusDetail":"Final","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"CBS","weather":null,"home":{"abbr":"MIA","name":"Miami Dolphins","record":"1-7","score":9,"winner":false},"away":{"abbr":"DET","name":"Detroit Lions","record":"6-2","score":19,"winner":true}},{"id":"401873039","date":"2026-11-08T18:00Z","status":"final","statusDetail":"Final/OT","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"CBS","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"3-5","score":23,"winner":true},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"5-4","score":22,"winner":false}},{"id":"401873044","date":"2026-11-08T18:00Z","status":"final","statusDetail":"Final","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"Fox","weather":null,"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"2-7","score":11,"winner":false},"away":{"abbr":"NYG","name":"New York Giants","record":"5-2-1","score":19,"winner":true}},{"id":"401873043","date":"2026-11-08T18:00Z","status":"final","statusDetail":"Final","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"Fox","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"2-5-1","score":13,"winner":false},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"5-4","score":20,"winner":true}},{"id":"401873041","date":"2026-11-08T18:00Z","status":"final","statusDetail":"Final","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"CBS","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"3-5","score":21,"winner":false},"away":{"abbr":"DEN","name":"Denver Broncos","record":"7-2","score":26,"winner":true}},{"id":"401873046","date":"2026-11-08T21:05Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"CBS","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"0-8","score":22,"winner":false},"away":{"abbr":"HOU","name":"Houston Texans","record":"3-5","score":44,"winner":true}},{"id":"401873049","date":"2026-11-08T21:25Z","status":"final","statusDetail":"Final","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"Fox","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"5-4","score":27,"winner":false},"away":{"abbr":"GB","name":"Green Bay Packers","record":"6-3","score":45,"winner":true}},{"id":"401873047","date":"2026-11-08T21:25Z","status":"final","statusDetail":"Final","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"Fox","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"7-1","score":38,"winner":true},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"4-5","score":17,"winner":false}},{"id":"401873048","date":"2026-11-08T21:25Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"Fox","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"5-4","score":17,"winner":true},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"3-6","score":3,"winner":false}},{"id":"401873050","date":"2026-11-09T01:20Z","status":"final","statusDetail":"Final","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"NBC","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"7-2","score":27,"winner":true},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"3-6","score":24,"winner":false}},{"id":"401873051","date":"2026-11-10T01:15Z","status":"final","statusDetail":"Final","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"ESPN / ABC","weather":null,"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"6-2","score":6,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"7-1","score":23,"winner":true}}],"2-10":[{"id":"401873052","date":"2026-11-13T01:15Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"Prime Video","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"5-3-1","score":21,"winner":false},"away":{"abbr":"WSH","name":"Washington Commanders","record":"3-5-1","score":24,"winner":true}},{"id":"401873053","date":"2026-11-15T14:30Z","status":"final","statusDetail":"Final","venueName":"FC Bayern Munich Stadium","venueCity":"Munich","broadcast":"Fox","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"7-2","score":35,"winner":true},"away":{"abbr":"NE","name":"New England Patriots","record":"5-5","score":10,"winner":false}},{"id":"401873058","date":"2026-11-15T18:00Z","status":"final","statusDetail":"Final","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"CBS","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-7","score":13,"winner":false},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"7-2","score":35,"winner":true}},{"id":"401873056","date":"2026-11-15T18:00Z","status":"final","statusDetail":"Final","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"Fox","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"6-4","score":27,"winner":true},"away":{"abbr":"HOU","name":"Houston Texans","record":"3-6","score":24,"winner":false}},{"id":"401873060","date":"2026-11-15T18:00Z","status":"final","statusDetail":"Final","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"Fox","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"6-4","score":10,"winner":false},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"7-2","score":30,"winner":true}},{"id":"401873057","date":"2026-11-15T18:00Z","status":"final","statusDetail":"Final","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"Fox","weather":null,"home":{"abbr":"TEN","name":"Tennessee Titans","record":"1-8","score":23,"winner":false},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"7-2","score":40,"winner":true}},{"id":"401873059","date":"2026-11-15T18:00Z","status":"final","statusDetail":"Final","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"CBS","weather":null,"home":{"abbr":"IND","name":"Indianapolis Colts","record":"3-7","score":24,"winner":true},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"1-8","score":22,"winner":false}},{"id":"401873055","date":"2026-11-15T18:00Z","status":"final","statusDetail":"Final","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"Fox","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"3-6","score":17,"winner":false},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"4-5","score":20,"winner":true}},{"id":"401873054","date":"2026-11-15T18:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYJ","name":"New York Jets","record":"2-8","score":12,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"8-1","score":31,"winner":true}},{"id":"401873062","date":"2026-11-15T21:05Z","status":"final","statusDetail":"Final","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"CBS","weather":null,"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"4-6","score":13,"winner":false},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"6-4","score":21,"winner":true}},{"id":"401873061","date":"2026-11-15T21:05Z","status":"final","statusDetail":"Final","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"CBS","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"3-7","score":6,"winner":false},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"6-4","score":34,"winner":true}},{"id":"401873063","date":"2026-11-15T21:25Z","status":"final","statusDetail":"Final","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"Fox","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"4-6","score":40,"winner":false},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"8-1","score":46,"winner":true}},{"id":"401873064","date":"2026-11-16T01:20Z","status":"final","statusDetail":"Final","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"NBC","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"7-2","score":38,"winner":true},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"6-3","score":18,"winner":false}},{"id":"401873065","date":"2026-11-17T01:15Z","status":"final","statusDetail":"Final","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"ESPN","weather":null,"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-6","score":20,"winner":false},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"1-8","score":23,"winner":true}}],"2-11":[{"id":"401873066","date":"2026-11-20T01:15Z","status":"final","statusDetail":"Final","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"Prime Video","weather":null,"home":{"abbr":"HOU","name":"Houston Texans","record":"4-6","score":26,"winner":true},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"3-8","score":3,"winner":false}},{"id":"401873070","date":"2026-11-22T18:00Z","status":"final","statusDetail":"Final","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"CBS","weather":null,"home":{"abbr":"BUF","name":"Buffalo Bills","record":"9-1","score":26,"winner":true},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"1-9","score":9,"winner":false}},{"id":"401873071","date":"2026-11-22T18:00Z","status":"final","statusDetail":"Final","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"Fox","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"8-2","score":21,"winner":true},"away":{"abbr":"NO","name":"New Orleans Saints","record":"3-7","score":13,"winner":false}},{"id":"401873073","date":"2026-11-22T18:00Z","status":"final","statusDetail":"Final","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"Fox","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"5-6","score":51,"winner":true},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"1-9","score":30,"winner":false}},{"id":"401873072","date":"2026-11-22T18:00Z","status":"final","statusDetail":"Final","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"Fox","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"8-2","score":31,"winner":true},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"3-7","score":21,"winner":false}},{"id":"401873067","date":"2026-11-22T18:00Z","status":"final","statusDetail":"Final","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"CBS","weather":null,"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"8-2","score":34,"winner":true},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"3-8","score":7,"winner":false}},{"id":"401873076","date":"2026-11-22T18:00Z","status":"final","statusDetail":"Final","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"CBS","weather":null,"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"3-7","score":19,"winner":true},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"6-4","score":16,"winner":false}},{"id":"401873068","date":"2026-11-22T18:00Z","status":"final","statusDetail":"Final","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"Fox","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"5-5","score":35,"winner":true},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-7","score":33,"winner":false}},{"id":"401873074","date":"2026-11-22T21:05Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"Fox","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"1-9","score":24,"winner":false},"away":{"abbr":"NYJ","name":"New York Jets","record":"3-8","score":27,"winner":true}},{"id":"401873075","date":"2026-11-22T21:25Z","status":"final","statusDetail":"Final","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"CBS","weather":null,"home":{"abbr":"DEN","name":"Denver Broncos","record":"8-2","score":38,"winner":true},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"4-7","score":24,"winner":false}},{"id":"401873069","date":"2026-11-22T21:25Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"6-3-1","score":23,"winner":true},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"7-3","score":18,"winner":false}},{"id":"401873077","date":"2026-11-23T01:20Z","status":"final","statusDetail":"Final","venueName":"Estadio Banorte","venueCity":"Mexico City","broadcast":"NBC","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"9-1","score":35,"winner":true},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"7-3","score":10,"winner":false}},{"id":"401873078","date":"2026-11-24T01:15Z","status":"final","statusDetail":"Final","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"ESPN","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"4-5-1","score":22,"winner":true},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"7-3","score":20,"winner":false}}],"2-12":[{"id":"401873079","date":"2026-11-26T01:00Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"Netflix","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"7-4","score":26,"winner":true},"away":{"abbr":"GB","name":"Green Bay Packers","record":"6-5","score":13,"winner":false}},{"id":"401873081","date":"2026-11-26T18:00Z","status":"final","statusDetail":"Final","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"CBS","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"8-3","score":35,"winner":false},"away":{"abbr":"CHI","name":"Chicago Bears","record":"9-2","score":39,"winner":true}},{"id":"401873080","date":"2026-11-26T21:30Z","status":"final","statusDetail":"Final","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"Fox","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"5-7","score":38,"winner":false},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"4-7","score":39,"winner":true}},{"id":"401873082","date":"2026-11-27T01:20Z","status":"final","statusDetail":"Final","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"NBC","weather":null,"home":{"abbr":"BUF","name":"Buffalo Bills","record":"10-1","score":13,"winner":true},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"8-3","score":10,"winner":false}},{"id":"401873083","date":"2026-11-27T20:00Z","status":"final","statusDetail":"Final","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"Prime Video","weather":null,"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"7-4","score":27,"winner":true},"away":{"abbr":"DEN","name":"Denver Broncos","record":"8-3","score":5,"winner":false}},{"id":"401873087","date":"2026-11-29T18:00Z","status":"final","statusDetail":"Final","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"CBS","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"8-3","score":19,"winner":true},"away":{"abbr":"NO","name":"New Orleans Saints","record":"3-8","score":9,"winner":false}},{"id":"401873088","date":"2026-11-29T18:00Z","status":"final","statusDetail":"Final","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"Fox","weather":null,"home":{"abbr":"IND","name":"Indianapolis Colts","record":"3-9","score":30,"winner":false},"away":{"abbr":"NYG","name":"New York Giants","record":"7-3-1","score":34,"winner":true}},{"id":"401873089","date":"2026-11-29T18:00Z","status":"final","statusDetail":"Final","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"CBS","weather":null,"home":{"abbr":"MIA","name":"Miami Dolphins","record":"1-10","score":12,"winner":false},"away":{"abbr":"NYJ","name":"New York Jets","record":"4-8","score":23,"winner":true}},{"id":"401873084","date":"2026-11-29T18:00Z","status":"final","statusDetail":"Final","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"Fox","weather":null,"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"8-3","score":28,"winner":true},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-8","score":14,"winner":false}},{"id":"401873090","date":"2026-11-29T18:00Z","status":"final","statusDetail":"Final","venueName":"EverBank Stadium","venueCity":"Jacksonville, FL","broadcast":"Fox","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"8-3","score":37,"winner":true},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"1-10","score":20,"winner":false}},{"id":"401873085","date":"2026-11-29T18:00Z","status":"final","statusDetail":"Final/OT","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"CBS","weather":null,"home":{"abbr":"HOU","name":"Houston Texans","record":"5-6","score":26,"winner":true},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-8","score":23,"winner":false}},{"id":"401873093","date":"2026-11-29T21:05Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"CBS","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"1-10","score":10,"winner":false},"away":{"abbr":"NE","name":"New England Patriots","record":"6-5","score":35,"winner":true}},{"id":"401873092","date":"2026-11-29T21:25Z","status":"final","statusDetail":"Final","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"Fox","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"3-9","score":17,"winner":false},"away":{"abbr":"WSH","name":"Washington Commanders","record":"5-5-1","score":27,"winner":true}},{"id":"401873091","date":"2026-11-29T21:25Z","status":"final","statusDetail":"Final","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"Fox","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"10-1","score":20,"winner":true},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"6-5","score":17,"winner":false}},{"id":"401873086","date":"2026-11-30T01:20Z","status":"final","statusDetail":"Final","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"NBC","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"6-5","score":13,"winner":false},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"5-7","score":16,"winner":true}},{"id":"401873094","date":"2026-12-01T01:15Z","status":"final","statusDetail":"Final","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"ESPN","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"3-8","score":20,"winner":false},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"6-5","score":38,"winner":true}}],"2-13":[{"id":"401873096","date":"2026-12-04T01:15Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"Prime Video","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"7-5","score":10,"winner":false},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"9-3","score":17,"winner":true}},{"id":"401873098","date":"2026-12-06T18:00Z","status":"final","statusDetail":"Final","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"CBS","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-9","score":12,"winner":false},"away":{"abbr":"DET","name":"Detroit Lions","record":"9-3","score":20,"winner":true}},{"id":"401873100","date":"2026-12-06T18:00Z","status":"final","statusDetail":"Final","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"Fox","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"10-2","score":27,"winner":true},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"8-4","score":9,"winner":false}},{"id":"401873097","date":"2026-12-06T18:00Z","status":"final","statusDetail":"Final","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"CBS","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"7-5","score":27,"winner":true},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"8-4","score":10,"winner":false}},{"id":"401873102","date":"2026-12-06T18:00Z","status":"final","statusDetail":"Final","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"CBS","weather":null,"home":{"abbr":"TEN","name":"Tennessee Titans","record":"2-10","score":27,"winner":true},"away":{"abbr":"WSH","name":"Washington Commanders","record":"5-6-1","score":20,"winner":false}},{"id":"401873099","date":"2026-12-06T18:00Z","status":"final","statusDetail":"Final","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"Fox","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"3-9","score":20,"winner":false},"away":{"abbr":"GB","name":"Green Bay Packers","record":"7-5","score":33,"winner":true}},{"id":"401873095","date":"2026-12-06T18:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"Fox","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"7-4-1","score":23,"winner":false},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"11-1","score":33,"winner":true}},{"id":"401873101","date":"2026-12-06T18:00Z","status":"final","statusDetail":"Final","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"CBS","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"4-8","score":20,"winner":true},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"1-11","score":12,"winner":false}},{"id":"401873103","date":"2026-12-06T21:05Z","status":"final","statusDetail":"Final","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"Fox","weather":null,"home":{"abbr":"DEN","name":"Denver Broncos","record":"9-3","score":41,"winner":true},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"1-11","score":10,"winner":false}},{"id":"401873104","date":"2026-12-06T21:05Z","status":"final","statusDetail":"Final","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"Fox","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"4-9","score":39,"winner":true},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"4-8","score":38,"winner":false}},{"id":"401873106","date":"2026-12-06T21:25Z","status":"final","statusDetail":"Final","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"CBS","weather":null,"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"9-3","score":30,"winner":true},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"6-6","score":17,"winner":false}},{"id":"401873105","date":"2026-12-06T21:25Z","status":"final","statusDetail":"Final","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"CBS","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"7-5","score":26,"winner":true},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"10-2","score":24,"winner":false}},{"id":"401873107","date":"2026-12-07T01:20Z","status":"final","statusDetail":"Final","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"NBC","weather":null,"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"8-4","score":13,"winner":true},"away":{"abbr":"HOU","name":"Houston Texans","record":"5-7","score":10,"winner":false}},{"id":"401873108","date":"2026-12-08T01:15Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"ESPN / ABC","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"7-5","score":36,"winner":true},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"5-8","score":10,"winner":false}}],"2-14":[{"id":"401873109","date":"2026-12-11T01:15Z","status":"final","statusDetail":"Final","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"Prime Video","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"7-6","score":9,"winner":false},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"10-3","score":10,"winner":true}},{"id":"401873119","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"Fox","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"9-4","score":30,"winner":true},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"9-4","score":20,"winner":false}},{"id":"401873110","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"CBS","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"8-5","score":27,"winner":true},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-10","score":13,"winner":false}},{"id":"401873117","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"Fox","weather":null,"home":{"abbr":"DET","name":"Detroit Lions","record":"10-3","score":31,"winner":true},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"2-11","score":24,"winner":false}},{"id":"401873111","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"CBS","weather":null,"home":{"abbr":"MIA","name":"Miami Dolphins","record":"1-12","score":23,"winner":false},"away":{"abbr":"CHI","name":"Chicago Bears","record":"11-2","score":29,"winner":true}},{"id":"401873112","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYJ","name":"New York Jets","record":"4-9","score":22,"winner":false},"away":{"abbr":"DEN","name":"Denver Broncos","record":"10-3","score":24,"winner":true}},{"id":"401873114","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"Fox","weather":null,"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"4-9","score":0,"winner":false},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"4-9","score":27,"winner":true}},{"id":"401873113","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final/OT","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"CBS","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"6-6-1","score":22,"winner":true},"away":{"abbr":"HOU","name":"Houston Texans","record":"5-8","score":19,"winner":false}},{"id":"401873115","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"CBS","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"7-6","score":52,"winner":true},"away":{"abbr":"NO","name":"New Orleans Saints","record":"3-10","score":35,"winner":false}},{"id":"401873116","date":"2026-12-13T18:00Z","status":"final","statusDetail":"Final","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"Fox","weather":null,"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-9","score":32,"winner":false},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"5-8","score":33,"winner":true}},{"id":"401873118","date":"2026-12-13T21:05Z","status":"final","statusDetail":"Final","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"CBS","weather":null,"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"5-8","score":18,"winner":false},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"2-11","score":41,"winner":true}},{"id":"401873120","date":"2026-12-13T21:25Z","status":"final","statusDetail":"Final","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"Fox","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"12-1","score":27,"winner":true},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"7-6","score":12,"winner":false}},{"id":"401873121","date":"2026-12-13T21:25Z","status":"final","statusDetail":"Final","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"Fox","weather":null,"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"8-5","score":38,"winner":true},"away":{"abbr":"NYG","name":"New York Giants","record":"7-5-1","score":10,"winner":false}},{"id":"401873122","date":"2026-12-14T01:20Z","status":"final","statusDetail":"Final","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"NBC","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"7-6","score":37,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"11-2","score":40,"winner":true}},{"id":"401873123","date":"2026-12-15T01:15Z","status":"final","statusDetail":"Final","venueName":"EverBank Stadium","venueCity":"Jacksonville, FL","broadcast":"ESPN","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"9-4","score":27,"winner":true},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"8-5","score":9,"winner":false}}],"2-15":[{"id":"401873124","date":"2026-12-18T01:15Z","status":"final","statusDetail":"Final","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"Prime Video","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"2-12","score":21,"winner":false},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"13-1","score":31,"winner":true}},{"id":"401873125","date":"2026-12-19T22:00Z","status":"scheduled","statusDetail":"12/19 - 5:00 PM EST","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"Fox","weather":{"temp":37,"condition":"Mostly cloudy"},"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"4-9","score":null,"winner":false},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"8-5","score":null,"winner":false}},{"id":"401873126","date":"2026-12-20T01:20Z","status":"scheduled","statusDetail":"12/19 - 8:20 PM EST","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"CBS","weather":{"temp":31,"condition":"Cloudy"},"home":{"abbr":"BUF","name":"Buffalo Bills","record":"11-2","score":null,"winner":false},"away":{"abbr":"CHI","name":"Chicago Bears","record":"11-2","score":null,"winner":false}},{"id":"401873133","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"Fox","weather":{"temp":38,"condition":"Flurries"},"home":{"abbr":"GB","name":"Green Bay Packers","record":"7-6","score":null,"winner":false},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"1-12","score":null,"winner":false}},{"id":"401873131","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"CBS","weather":{"temp":55,"condition":"Sunny"},"home":{"abbr":"TEN","name":"Tennessee Titans","record":"2-11","score":null,"winner":false},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"4-9","score":null,"winner":false}},{"id":"401873130","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":{"temp":44,"condition":"Partly sunny"},"home":{"abbr":"NYG","name":"New York Giants","record":"7-5-1","score":null,"winner":false},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"8-5","score":null,"winner":false}},{"id":"401873128","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"CBS","weather":{"temp":45,"condition":"Cloudy"},"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"8-5","score":null,"winner":false},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-9","score":null,"winner":false}},{"id":"401873134","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"Fox","weather":{"temp":63,"condition":"Partly sunny"},"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"5-8","score":null,"winner":false},"away":{"abbr":"NO","name":"New Orleans Saints","record":"3-10","score":null,"winner":false}},{"id":"401873127","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"Fox","weather":{"temp":46,"condition":"Mostly sunny"},"home":{"abbr":"WSH","name":"Washington Commanders","record":"6-6-1","score":null,"winner":false},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-10","score":null,"winner":false}},{"id":"401873129","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"Fox","weather":{"temp":51,"condition":"Sunny"},"home":{"abbr":"CAR","name":"Carolina Panthers","record":"7-6","score":null,"winner":false},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"9-4","score":null,"winner":false}},{"id":"401873132","date":"2026-12-20T18:00Z","status":"scheduled","statusDetail":"12/20 - 1:00 PM EST","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"CBS","weather":{"temp":60,"condition":"Cloudy"},"home":{"abbr":"HOU","name":"Houston Texans","record":"5-8","score":null,"winner":false},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"9-4","score":null,"winner":false}},{"id":"401873135","date":"2026-12-20T21:05Z","status":"scheduled","statusDetail":"12/20 - 4:05 PM EST","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"Fox","weather":{"temp":72,"condition":"Sunny"},"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"4-9","score":null,"winner":false},"away":{"abbr":"NYJ","name":"New York Jets","record":"4-9","score":null,"winner":false}},{"id":"401873137","date":"2026-12-20T21:25Z","status":"scheduled","statusDetail":"12/20 - 4:25 PM EST","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"CBS","weather":{"temp":61,"condition":"Mostly sunny"},"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"5-8","score":null,"winner":false},"away":{"abbr":"DEN","name":"Denver Broncos","record":"10-3","score":null,"winner":false}},{"id":"401873136","date":"2026-12-20T21:25Z","status":"scheduled","statusDetail":"12/20 - 4:25 PM EST","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"CBS","weather":{"temp":70,"condition":"Mostly sunny"},"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"7-6","score":null,"winner":false},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"5-8","score":null,"winner":false}},{"id":"401873138","date":"2026-12-21T01:20Z","status":"scheduled","statusDetail":"12/20 - 8:20 PM EST","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"NBC","weather":{"temp":33,"condition":"Intermittent clouds"},"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"10-3","score":null,"winner":false},"away":{"abbr":"DET","name":"Detroit Lions","record":"10-3","score":null,"winner":false}},{"id":"401873139","date":"2026-12-22T01:15Z","status":"scheduled","statusDetail":"12/21 - 8:15 PM EST","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"ESPN / ABC","weather":{"temp":51,"condition":"Mostly cloudy"},"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"9-4","score":null,"winner":false},"away":{"abbr":"NE","name":"New England Patriots","record":"7-6","score":null,"winner":false}}],"2-16":[{"id":"401873140","date":"2026-12-25T01:15Z","status":"scheduled","statusDetail":"12/24 - 8:15 PM EST","venueName":"Lincoln Financial Field","venueCity":"Philadelphia, PA","broadcast":"Prime Video","weather":{"temp":56,"condition":"Cloudy"},"home":{"abbr":"PHI","name":"Philadelphia Eagles","record":"4-9","score":null,"winner":false},"away":{"abbr":"HOU","name":"Houston Texans","record":"5-8","score":null,"winner":false}},{"id":"401873141","date":"2026-12-25T18:00Z","status":"scheduled","statusDetail":"12/25 - 1:00 PM EST","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"Netflix","weather":{"temp":30,"condition":"Intermittent clouds"},"home":{"abbr":"CHI","name":"Chicago Bears","record":"11-2","score":null,"winner":false},"away":{"abbr":"GB","name":"Green Bay Packers","record":"7-6","score":null,"winner":false}},{"id":"401873142","date":"2026-12-25T21:30Z","status":"scheduled","statusDetail":"12/25 - 4:30 PM EST","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"Netflix","weather":{"temp":49,"condition":"Partly sunny"},"home":{"abbr":"DEN","name":"Denver Broncos","record":"10-3","score":null,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"11-2","score":null,"winner":false}},{"id":"401873143","date":"2026-12-26T01:15Z","status":"scheduled","statusDetail":"12/25 - 8:15 PM EST","venueName":"Lumen Field","venueCity":"Seattle, WA","broadcast":"Fox","weather":{"temp":45,"condition":"Cloudy"},"home":{"abbr":"SEA","name":"Seattle Seahawks","record":"8-5","score":null,"winner":false},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"7-6","score":null,"winner":false}},{"id":"401873145","date":"2026-12-26T21:30Z","status":"scheduled","statusDetail":"12/26 - 4:30 PM EST","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"NFL Net","weather":{"temp":38,"condition":"Hazy sunshine"},"home":{"abbr":"IND","name":"Indianapolis Colts","record":"4-9","score":null,"winner":false},"away":{"abbr":"CIN","name":"Cincinnati Bengals","record":"9-4","score":null,"winner":false}},{"id":"401873147","date":"2026-12-27T01:00Z","status":"scheduled","statusDetail":"12/26 - 8:00 PM EST","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"NFL Net","weather":{"temp":27,"condition":"Mostly clear"},"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"10-3","score":null,"winner":false},"away":{"abbr":"WSH","name":"Washington Commanders","record":"6-6-1","score":null,"winner":false}},{"id":"401873146","date":"2026-12-27T18:00Z","status":"scheduled","statusDetail":"12/27 - 1:00 PM EST","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"CBS","weather":{"temp":51,"condition":"Sunny"},"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-10","score":null,"winner":false},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"5-8","score":null,"winner":false}},{"id":"401873150","date":"2026-12-27T18:00Z","status":"scheduled","statusDetail":"12/27 - 1:00 PM EST","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"Fox","weather":{"temp":72,"condition":"Cloudy"},"home":{"abbr":"MIA","name":"Miami Dolphins","record":"1-12","score":null,"winner":false},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"2-12","score":null,"winner":false}},{"id":"401873148","date":"2026-12-27T18:00Z","status":"scheduled","statusDetail":"12/27 - 1:00 PM EST","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"Fox","weather":{"temp":56,"condition":"Rain"},"home":{"abbr":"NO","name":"New Orleans Saints","record":"3-10","score":null,"winner":false},"away":{"abbr":"ARI","name":"Arizona Cardinals","record":"4-9","score":null,"winner":false}},{"id":"401873151","date":"2026-12-27T18:00Z","status":"scheduled","statusDetail":"12/27 - 1:00 PM EST","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":{"temp":43,"condition":"Cloudy"},"home":{"abbr":"NYJ","name":"New York Jets","record":"4-9","score":null,"winner":false},"away":{"abbr":"NE","name":"New England Patriots","record":"7-6","score":null,"winner":false}},{"id":"401873144","date":"2026-12-27T18:00Z","status":"scheduled","statusDetail":"12/27 - 1:00 PM EST","venueName":"Acrisure Stadium","venueCity":"Pittsburgh, PA","broadcast":"Fox","weather":{"temp":42,"condition":"Cloudy"},"home":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"8-5","score":null,"winner":false},"away":{"abbr":"CAR","name":"Carolina Panthers","record":"7-6","score":null,"winner":false}},{"id":"401873149","date":"2026-12-27T18:00Z","status":"scheduled","statusDetail":"12/27 - 1:00 PM EST","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"CBS","weather":{"temp":46,"condition":"Hazy sunshine"},"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-9","score":null,"winner":false},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"8-5","score":null,"winner":false}},{"id":"401873152","date":"2026-12-27T21:05Z","status":"scheduled","statusDetail":"12/27 - 4:05 PM EST","venueName":"Allegiant Stadium","venueCity":"Las Vegas, NV","broadcast":"Fox","weather":{"temp":58,"condition":"Partly sunny"},"home":{"abbr":"LV","name":"Las Vegas Raiders","record":"5-8","score":null,"winner":false},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"2-11","score":null,"winner":false}},{"id":"401873153","date":"2026-12-27T21:25Z","status":"scheduled","statusDetail":"12/27 - 4:25 PM EST","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"CBS","weather":{"temp":45,"condition":"Sunny"},"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"9-4","score":null,"winner":false},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"13-1","score":null,"winner":false}},{"id":"401873154","date":"2026-12-28T01:20Z","status":"scheduled","statusDetail":"12/27 - 8:20 PM EST","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"NBC","weather":{"temp":52,"condition":"Clear"},"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"5-8","score":null,"winner":false},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"9-4","score":null,"winner":false}},{"id":"401873155","date":"2026-12-29T01:15Z","status":"scheduled","statusDetail":"12/28 - 8:15 PM EST","venueName":"Ford Field","venueCity":"Detroit, MI","broadcast":"ESPN / ABC","weather":{"temp":37,"condition":"Mostly cloudy"},"home":{"abbr":"DET","name":"Detroit Lions","record":"10-3","score":null,"winner":false},"away":{"abbr":"NYG","name":"New York Giants","record":"7-5-1","score":null,"winner":false}}],"2-17":[{"id":"401873156","date":"2027-01-01T01:15Z","status":"scheduled","statusDetail":"12/31 - 8:15 PM EST","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"Prime Video","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"9-4","score":null,"winner":false},"away":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-9","score":null,"winner":false}},{"id":"401873157","date":"2027-01-03T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"7-6","score":null,"winner":false},"away":{"abbr":"DEN","name":"Denver Broncos","record":"10-3","score":null,"winner":false}},{"id":"401873158","date":"2027-01-03T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"","weather":null,"home":{"abbr":"LAC","name":"Los Angeles Chargers","record":"2-12","score":null,"winner":false},"away":{"abbr":"KC","name":"Kansas City Chiefs","record":"9-4","score":null,"winner":false}},{"id":"401873159","date":"2027-01-03T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Raymond James Stadium","venueCity":"Tampa, FL","broadcast":"","weather":null,"home":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"5-8","score":null,"winner":false},"away":{"abbr":"LAR","name":"Los Angeles Rams","record":"7-6","score":null,"winner":false}},{"id":"401873160","date":"2027-01-03T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"EverBank Stadium","venueCity":"Jacksonville, FL","broadcast":"","weather":null,"home":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"9-4","score":null,"winner":false},"away":{"abbr":"WSH","name":"Washington Commanders","record":"6-6-1","score":null,"winner":false}},{"id":"401873164","date":"2027-01-03T18:00Z","status":"scheduled","statusDetail":"1/3 - 1:00 PM EST","venueName":"Mercedes-Benz Stadium","venueCity":"Atlanta, GA","broadcast":"Fox","weather":null,"home":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-10","score":null,"winner":false},"away":{"abbr":"NO","name":"New Orleans Saints","record":"3-10","score":null,"winner":false}},{"id":"401873162","date":"2027-01-03T18:00Z","status":"scheduled","statusDetail":"1/3 - 1:00 PM EST","venueName":"Huntington Bank Field","venueCity":"Cleveland, OH","broadcast":"Fox","weather":null,"home":{"abbr":"CLE","name":"Cleveland Browns","record":"8-5","score":null,"winner":false},"away":{"abbr":"IND","name":"Indianapolis Colts","record":"4-9","score":null,"winner":false}},{"id":"401873165","date":"2027-01-03T18:00Z","status":"scheduled","statusDetail":"1/3 - 1:00 PM EST","venueName":"AT&T Stadium","venueCity":"Arlington, TX","broadcast":"Fox","weather":null,"home":{"abbr":"DAL","name":"Dallas Cowboys","record":"5-8","score":null,"winner":false},"away":{"abbr":"NYG","name":"New York Giants","record":"7-5-1","score":null,"winner":false}},{"id":"401873166","date":"2027-01-03T18:00Z","status":"scheduled","statusDetail":"1/3 - 1:00 PM EST","venueName":"Nissan Stadium","venueCity":"Nashville, TN","broadcast":"CBS","weather":null,"home":{"abbr":"TEN","name":"Tennessee Titans","record":"2-11","score":null,"winner":false},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"8-5","score":null,"winner":false}},{"id":"401873161","date":"2027-01-03T18:00Z","status":"scheduled","statusDetail":"1/3 - 1:00 PM EST","venueName":"Hard Rock Stadium","venueCity":"Miami Gardens, FL","broadcast":"CBS","weather":null,"home":{"abbr":"MIA","name":"Miami Dolphins","record":"1-12","score":null,"winner":false},"away":{"abbr":"BUF","name":"Buffalo Bills","record":"11-2","score":null,"winner":false}},{"id":"401873163","date":"2027-01-03T18:00Z","status":"scheduled","statusDetail":"1/3 - 1:00 PM EST","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"CBS","weather":null,"home":{"abbr":"NYJ","name":"New York Jets","record":"4-9","score":null,"winner":false},"away":{"abbr":"MIN","name":"Minnesota Vikings","record":"10-3","score":null,"winner":false}},{"id":"401873167","date":"2027-01-03T18:00Z","status":"scheduled","statusDetail":"1/3 - 1:00 PM EST","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"Fox","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"7-6","score":null,"winner":false},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"8-5","score":null,"winner":false}},{"id":"401873168","date":"2027-01-03T21:05Z","status":"scheduled","statusDetail":"1/3 - 4:05 PM EST","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"CBS","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"4-9","score":null,"winner":false},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"5-8","score":null,"winner":false}},{"id":"401873169","date":"2027-01-03T21:25Z","status":"scheduled","statusDetail":"1/3 - 4:25 PM EST","venueName":"Soldier Field","venueCity":"Chicago, IL","broadcast":"Fox","weather":null,"home":{"abbr":"CHI","name":"Chicago Bears","record":"11-2","score":null,"winner":false},"away":{"abbr":"DET","name":"Detroit Lions","record":"10-3","score":null,"winner":false}},{"id":"401873170","date":"2027-01-04T01:20Z","status":"scheduled","statusDetail":"1/3 - 8:20 PM EST","venueName":"Levi's Stadium","venueCity":"Santa Clara, CA","broadcast":"NBC","weather":null,"home":{"abbr":"SF","name":"San Francisco 49ers","record":"13-1","score":null,"winner":false},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"4-9","score":null,"winner":false}},{"id":"401873171","date":"2027-01-05T01:15Z","status":"scheduled","statusDetail":"1/4 - 8:15 PM EST","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"ESPN","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"7-6","score":null,"winner":false},"away":{"abbr":"HOU","name":"Houston Texans","record":"5-8","score":null,"winner":false}}],"2-18":[{"id":"401873181","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Highmark Stadium","venueCity":"Orchard Park, NY","broadcast":"","weather":null,"home":{"abbr":"BUF","name":"Buffalo Bills","record":"11-2","score":null,"winner":false},"away":{"abbr":"NYJ","name":"New York Jets","record":"4-9","score":null,"winner":false}},{"id":"401873174","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Paycor Stadium","venueCity":"Cincinnati, OH","broadcast":"","weather":null,"home":{"abbr":"CIN","name":"Cincinnati Bengals","record":"9-4","score":null,"winner":false},"away":{"abbr":"CLE","name":"Cleveland Browns","record":"8-5","score":null,"winner":false}},{"id":"401873179","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Empower Field at Mile High","venueCity":"Denver, CO","broadcast":"","weather":null,"home":{"abbr":"DEN","name":"Denver Broncos","record":"10-3","score":null,"winner":false},"away":{"abbr":"LAC","name":"Los Angeles Chargers","record":"2-12","score":null,"winner":false}},{"id":"401873176","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Lambeau Field","venueCity":"Green Bay, WI","broadcast":"","weather":null,"home":{"abbr":"GB","name":"Green Bay Packers","record":"7-6","score":null,"winner":false},"away":{"abbr":"DET","name":"Detroit Lions","record":"10-3","score":null,"winner":false}},{"id":"401873177","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Lucas Oil Stadium","venueCity":"Indianapolis, IN","broadcast":"","weather":null,"home":{"abbr":"IND","name":"Indianapolis Colts","record":"4-9","score":null,"winner":false},"away":{"abbr":"JAX","name":"Jacksonville Jaguars","record":"9-4","score":null,"winner":false}},{"id":"401873178","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Arrowhead Stadium","venueCity":"Kansas City, MO","broadcast":"","weather":null,"home":{"abbr":"KC","name":"Kansas City Chiefs","record":"9-4","score":null,"winner":false},"away":{"abbr":"LV","name":"Las Vegas Raiders","record":"5-8","score":null,"winner":false}},{"id":"401873185","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"","weather":null,"home":{"abbr":"LAR","name":"Los Angeles Rams","record":"7-6","score":null,"winner":false},"away":{"abbr":"SEA","name":"Seattle Seahawks","record":"8-5","score":null,"winner":false}},{"id":"401873173","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"U.S. Bank Stadium","venueCity":"Minneapolis, MN","broadcast":"","weather":null,"home":{"abbr":"MIN","name":"Minnesota Vikings","record":"10-3","score":null,"winner":false},"away":{"abbr":"CHI","name":"Chicago Bears","record":"11-2","score":null,"winner":false}},{"id":"401873180","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Gillette Stadium","venueCity":"Foxborough, MA","broadcast":"","weather":null,"home":{"abbr":"NE","name":"New England Patriots","record":"7-6","score":null,"winner":false},"away":{"abbr":"MIA","name":"Miami Dolphins","record":"1-12","score":null,"winner":false}},{"id":"401873186","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Caesars Superdome","venueCity":"New Orleans, LA","broadcast":"","weather":null,"home":{"abbr":"NO","name":"New Orleans Saints","record":"3-10","score":null,"winner":false},"away":{"abbr":"TB","name":"Tampa Bay Buccaneers","record":"5-8","score":null,"winner":false}},{"id":"401873182","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"MetLife Stadium","venueCity":"East Rutherford, NJ","broadcast":"","weather":null,"home":{"abbr":"NYG","name":"New York Giants","record":"7-5-1","score":null,"winner":false},"away":{"abbr":"PHI","name":"Philadelphia Eagles","record":"4-9","score":null,"winner":false}},{"id":"401873184","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"State Farm Stadium","venueCity":"Glendale, AZ","broadcast":"","weather":null,"home":{"abbr":"ARI","name":"Arizona Cardinals","record":"4-9","score":null,"winner":false},"away":{"abbr":"SF","name":"San Francisco 49ers","record":"13-1","score":null,"winner":false}},{"id":"401873175","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Northwest Stadium","venueCity":"Landover, MD","broadcast":"","weather":null,"home":{"abbr":"WSH","name":"Washington Commanders","record":"6-6-1","score":null,"winner":false},"away":{"abbr":"DAL","name":"Dallas Cowboys","record":"5-8","score":null,"winner":false}},{"id":"401873172","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Bank of America Stadium","venueCity":"Charlotte, NC","broadcast":"","weather":null,"home":{"abbr":"CAR","name":"Carolina Panthers","record":"7-6","score":null,"winner":false},"away":{"abbr":"ATL","name":"Atlanta Falcons","record":"3-10","score":null,"winner":false}},{"id":"401873183","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"M&T Bank Stadium","venueCity":"Baltimore, MD","broadcast":"","weather":null,"home":{"abbr":"BAL","name":"Baltimore Ravens","record":"4-9","score":null,"winner":false},"away":{"abbr":"PIT","name":"Pittsburgh Steelers","record":"8-5","score":null,"winner":false}},{"id":"401873187","date":"2027-01-10T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"Reliant Stadium","venueCity":"Houston, TX","broadcast":"","weather":null,"home":{"abbr":"HOU","name":"Houston Texans","record":"5-8","score":null,"winner":false},"away":{"abbr":"TEN","name":"Tennessee Titans","record":"2-11","score":null,"winner":false}}],"3-1":[{"id":"401872910","date":"2027-01-16T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872911","date":"2027-01-16T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872912","date":"2027-01-17T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872913","date":"2027-01-17T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872914","date":"2027-01-17T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872915","date":"2027-01-18T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}}],"3-2":[{"id":"401872916","date":"2027-01-23T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872917","date":"2027-01-23T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872918","date":"2027-01-24T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872919","date":"2027-01-24T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}}],"3-3":[{"id":"401872920","date":"2027-01-31T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}},{"id":"401872921","date":"2027-01-31T05:00Z","status":"scheduled","statusDetail":"TBD","venueName":"","venueCity":"","broadcast":"","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}}],"3-4":[{"id":"401873270","date":"2027-02-14T23:30Z","status":"scheduled","statusDetail":"2/14 - 6:30 PM EST","venueName":"SoFi Stadium","venueCity":"Inglewood, CA","broadcast":"ESPN / ABC / Disney+","weather":null,"home":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false},"away":{"abbr":"TBD","name":"TBD","record":"","score":null,"winner":false}}]},"divisions":[{"conference":"AFC","name":"AFC East","teams":[{"abbr":"BUF","name":"Buffalo Bills","wins":11,"losses":2,"ties":0,"seed":1,"clincher":"","pointsFor":390,"pointsAgainst":281,"streak":"W1","divisionRecord":"2-2"},{"abbr":"NE","name":"New England Patriots","wins":7,"losses":6,"ties":0,"seed":8,"clincher":"","pointsFor":291,"pointsAgainst":286,"streak":"L1","divisionRecord":"4-0"},{"abbr":"NYJ","name":"New York Jets","wins":4,"losses":9,"ties":0,"seed":11,"clincher":"","pointsFor":266,"pointsAgainst":314,"streak":"L1","divisionRecord":"1-3"},{"abbr":"MIA","name":"Miami Dolphins","wins":1,"losses":12,"ties":0,"seed":16,"clincher":"e","pointsFor":202,"pointsAgainst":343,"streak":"L7","divisionRecord":"1-3"}]},{"conference":"AFC","name":"AFC North","teams":[{"abbr":"CIN","name":"Cincinnati Bengals","wins":9,"losses":4,"ties":0,"seed":4,"clincher":"","pointsFor":357,"pointsAgainst":271,"streak":"W1","divisionRecord":"2-2"},{"abbr":"CLE","name":"Cleveland Browns","wins":8,"losses":5,"ties":0,"seed":6,"clincher":"","pointsFor":255,"pointsAgainst":259,"streak":"W2","divisionRecord":"3-1"},{"abbr":"PIT","name":"Pittsburgh Steelers","wins":8,"losses":5,"ties":0,"seed":7,"clincher":"","pointsFor":263,"pointsAgainst":243,"streak":"L1","divisionRecord":"2-2"},{"abbr":"BAL","name":"Baltimore Ravens","wins":4,"losses":9,"ties":0,"seed":12,"clincher":"","pointsFor":297,"pointsAgainst":353,"streak":"L8","divisionRecord":"0-2"}]},{"conference":"AFC","name":"AFC South","teams":[{"abbr":"JAX","name":"Jacksonville Jaguars","wins":9,"losses":4,"ties":0,"seed":3,"clincher":"","pointsFor":360,"pointsAgainst":223,"streak":"W1","divisionRecord":"3-1"},{"abbr":"HOU","name":"Houston Texans","wins":5,"losses":8,"ties":0,"seed":9,"clincher":"","pointsFor":314,"pointsAgainst":280,"streak":"L2","divisionRecord":"3-1"},{"abbr":"IND","name":"Indianapolis Colts","wins":4,"losses":9,"ties":0,"seed":13,"clincher":"","pointsFor":268,"pointsAgainst":331,"streak":"W1","divisionRecord":"1-3"},{"abbr":"TEN","name":"Tennessee Titans","wins":2,"losses":11,"ties":0,"seed":14,"clincher":"e","pointsFor":268,"pointsAgainst":378,"streak":"L1","divisionRecord":"1-3"}]},{"conference":"AFC","name":"AFC West","teams":[{"abbr":"DEN","name":"Denver Broncos","wins":10,"losses":3,"ties":0,"seed":2,"clincher":"","pointsFor":306,"pointsAgainst":269,"streak":"W2","divisionRecord":"3-1"},{"abbr":"KC","name":"Kansas City Chiefs","wins":9,"losses":4,"ties":0,"seed":5,"clincher":"","pointsFor":318,"pointsAgainst":216,"streak":"L1","divisionRecord":"3-1"},{"abbr":"LV","name":"Las Vegas Raiders","wins":5,"losses":8,"ties":0,"seed":10,"clincher":"","pointsFor":309,"pointsAgainst":381,"streak":"L1","divisionRecord":"1-3"},{"abbr":"LAC","name":"Los Angeles Chargers","wins":2,"losses":12,"ties":0,"seed":15,"clincher":"e","pointsFor":252,"pointsAgainst":370,"streak":"L1","divisionRecord":"1-3"}]},{"conference":"NFC","name":"NFC East","teams":[{"abbr":"NYG","name":"New York Giants","wins":7,"losses":5,"ties":1,"seed":3,"clincher":"","pointsFor":293,"pointsAgainst":315,"streak":"L2","divisionRecord":"2-1-1"},{"abbr":"WSH","name":"Washington Commanders","wins":6,"losses":6,"ties":1,"seed":10,"clincher":"","pointsFor":287,"pointsAgainst":306,"streak":"W1","divisionRecord":"2-2-1"},{"abbr":"DAL","name":"Dallas Cowboys","wins":5,"losses":8,"ties":0,"seed":12,"clincher":"","pointsFor":385,"pointsAgainst":387,"streak":"L2","divisionRecord":"2-2"},{"abbr":"PHI","name":"Philadelphia Eagles","wins":4,"losses":9,"ties":0,"seed":14,"clincher":"","pointsFor":244,"pointsAgainst":341,"streak":"L2","divisionRecord":"2-3"}]},{"conference":"NFC","name":"NFC North","teams":[{"abbr":"CHI","name":"Chicago Bears","wins":11,"losses":2,"ties":0,"seed":2,"clincher":"","pointsFor":357,"pointsAgainst":264,"streak":"W8","divisionRecord":"1-2"},{"abbr":"DET","name":"Detroit Lions","wins":10,"losses":3,"ties":0,"seed":5,"clincher":"","pointsFor":374,"pointsAgainst":295,"streak":"W2","divisionRecord":"2-1"},{"abbr":"MIN","name":"Minnesota Vikings","wins":10,"losses":3,"ties":0,"seed":6,"clincher":"","pointsFor":254,"pointsAgainst":201,"streak":"W3","divisionRecord":"3-1"},{"abbr":"GB","name":"Green Bay Packers","wins":7,"losses":6,"ties":0,"seed":9,"clincher":"","pointsFor":309,"pointsAgainst":307,"streak":"L1","divisionRecord":"1-3"}]},{"conference":"NFC","name":"NFC South","teams":[{"abbr":"CAR","name":"Carolina Panthers","wins":7,"losses":6,"ties":0,"seed":4,"clincher":"","pointsFor":361,"pointsAgainst":354,"streak":"W1","divisionRecord":"4-1"},{"abbr":"TB","name":"Tampa Bay Buccaneers","wins":5,"losses":8,"ties":0,"seed":11,"clincher":"","pointsFor":296,"pointsAgainst":291,"streak":"W2","divisionRecord":"2-1"},{"abbr":"ATL","name":"Atlanta Falcons","wins":3,"losses":10,"ties":0,"seed":15,"clincher":"e","pointsFor":240,"pointsAgainst":333,"streak":"L6","divisionRecord":"1-2"},{"abbr":"NO","name":"New Orleans Saints","wins":3,"losses":10,"ties":0,"seed":16,"clincher":"e","pointsFor":279,"pointsAgainst":361,"streak":"L5","divisionRecord":"0-3"}]},{"conference":"NFC","name":"NFC West","teams":[{"abbr":"SF","name":"San Francisco 49ers","wins":13,"losses":1,"ties":0,"seed":1,"clincher":"z","pointsFor":427,"pointsAgainst":279,"streak":"W7","divisionRecord":"5-0"},{"abbr":"SEA","name":"Seattle Seahawks","wins":8,"losses":5,"ties":0,"seed":7,"clincher":"","pointsFor":314,"pointsAgainst":215,"streak":"W2","divisionRecord":"2-2"},{"abbr":"LAR","name":"Los Angeles Rams","wins":7,"losses":6,"ties":0,"seed":8,"clincher":"","pointsFor":296,"pointsAgainst":244,"streak":"L2","divisionRecord":"1-3"},{"abbr":"ARI","name":"Arizona Cardinals","wins":4,"losses":9,"ties":0,"seed":13,"clincher":"e","pointsFor":247,"pointsAgainst":388,"streak":"W1","divisionRecord":"1-4"}]}],"teams":[{"abbr":"ARI","name":"Arizona Cardinals","nickname":"Cardinals","color":"#a40227","conference":"NFC","division":"NFC West","record":"4-9","seed":13,"venue":{"id":"3970","name":"State Farm Stadium","city":"Glendale","state":"AZ","indoor":true,"grass":true}},{"abbr":"ATL","name":"Atlanta Falcons","nickname":"Falcons","color":"#a71930","conference":"NFC","division":"NFC South","record":"3-10","seed":15,"venue":{"id":"5348","name":"Mercedes-Benz Stadium","city":"Atlanta","state":"GA","indoor":true,"grass":false}},{"abbr":"BAL","name":"Baltimore Ravens","nickname":"Ravens","color":"#29126f","conference":"AFC","division":"AFC North","record":"4-9","seed":12,"venue":{"id":"3814","name":"M&T Bank Stadium","city":"Baltimore","state":"MD","indoor":false,"grass":true}},{"abbr":"BUF","name":"Buffalo Bills","nickname":"Bills","color":"#00338d","conference":"AFC","division":"AFC East","record":"11-2","seed":1,"venue":{"id":"11938","name":"Highmark Stadium","city":"Orchard Park","state":"NY","indoor":false,"grass":false}},{"abbr":"CAR","name":"Carolina Panthers","nickname":"Panthers","color":"#0085ca","conference":"NFC","division":"NFC South","record":"7-6","seed":4,"venue":{"id":"3628","name":"Bank of America Stadium","city":"Charlotte","state":"NC","indoor":false,"grass":false}},{"abbr":"CHI","name":"Chicago Bears","nickname":"Bears","color":"#0b1c3a","conference":"NFC","division":"NFC North","record":"11-2","seed":2,"venue":{"id":"3933","name":"Soldier Field","city":"Chicago","state":"IL","indoor":false,"grass":true}},{"abbr":"CIN","name":"Cincinnati Bengals","nickname":"Bengals","color":"#fb4f14","conference":"AFC","division":"AFC North","record":"9-4","seed":4,"venue":{"id":"3874","name":"Paycor Stadium","city":"Cincinnati","state":"OH","indoor":false,"grass":false}},{"abbr":"CLE","name":"Cleveland Browns","nickname":"Browns","color":"#472a08","conference":"AFC","division":"AFC North","record":"8-5","seed":6,"venue":{"id":"3679","name":"Huntington Bank Field","city":"Cleveland","state":"OH","indoor":false,"grass":true}},{"abbr":"DAL","name":"Dallas Cowboys","nickname":"Cowboys","color":"#002a5c","conference":"NFC","division":"NFC East","record":"5-8","seed":12,"venue":{"id":"3687","name":"AT&T Stadium","city":"Arlington","state":"TX","indoor":true,"grass":false}},{"abbr":"DEN","name":"Denver Broncos","nickname":"Broncos","color":"#0a2343","conference":"AFC","division":"AFC West","record":"10-3","seed":2,"venue":{"id":"3937","name":"Empower Field at Mile High","city":"Denver","state":"CO","indoor":false,"grass":true}},{"abbr":"DET","name":"Detroit Lions","nickname":"Lions","color":"#0076b6","conference":"NFC","division":"NFC North","record":"10-3","seed":5,"venue":{"id":"3727","name":"Ford Field","city":"Detroit","state":"MI","indoor":true,"grass":false}},{"abbr":"GB","name":"Green Bay Packers","nickname":"Packers","color":"#204e32","conference":"NFC","division":"NFC North","record":"7-6","seed":9,"venue":{"id":"3798","name":"Lambeau Field","city":"Green Bay","state":"WI","indoor":false,"grass":true}},{"abbr":"HOU","name":"Houston Texans","nickname":"Texans","color":"#021018","conference":"AFC","division":"AFC South","record":"5-8","seed":9,"venue":{"id":"3891","name":"NRG Stadium","city":"Houston","state":"TX","indoor":true,"grass":false}},{"abbr":"IND","name":"Indianapolis Colts","nickname":"Colts","color":"#003b75","conference":"AFC","division":"AFC South","record":"4-9","seed":13,"venue":{"id":"3812","name":"Lucas Oil Stadium","city":"Indianapolis","state":"IN","indoor":true,"grass":false}},{"abbr":"JAX","name":"Jacksonville Jaguars","nickname":"Jaguars","color":"#007487","conference":"AFC","division":"AFC South","record":"9-4","seed":3,"venue":{"id":"3712","name":"EverBank Stadium","city":"Jacksonville","state":"FL","indoor":false,"grass":true}},{"abbr":"KC","name":"Kansas City Chiefs","nickname":"Chiefs","color":"#e31837","conference":"AFC","division":"AFC West","record":"9-4","seed":5,"venue":{"id":"3622","name":"Arrowhead Stadium","city":"Kansas City","state":"MO","indoor":false,"grass":true}},{"abbr":"LV","name":"Las Vegas Raiders","nickname":"Raiders","color":"#000000","conference":"AFC","division":"AFC West","record":"5-8","seed":10,"venue":{"id":"6501","name":"Allegiant Stadium","city":"Las Vegas","state":"NV","indoor":true,"grass":true}},{"abbr":"LAC","name":"Los Angeles Chargers","nickname":"Chargers","color":"#0080c6","conference":"AFC","division":"AFC West","record":"2-12","seed":15,"venue":{"id":"7065","name":"SoFi Stadium","city":"Inglewood","state":"CA","indoor":true,"grass":false}},{"abbr":"LAR","name":"Los Angeles Rams","nickname":"Rams","color":"#003594","conference":"NFC","division":"NFC West","record":"7-6","seed":8,"venue":{"id":"7065","name":"SoFi Stadium","city":"Inglewood","state":"CA","indoor":true,"grass":false}},{"abbr":"MIA","name":"Miami Dolphins","nickname":"Dolphins","color":"#008e97","conference":"AFC","division":"AFC East","record":"1-12","seed":16,"venue":{"id":"3948","name":"Hard Rock Stadium","city":"Miami Gardens","state":"FL","indoor":false,"grass":true}},{"abbr":"MIN","name":"Minnesota Vikings","nickname":"Vikings","color":"#4f2683","conference":"NFC","division":"NFC North","record":"10-3","seed":6,"venue":{"id":"5239","name":"U.S. Bank Stadium","city":"Minneapolis","state":"MN","indoor":true,"grass":false}},{"abbr":"NE","name":"New England Patriots","nickname":"Patriots","color":"#002a5c","conference":"AFC","division":"AFC East","record":"7-6","seed":8,"venue":{"id":"3738","name":"Gillette Stadium","city":"Foxborough","state":"MA","indoor":false,"grass":false}},{"abbr":"NO","name":"New Orleans Saints","nickname":"Saints","color":"#d3bc8d","conference":"NFC","division":"NFC South","record":"3-10","seed":16,"venue":{"id":"3493","name":"Caesars Superdome","city":"New Orleans","state":"LA","indoor":true,"grass":false}},{"abbr":"NYG","name":"New York Giants","nickname":"Giants","color":"#003c7f","conference":"NFC","division":"NFC East","record":"7-5-1","seed":3,"venue":{"id":"3839","name":"MetLife Stadium","city":"East Rutherford","state":"NJ","indoor":false,"grass":false}},{"abbr":"NYJ","name":"New York Jets","nickname":"Jets","color":"#115740","conference":"AFC","division":"AFC East","record":"4-9","seed":11,"venue":{"id":"3839","name":"MetLife Stadium","city":"East Rutherford","state":"NJ","indoor":false,"grass":false}},{"abbr":"PHI","name":"Philadelphia Eagles","nickname":"Eagles","color":"#06424d","conference":"NFC","division":"NFC East","record":"4-9","seed":14,"venue":{"id":"3806","name":"Lincoln Financial Field","city":"Philadelphia","state":"PA","indoor":false,"grass":true}},{"abbr":"PIT","name":"Pittsburgh Steelers","nickname":"Steelers","color":"#000000","conference":"AFC","division":"AFC North","record":"8-5","seed":7,"venue":{"id":"3752","name":"Acrisure Stadium","city":"Pittsburgh","state":"PA","indoor":false,"grass":true}},{"abbr":"SF","name":"San Francisco 49ers","nickname":"49ers","color":"#aa0000","conference":"NFC","division":"NFC West","record":"13-1","seed":1,"venue":{"id":"4738","name":"Levi's Stadium","city":"Santa Clara","state":"CA","indoor":false,"grass":true}},{"abbr":"SEA","name":"Seattle Seahawks","nickname":"Seahawks","color":"#002a5c","conference":"NFC","division":"NFC West","record":"8-5","seed":7,"venue":{"id":"3673","name":"Lumen Field","city":"Seattle","state":"WA","indoor":false,"grass":false}},{"abbr":"TB","name":"Tampa Bay Buccaneers","nickname":"Buccaneers","color":"#bd1c36","conference":"NFC","division":"NFC South","record":"5-8","seed":11,"venue":{"id":"3886","name":"Raymond James Stadium","city":"Tampa","state":"FL","indoor":false,"grass":true}},{"abbr":"TEN","name":"Tennessee Titans","nickname":"Titans","color":"#4495d2","conference":"AFC","division":"AFC South","record":"2-11","seed":14,"venue":{"id":"3810","name":"Nissan Stadium","city":"Nashville","state":"TN","indoor":false,"grass":false}},{"abbr":"WSH","name":"Washington Commanders","nickname":"Commanders","color":"#5a1414","conference":"NFC","division":"NFC East","record":"6-6-1","seed":10,"venue":{"id":"3719","name":"Northwest Stadium","city":"Landover","state":"MD","indoor":false,"grass":true}}],"leaders":[{"name":"passingYards","displayName":"Passing Yards","leaders":[{"player":"Joe Burrow","position":"QB","teamAbbr":"CIN","displayValue":"3759"},{"player":"Jordan Love","position":"QB","teamAbbr":"GB","displayValue":"3662"},{"player":"Kirk Cousins","position":"QB","teamAbbr":"MIN","displayValue":"3616"},{"player":"Jared Goff","position":"QB","teamAbbr":"DET","displayValue":"3573"},{"player":"Dak Prescott","position":"QB","teamAbbr":"DAL","displayValue":"3533"}]},{"name":"passingTouchdowns","displayName":"Passing Touchdowns","leaders":[{"player":"Brock Purdy","position":"QB","teamAbbr":"SF","displayValue":"32"},{"player":"Joe Burrow","position":"QB","teamAbbr":"CIN","displayValue":"30"},{"player":"Dak Prescott","position":"QB","teamAbbr":"DAL","displayValue":"28"},{"player":"Jordan Love","position":"QB","teamAbbr":"GB","displayValue":"27"},{"player":"C.J. Stroud","position":"QB","teamAbbr":"HOU","displayValue":"26"}]},{"name":"rushingYards","displayName":"Rushing Yards","leaders":[{"player":"Jahmyr Gibbs","position":"RB","teamAbbr":"DET","displayValue":"1337"},{"player":"James Cook III","position":"RB","teamAbbr":"BUF","displayValue":"1326"},{"player":"Chuba Hubbard","position":"RB","teamAbbr":"CAR","displayValue":"1254"},{"player":"Bucky Irving","position":"RB","teamAbbr":"TB","displayValue":"1170"},{"player":"Bijan Robinson","position":"RB","teamAbbr":"ATL","displayValue":"1151"}]},{"name":"rushingTouchdowns","displayName":"Rushing Touchdowns","leaders":[{"player":"Jahmyr Gibbs","position":"RB","teamAbbr":"DET","displayValue":"17"},{"player":"Chuba Hubbard","position":"RB","teamAbbr":"CAR","displayValue":"15"},{"player":"James Cook III","position":"RB","teamAbbr":"BUF","displayValue":"13"},{"player":"Derrick Henry","position":"RB","teamAbbr":"BAL","displayValue":"12"},{"player":"Josh Allen","position":"QB","teamAbbr":"BUF","displayValue":"12"}]},{"name":"receivingYards","displayName":"Receiving Yards","leaders":[{"player":"Jaxon Smith-Njigba","position":"WR","teamAbbr":"SEA","displayValue":"1548"},{"player":"CeeDee Lamb","position":"WR","teamAbbr":"DAL","displayValue":"1341"},{"player":"Ja'Marr Chase","position":"WR","teamAbbr":"CIN","displayValue":"1176"},{"player":"Chris Olave","position":"WR","teamAbbr":"NO","displayValue":"1150"},{"player":"Christian Watson","position":"WR","teamAbbr":"GB","displayValue":"1132"}]},{"name":"receptions","displayName":"Receptions","leaders":[{"player":"CeeDee Lamb","position":"WR","teamAbbr":"DAL","displayValue":"100"},{"player":"Trey McBride","position":"TE","teamAbbr":"ARI","displayValue":"96"},{"player":"Jaxon Smith-Njigba","position":"WR","teamAbbr":"SEA","displayValue":"95"},{"player":"Amon-Ra St. Brown","position":"WR","teamAbbr":"DET","displayValue":"93"},{"player":"Ja'Marr Chase","position":"WR","teamAbbr":"CIN","displayValue":"89"}]},{"name":"sacks","displayName":"Sacks","leaders":[{"player":"Boye Mafe","position":"DE","teamAbbr":"CIN","displayValue":"14"},{"player":"David Bailey","position":"LB","teamAbbr":"NYJ","displayValue":"12"},{"player":"Greg Rousseau","position":"LB","teamAbbr":"BUF","displayValue":"12"},{"player":"Will Anderson Jr.","position":"DE","teamAbbr":"HOU","displayValue":"12"},{"player":"Carl Granderson","position":"DE","teamAbbr":"NO","displayValue":"10"}]},{"name":"interceptions","displayName":"Interceptions","leaders":[{"player":"Xavier McKinney","position":"S","teamAbbr":"GB","displayValue":"8"},{"player":"Alex Anzalone","position":"LB","teamAbbr":"TB","displayValue":"5"},{"player":"Amani Hooker","position":"S","teamAbbr":"BUF","displayValue":"5"},{"player":"Byron Murphy Jr.","position":"CB","teamAbbr":"MIN","displayValue":"5"},{"player":"Jevon Holland","position":"S","teamAbbr":"NYG","displayValue":"5"}]},{"name":"totalTackles","displayName":"Total Tackles","leaders":[{"player":"Alex Singleton","position":"LB","teamAbbr":"DEN","displayValue":"150"},{"player":"Nakobe Dean","position":"LB","teamAbbr":"LV","displayValue":"139"},{"player":"Nick Bolton","position":"LB","teamAbbr":"KC","displayValue":"128"},{"player":"Ernest Jones IV","position":"LB","teamAbbr":"SEA","displayValue":"123"},{"player":"Anthony Hill Jr.","position":"LB","teamAbbr":"TEN","displayValue":"123"}]},{"name":"totalPoints","displayName":"Total Points","leaders":[{"player":"Jason Sanders","position":"PK","teamAbbr":"NYJ","displayValue":"124"},{"player":"Cam Little","position":"PK","teamAbbr":"JAX","displayValue":"120"},{"player":"Ka'imi Fairbairn","position":"PK","teamAbbr":"HOU","displayValue":"118"},{"player":"Tyler Bass","position":"PK","teamAbbr":"BUF","displayValue":"118"},{"player":"Jahmyr Gibbs","position":"RB","teamAbbr":"DET","displayValue":"114"}]}]};
@@ -381,6 +384,9 @@ const STRINGS={
  logoOf:{en:"{name} logo",es:"Logotipo de {name}",de:"{name}-Logo"},
  final:{en:"Final",es:"Final",de:"Endstand"},
  kickoffAt:{en:"Kickoff {time}",es:"Inicio {time}",de:"Kickoff {time}"},
+ kickoffTbd:{en:"Kickoff TBD",es:"Inicio por definir",de:"Kickoff noch offen"},
+ tbdTeam:{en:"TBD",es:"Por definir",de:"Noch offen"},
+ quarterWord:{en:"{n} quarter",es:"cuarto {n}",de:"{n}. Viertel"},
  halftime:{en:"Halftime",es:"Descanso",de:"Halbzeit"},
  endOfQuarter:{en:"End of {n} quarter",es:"Fin del cuarto {n}",de:"Ende des {n}. Viertels"},
  overtimeShort:{en:"OT",es:"TE",de:"OT"},
@@ -624,12 +630,12 @@ const STRINGS={
  statsSub:{en:"{season} season leaders through {week}",
    es:"Líderes de la temporada {season} hasta la {week}",
    de:"Die Besten der Saison {season} nach {week}"},
- "leader.passingYards":{en:"Passing Yards",es:"Yardas por pase",de:"Passing Yards"},
- "leader.passingTouchdowns":{en:"Passing Touchdowns",es:"Touchdowns por pase",de:"Passing Touchdowns"},
- "leader.rushingYards":{en:"Rushing Yards",es:"Yardas por tierra",de:"Rushing Yards"},
- "leader.rushingTouchdowns":{en:"Rushing Touchdowns",es:"Touchdowns por tierra",de:"Rushing Touchdowns"},
- "leader.receivingYards":{en:"Receiving Yards",es:"Yardas por recepción",de:"Receiving Yards"},
- "leader.receptions":{en:"Receptions",es:"Recepciones",de:"Receptions"},
+ "leader.passingYards":{en:"Passing Yards",es:"Yardas por pase",de:"Pass-Yards"},
+ "leader.passingTouchdowns":{en:"Passing Touchdowns",es:"Touchdowns por pase",de:"Pass-Touchdowns"},
+ "leader.rushingYards":{en:"Rushing Yards",es:"Yardas por tierra",de:"Lauf-Yards"},
+ "leader.rushingTouchdowns":{en:"Rushing Touchdowns",es:"Touchdowns por tierra",de:"Lauf-Touchdowns"},
+ "leader.receivingYards":{en:"Receiving Yards",es:"Yardas por recepción",de:"Fang-Yards"},
+ "leader.receptions":{en:"Receptions",es:"Recepciones",de:"Gefangene Pässe"},
  "leader.sacks":{en:"Sacks",es:"Capturas",de:"Sacks"},
  "leader.interceptions":{en:"Interceptions",es:"Intercepciones",de:"Interceptions"},
  "leader.totalTackles":{en:"Total Tackles",es:"Tacleadas totales",de:"Tackles gesamt"},
@@ -643,9 +649,9 @@ const STRINGS={
  forecastSub:{en:"Playoff & Super Bowl LXI probabilities",
    es:"Probabilidades de playoffs y del Super Bowl LXI",
    de:"Playoff- und Super-Bowl-LXI-Wahrscheinlichkeiten"},
- forecastNote:{en:"A Monte Carlo model: each of the 14 teams currently in playoff position is rated on its record and point differential, then the bracket — Wild Card, reseeded Divisional, conference championships, and a neutral-site Super Bowl at SoFi Stadium on Feb 14, 2027 — is simulated 8,000 times. It's a model estimate from today's standings, not betting odds, and it will swing as the final weeks shake up the seeds.",
-   es:"Un modelo Monte Carlo: cada uno de los 14 equipos actualmente en posición de playoffs se valora según su récord y diferencial de puntos, y luego el cuadro —comodines, ronda divisional reordenada, finales de conferencia y un Super Bowl en sede neutral en el SoFi Stadium el 14 feb. 2027— se simula 8.000 veces. Es una estimación del modelo a partir de la clasificación actual, no cuotas de apuestas, y cambiará a medida que las últimas semanas muevan los seeds.",
-   de:"Ein Monte-Carlo-Modell: Jedes der 14 Teams, die aktuell auf einem Playoff-Platz stehen, wird nach Bilanz und Punktedifferenz bewertet, dann wird das Bracket — Wild Card, neu gesetzte Divisional-Runde, Conference Championships und ein Super Bowl an neutralem Ort im SoFi Stadium am 14. Feb. 2027 — 8.000-mal simuliert. Es ist eine Modellschätzung auf Basis der aktuellen Tabelle, keine Wettquote, und sie wird sich bewegen, sobald die letzten Wochen die Seeds durcheinanderbringen."},
+ forecastNote:{en:"A Monte Carlo model: each of the 14 teams currently in playoff position is rated on its record and point differential, then the bracket — Wild Card, reseeded Divisional, conference championships, and a neutral-site Super Bowl at SoFi Stadium on Feb 14, 2027 — is simulated 8,000 times, with postseason games already played locked in as results. It's a model estimate from today's standings, not betting odds, and it will swing as the final weeks shake up the seeds.",
+   es:"Un modelo Monte Carlo: cada uno de los 14 equipos actualmente en posición de playoffs se valora según su récord y diferencial de puntos, y luego el cuadro —comodines, ronda divisional reordenada, finales de conferencia y un Super Bowl en sede neutral en el SoFi Stadium el 14 feb. 2027— se simula 8.000 veces, con los partidos de postemporada ya jugados fijados como resultados. Es una estimación del modelo a partir de la clasificación actual, no cuotas de apuestas, y cambiará a medida que las últimas semanas muevan los seeds.",
+   de:"Ein Monte-Carlo-Modell: Jedes der 14 Teams, die aktuell auf einem Playoff-Platz stehen, wird nach Bilanz und Punktedifferenz bewertet, dann wird das Bracket — Wild Card, neu gesetzte Divisional-Runde, Conference Championships und ein Super Bowl an neutralem Ort im SoFi Stadium am 14. Feb. 2027 — 8.000-mal simuliert, wobei bereits gespielte Playoff-Spiele als Ergebnisse feststehen. Es ist eine Modellschätzung auf Basis der aktuellen Tabelle, keine Wettquote, und sie wird sich bewegen, sobald die letzten Wochen die Seeds durcheinanderbringen."},
  winSb:{en:"Win Super Bowl LXI",es:"Ganar el Super Bowl LXI",de:"Super Bowl LXI gewinnen"},
  winConf:{en:"Win the conference",es:"Ganar la conferencia",de:"Conference gewinnen"},
  rulebookGuide:{en:"Rulebook guide",es:"Guía del reglamento",de:"Regelwerk-Guide"},
@@ -658,6 +664,10 @@ const STRINGS={
  findRules:{en:"Find The Rules — American football",es:"Find The Rules — fútbol americano",
    de:"Find The Rules — American Football"},
  liveUpdated:{en:"Live · updated {time}",es:"En vivo · actualizado {time}",de:"Live · aktualisiert {time}"},
+ livePartial:{en:"Partly live · updated {time}",es:"Parcialmente en vivo · actualizado {time}",de:"Teilweise live · aktualisiert {time}"},
+ liveStale:{en:"Connection lost · updated {time}",es:"Sin conexión · actualizado {time}",de:"Verbindung verloren · aktualisiert {time}"},
+ livePartialTitle:{en:"Only part of the ESPN data loaded (scores or standings); the rest may be out of date",es:"Solo cargó parte de los datos de ESPN (resultados o clasificación); el resto puede estar desactualizado",de:"Nur ein Teil der ESPN-Daten wurde geladen (Ergebnisse oder Tabelle); der Rest kann veraltet sein"},
+ liveStaleTitle:{en:"ESPN data could not be refreshed; showing the last data that loaded",es:"No se pudieron actualizar los datos de ESPN; se muestran los últimos datos cargados",de:"ESPN-Daten konnten nicht aktualisiert werden; gezeigt werden die zuletzt geladenen Daten"},
  liveTitle:{en:"Scores, standings and stats refresh from ESPN in your browser",
    es:"Resultados, clasificación y estadísticas se actualizan desde ESPN en tu navegador",
    de:"Ergebnisse, Tabelle und Statistiken werden von ESPN in deinem Browser aktualisiert"},
@@ -665,6 +675,8 @@ const STRINGS={
  snapshotTitle:{en:"Showing the saved snapshot; live ESPN data could not be loaded",
    es:"Mostrando la instantánea guardada; no se pudieron cargar los datos en vivo de ESPN",
    de:"Zeigt den gespeicherten Datenstand; Live-Daten von ESPN konnten nicht geladen werden"},
+ footerPartial:{en:"Partly live data updated {when} · scores, standings & stats via ESPN",es:"Datos parcialmente en vivo actualizados {when} · resultados, clasificación y estadísticas vía ESPN",de:"Teilweise Live-Daten aktualisiert {when} · Ergebnisse, Tabelle & Statistiken via ESPN"},
+ footerStale:{en:"Last live data {when} · connection to ESPN lost; scores, standings & stats via ESPN",es:"Últimos datos en vivo {when} · conexión con ESPN perdida; resultados, clasificación y estadísticas vía ESPN",de:"Letzte Live-Daten {when} · Verbindung zu ESPN verloren; Ergebnisse, Tabelle & Statistiken via ESPN"},
  footerLive:{en:"Live data updated {when} · scores, standings & stats via ESPN",
    es:"Datos en vivo actualizados {when} · resultados, clasificación y estadísticas vía ESPN",
    de:"Live-Daten aktualisiert {when} · Ergebnisse, Tabelle & Statistiken via ESPN"},
@@ -727,6 +739,8 @@ function statusDetailLabel(d){
   if(state.lang==="en") return d;
   return d.replace(/halftime/i,t("halftime"))
     .replace(/end of (\d)(?:st|nd|rd|th) quarter/i,(m,n)=>t("endOfQuarter",{n}))
+    .replace(/(\d)(?:st|nd|rd|th) quarter/i,(m,n)=>t("quarterWord",{n}))
+    .replace(/\bfinal\b/i,t("final"))
     .replace(/\bOT\b/,t("overtimeShort"));
 }
 function fmtLeaderVal(v){
@@ -777,14 +791,32 @@ const state = {lang:detectLang(), tab:"Games", weekKey:bootWeekKey, weekTouched:
   confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:"", bxScroll:0};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const logo = (abbr,size) => `<img class="logo" src="assets/logos/${esc(String(abbr).toLowerCase())}.png" alt="" width="${size||28}" height="${size||28}" loading="lazy" onerror="this.style.visibility='hidden'">`;
 const teamByAbbr = {}; DATA.teams.forEach(t=>teamByAbbr[t.abbr]=t);
+/* TBD postseason slots have no logo file: render an empty box of the same
+   size instead of requesting assets/logos/tbd.png (a 404 per slot). */
+const logo = (abbr,size) => teamByAbbr[abbr]
+  ? `<img class="logo" src="assets/logos/${esc(String(abbr).toLowerCase())}.png" alt="" width="${size||28}" height="${size||28}" loading="lazy" onerror="this.style.visibility='hidden'">`
+  : `<span class="logo" aria-hidden="true" style="display:inline-block;width:${size||28}px;height:${size||28}px"></span>`;
+/* Placeholder kickoffs: ESPN parks flexed / unscheduled games at midnight
+   Eastern (05:00Z in winter) with a "TBD" detail. That is not a real
+   kickoff time, and in western timezones it even lands on the previous
+   calendar day, so these games read "Kickoff TBD" and their date is the
+   Eastern date ESPN intended, whatever the visitor's timezone. */
+const isPlaceholderKickoff = g => !!g && g.status==="scheduled"
+  && (/^tbd$/i.test(String(g.statusDetail||"").trim())
+    || (new Date(g.date).getUTCHours()===5 && new Date(g.date).getUTCMinutes()===0));
 const kickoff = iso => new Date(iso).toLocaleTimeString(locale(), {hour:"numeric",minute:"2-digit"});
-const gameDate = iso => { const d=new Date(iso);
-  if(state.lang==="en")
-    return d.toLocaleDateString(locale(), {weekday:"long"})+" "+(d.getMonth()+1)+"/"+d.getDate();
-  return d.toLocaleDateString(locale(), {weekday:"long",day:"numeric",month:"numeric"}); };
-const dateLabel = iso => new Date(iso).toLocaleDateString(locale(), {weekday:"long",month:"long",day:"numeric",year:"numeric"});
+const gameDate = (iso,g) => { const d=new Date(iso);
+  const tz=isPlaceholderKickoff(g)?{timeZone:"America/New_York"}:{};
+  if(state.lang==="en"){
+    const parts=new Intl.DateTimeFormat(locale(),Object.assign({weekday:"long",month:"numeric",day:"numeric"},tz)).formatToParts(d);
+    const get=ty=>(parts.find(p=>p.type===ty)||{}).value||"";
+    return get("weekday")+" "+get("month")+"/"+get("day");
+  }
+  return d.toLocaleDateString(locale(), Object.assign({weekday:"long",day:"numeric",month:"numeric"},tz)); };
+const dateLabel = (iso,g) => new Date(iso).toLocaleDateString(locale(),
+  Object.assign({weekday:"long",month:"long",day:"numeric",year:"numeric"},
+    isPlaceholderKickoff(g)?{timeZone:"America/New_York"}:{}));
 const recordLabel = t => t.ties ? `${t.wins}-${t.losses}-${t.ties}` : `${t.wins}-${t.losses}`;
 
 /* ---- playoff model (NFL rulebook format: 7 per conference, No.1 bye, reseeding) ---- */
@@ -814,29 +846,122 @@ function divisional(seeds,winners){
 }
 function mulberry32(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6d2b79f5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 let _forecast=null;
+/* Actual postseason state, read from the schedule: real matchups ESPN has
+   set and finals already played. The forecast locks those in - an
+   eliminated team drops to 0%, a winner keeps its place - instead of
+   re-simulating rounds that are already decided. */
+function actualPostseason(){
+  const real=g=>g&&teamByAbbr[g.home.abbr]&&teamByAbbr[g.away.abbr];
+  const winner=g=>{
+    if(!g||g.status!=="final") return null;
+    if(g.home.winner) return g.home.abbr;
+    if(g.away.winner) return g.away.abbr;
+    if(g.home.score!=null&&g.away.score!=null&&g.home.score!==g.away.score)
+      return g.home.score>g.away.score?g.home.abbr:g.away.abbr;
+    return null;
+  };
+  const rounds={"3-1":[],"3-2":[],"3-3":[],"3-4":[]};
+  Object.keys(rounds).forEach(k=>{
+    rounds[k]=(DATA.weeks[k]||[]).filter(real).map(g=>({
+      home:g.home.abbr,away:g.away.abbr,winner:winner(g),
+      conf:(teamByAbbr[g.home.abbr]||{}).conference}));
+  });
+  return rounds;
+}
 function forecast(){
   if(_forecast) return _forecast;
-  const afc=conferenceSeeds("AFC").slice(0,7), nfc=conferenceSeeds("NFC").slice(0,7), all=[...afc,...nfc];
+  const afc=conferenceSeeds("AFC").slice(0,7), nfc=conferenceSeeds("NFC").slice(0,7);
+  const actual=actualPostseason();
+  /* Any actual playoff participant missing from the current top 7 (stale
+     seeds) still belongs in the table; everyone else keeps their row so
+     eliminated teams visibly fall to 0%. */
+  const all=[...afc,...nfc], inAll=new Set(all.map(t=>t.abbr));
+  ["AFC","NFC"].forEach(conf=>{
+    const seeds=conferenceSeeds(conf);
+    Object.values(actual).flat().forEach(g=>{
+      [g.home,g.away].forEach(abbr=>{
+        if(!inAll.has(abbr)&&(teamByAbbr[abbr]||{}).conference===conf){
+          const row=seeds.find(t=>t.abbr===abbr);
+          if(row){all.push(row);inAll.add(abbr);}
+        }
+      });
+    });
+  });
   const confT={}, sbT={}; all.forEach(t=>{confT[t.abbr]=0;sbT[t.abbr]=0;});
-  const rand=mulberry32(all.reduce((a,t)=>a+t.wins*31+t.pointsFor-t.pointsAgainst, DATA.week*7919));
+  const byAbbr={}; all.forEach(t=>byAbbr[t.abbr]=t);
+  const seedOf=abbr=>{const t=byAbbr[abbr];return t?t.seed:99;};
+  const rand=mulberry32(all.reduce((a,t)=>a+t.wins*31+t.pointsFor-t.pointsAgainst, DATA.week*7919)
+    +Object.values(actual).flat().filter(g=>g.winner).length*104729);
   const play=(h,a,neutral)=> rand()<winProb(h,a,neutral)?h:a;
-  function simConf(seeds){
-    const wc=wildCard(seeds).map(m=>play(m.home,m.away));
-    const fin=divisional(seeds,wc).map(m=>play(m.home,m.away));
-    const home=fin[0].seed<fin[1].seed?fin[0]:fin[1], away=home===fin[0]?fin[1]:fin[0];
+  /* One matchup: an actual final is already decided, an actual scheduled
+     matchup is simulated as set (real home team), anything else is the
+     projected pairing with the better seed at home. */
+  function playMatch(roundKey,home,away){
+    const g=actual[roundKey].find(x=>
+      (x.home===home.abbr&&x.away===away.abbr)||(x.home===away.abbr&&x.away===home.abbr));
+    if(g&&g.winner) return byAbbr[g.winner]||home;
+    if(g) return play(byAbbr[g.home]||home,byAbbr[g.away]||away);
+    return play(home,away);
+  }
+  function simConf(seeds,conf){
+    const one=seeds.find(t=>t.seed===1);
+    /* Wild Card: standard pairs, overridden by actual results. A winner
+       from an actual game whose pairing no longer matches the projected
+       pairs (seeds moved after scheduling) still advances. */
+    let wcWinners=wildCard(seeds).map(m=>playMatch("3-1",m.home,m.away));
+    const actualWc=actual["3-1"].filter(g=>g.conf===conf&&g.winner);
+    if(actualWc.length){
+      const seen=new Set(), merged=[];
+      actualWc.forEach(g=>{if(byAbbr[g.winner]&&!seen.has(g.winner)){seen.add(g.winner);merged.push(byAbbr[g.winner]);}});
+      wcWinners.forEach(t=>{
+        const lostActual=actualWc.some(g=>g.home===t.abbr||g.away===t.abbr);
+        if(!lostActual&&!seen.has(t.abbr)&&merged.length<3){seen.add(t.abbr);merged.push(t);}
+      });
+      if(merged.length===3) wcWinners=merged;
+    }
+    /* Divisional: actual matchups as scheduled (a lone known matchup
+       leaves the other pairing to the remaining alive teams), else the
+       reseeded projection. */
+    const actualDiv=actual["3-2"].filter(g=>g.conf===conf);
+    let finalists;
+    if(actualDiv.length){
+      const used=new Set(actualDiv.flatMap(g=>[g.home,g.away]));
+      const alive=[one,...wcWinners].filter(t=>t&&!used.has(t.abbr));
+      finalists=actualDiv.slice(0,2).map(g=>g.winner?byAbbr[g.winner]
+        :play(byAbbr[g.home],byAbbr[g.away])).filter(Boolean);
+      if(finalists.length<2&&alive.length>=2){
+        const sorted=alive.sort((a,b)=>a.seed-b.seed);
+        finalists.push(playMatch("3-2",sorted[0],sorted[1]));
+      }
+      if(finalists.length<2) finalists=divisional(seeds,wcWinners).map(m=>play(m.home,m.away));
+    }else{
+      finalists=divisional(seeds,wcWinners).map(m=>play(m.home,m.away));
+    }
+    /* Conference championship: actual game if set, else better seed hosts. */
+    const actualChamp=actual["3-3"].find(g=>g.conf===conf);
+    if(actualChamp){
+      if(actualChamp.winner) return byAbbr[actualChamp.winner];
+      return play(byAbbr[actualChamp.home],byAbbr[actualChamp.away]);
+    }
+    const home=finalists[0].seed<finalists[1].seed?finalists[0]:finalists[1];
+    const away=home===finalists[0]?finalists[1]:finalists[0];
     return play(home,away);
   }
   const N=8000;
   for(let i=0;i<N;i++){
-    const a=simConf(afc), n=simConf(nfc);
+    const a=simConf(afc,"AFC"), n=simConf(nfc,"NFC");
     confT[a.abbr]++; confT[n.abbr]++;
-    sbT[play(a,n,true).abbr]++;
+    const sb=actual["3-4"][0];
+    let champ;
+    if(sb&&sb.winner) champ=byAbbr[sb.winner];
+    else if(sb&&byAbbr[sb.home]&&byAbbr[sb.away]) champ=play(byAbbr[sb.home],byAbbr[sb.away],true);
+    else champ=play(a,n,true);
+    sbT[champ.abbr]++;
   }
   _forecast=all.map(t=>({team:t,confPct:confT[t.abbr]/N*100,sbPct:sbT[t.abbr]/N*100}))
-    .sort((a,b)=>b.sbPct-a.sbPct);
+    .sort((a,b)=>b.sbPct-a.sbPct||b.confPct-a.confPct||seedOf(a.team.abbr)-seedOf(b.team.abbr));
   return _forecast;
 }
-
 /* ---- weather icons ---- */
 function weatherKind(c){
   c=String(c||"").toLowerCase();
@@ -1013,11 +1138,25 @@ function broadcastHtml(broadcast){
 function footballIcon(){
   return `<span class="possession" role="img" aria-label="${esc(t("possession"))}" title="${esc(t("possession"))}"><svg viewBox="0 16 64 32" aria-hidden="true" focusable="false"><path d="M3 32Q32 7 61 32Q32 57 3 32Z" fill="url(#brand-ball)" stroke="#e9dcc6" stroke-width="1.6"/><ellipse cx="25" cy="23" rx="14" ry="5.5" fill="#ffffff" opacity=".18" transform="rotate(-14 25 23)"/><path d="M21 27.5h22" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M24.5 24v7M29 24v7M33.5 24v7M38 24v7M42.5 24v7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg></span>`;
 }
-function gameCard(g){
+/* Upcoming and live regular-season cards show each club's current record
+   from the live standings (applyStandings keeps teamByAbbr[].record
+   current), not the record baked into that week's snapshot game - the
+   snapshot's Week 17/18 cards otherwise keep showing the record from
+   snapshot day all season. Finals keep the record from the game itself,
+   so a Week 3 result still reads as it stood then, and postseason cards
+   keep ESPN's competitor record, which can include playoff wins the
+   regular-season standings don't. */
+function gameCard(g,weekKey){
+  const key=typeof weekKey==="string"?weekKey:(g._weekKey||state.weekKey);
+  const record=s=>{
+    const team=teamByAbbr[s.abbr];
+    return g.status!=="final"&&key.startsWith("2-")&&team&&team.record
+      ?team.record:s.record;
+  };
   const isSB = g.venueName==="SoFi Stadium" && g.status==="scheduled" && new Date(g.date).getMonth()===1;
   const side=s=>`<div class="side">${logo(s.abbr,30)}
-    <span class="nm${g.status==="final"&&!s.winner?" loser":""}">${esc(s.name)}</span>${g.status==="inprogress"&&g.possession===s.abbr?footballIcon():""}
-    <span class="rec">${esc(s.record)}</span>
+    <span class="nm${g.status==="final"&&!s.winner?" loser":""}">${esc(teamByAbbr[s.abbr]?s.name:t("tbdTeam"))}</span>${g.status==="inprogress"&&g.possession===s.abbr?footballIcon():""}
+    <span class="rec">${esc(record(s))}</span>
     <span class="score">${s.score==null?"":s.score}</span></div>`;
   /* Live games read LIVE (slowly flashing) where a finished game reads
      Final, with the quarter/clock beside it; a stray "Final" detail from
@@ -1025,7 +1164,7 @@ function gameCard(g){
   const liveDetail=/final/i.test(g.statusDetail||"")?"":statusDetailLabel(g.statusDetail);
   const status = g.status==="final" ? `<span class="final">${esc(t("final"))}</span>`
     : g.status==="inprogress" ? `<span><span class="live-badge">● ${esc(t("live"))}</span>${liveDetail?` <span class="live-detail">${esc(liveDetail)}</span>`:""}</span>`
-    : `<span class="kick">${esc(t("kickoffAt",{time:kickoff(g.date)}))}</span>`;
+    : `<span class="kick">${esc(isPlaceholderKickoff(g)?t("kickoffTbd"):t("kickoffAt",{time:kickoff(g.date)}))}</span>`;
   /* Header: venue over city/state (left), station logo over weather
      (right, left edges aligned); day/date + kickoff pinned to the
      bottom of the card by .game-status. DOM order stays venue, city,
@@ -1035,7 +1174,7 @@ function gameCard(g){
     ${g.broadcast?`<span class="broadcast">${broadcastHtml(g.broadcast)}</span>`:""}
     ${g.weather?`<span class="weather">${weatherIcon(g.weather.condition)}<span>${tempLabel(g.weather.temp)} · ${esc(weatherLabel(g.weather.condition))}</span></span>`:""}
     </div>${side(g.away)}${side(g.home)}
-    <p class="game-status"><span class="game-date">${gameDate(g.date)}</span>${status}</p></article>`;
+    <p class="game-status"><span class="game-date">${gameDate(g.date,g)}</span>${status}</p></article>`;
 }
 /* Place icons, NFL-style: 1st = Vince Lombardi Trophy (football on its
    kicking-tee pedestal); 2nd, 3rd and 4th = NFL coins (silver, bronze
@@ -1111,7 +1250,7 @@ function conferenceForecast(){
     const contenders=rows.filter(r=>r.team.conference===conf)
       .sort((a,b)=>b.confPct-a.confPct).slice(0,4);
     const max=Math.max(...contenders.map(r=>r.confPct),1);
-    h+=`<section class="card"><div class="div-h"><h3>${esc(t("confChampionship",{conf}))}</h3>
+    h+=`<section class="card"><div class="div-h"><h2>${esc(t("confChampionship",{conf}))}</h2>
       <span class="conf-tag">${trophies[conf]}</span></div>
       <p class="sub" style="margin:.1rem 0 .6rem">${esc(t("chanceToWinConf",{date:t("ps.conference"),conf}))}</p>
       ${contenders.map((r,i)=>`<div class="conf-row${i===0?" fav":""}"><span class="rank">${i+1}</span>${logo(r.team.abbr,36)}
@@ -1251,7 +1390,7 @@ function gamesView(){
       h+=`<h2 class="date-h">${esc(t("liveGames"))} <span class="count">(${liveNow.length})</span></h2><div class="grid2">${liveNow.map(gameCard).join("")}</div>`;
     }
     const byDate=new Map();
-    rest.forEach(g=>{const k=dateLabel(g.date); if(!byDate.has(k))byDate.set(k,[]); byDate.get(k).push(g);});
+    rest.forEach(g=>{const k=dateLabel(g.date,g); if(!byDate.has(k))byDate.set(k,[]); byDate.get(k).push(g);});
     byDate.forEach((dayGames,date)=>{
       h+=`<h2 class="date-h">${esc(date)}</h2><div class="grid2">${dayGames.map(gameCard).join("")}</div>`;
     });
@@ -1267,7 +1406,7 @@ function divisionsView(){
   h+=`<div class="grid2">`;
   ["AFC","NFC"].forEach(conf=>{
     DATA.divisions.filter(d=>d.conference===conf).forEach(d=>{
-      h+=`<section class="card"><div class="div-h"><h3>${esc(divName(d.name))}</h3><span class="conf-tag">${conf}</span></div>
+      h+=`<section class="card"><div class="div-h"><h2>${esc(divName(d.name))}</h2><span class="conf-tag">${conf}</span></div>
       <table><thead><tr><th>${esc(t("thTeam"))}</th><th>${esc(t("thW"))}</th><th>${esc(t("thL"))}</th><th>${esc(t("thT"))}</th><th>${esc(t("thPF"))}</th><th>${esc(t("thPA"))}</th><th>${esc(t("thStreak"))}</th><th>${esc(t("thSeed"))}</th></tr></thead><tbody>
       ${d.teams.map(tm=>`<tr><td><span class="tcell">${logo(tm.abbr,24)}${esc(tm.name)}</span>
         ${tm.clincher&&"zxye*".includes(tm.clincher)?`<div class="clinch">${esc(t("clinch."+tm.clincher))}</div>`:""}</td>
@@ -1283,13 +1422,13 @@ function divisionsView(){
     const row=tm=>`<div class="leader-row"><span class="seed-badge${tm.seed>7?" out":""}">${tm.seed}</span>
       ${logo(tm.abbr,26)}<span><strong>${esc(tm.name)}</strong>
       <span class="sub"> ${recordLabel(tm)}${tm.clincher&&"zxye*".includes(tm.clincher)?" · "+esc(t("clinch."+tm.clincher)):""}</span></span></div>`;
-    h+=`<section class="card"><div class="div-h"><h3>${conf}</h3><span class="conf-tag">${esc(t("seedsIn"))}</span></div>
+    h+=`<section class="card"><div class="div-h"><h2>${conf}</h2><span class="conf-tag">${esc(t("seedsIn"))}</span></div>
       ${seeds.slice(0,7).map(row).join("")}
       <p class="round-h">${esc(t("inTheHunt"))}</p>${seeds.slice(7,11).map(row).join("")}</section>`;
   });
   h+=`</div>`;
   h+=conferenceForecast();
-  h+=`<section class="card" style="margin-top:1.25rem"><h3 class="disp" style="margin:0 0 .5rem">${esc(t("howSeedingH"))}</h3>
+  h+=`<section class="card" style="margin-top:1.25rem"><h2 class="disp" style="margin:0 0 .5rem;font-size:1.05rem">${esc(t("howSeedingH"))}</h2>
   <p class="note">${t("howSeedingP")}</p></section>`;
   return h;
 }
@@ -1355,22 +1494,42 @@ function bxDefaults(){
       }
     }
   });
-  /* Scheduled Divisional matchups and their winners. */
+  /* Scheduled Divisional matchups and their winners. The No. 1 seed's
+     game is always the first matchup; a lone scheduled game that does
+     not involve the No. 1 seed belongs in the second matchup, so a
+     partial schedule never overwrites the bye slot or duplicates the
+     teams already reseeded into the other matchup. */
   ["NFC","AFC"].forEach(conf=>{
     const one=(conferenceSeeds(conf).find(s=>s.seed===1)||{}).abbr;
     const games=(DATA.weeks["3-2"]||[]).filter(real)
-      .filter(g=>confOf(g.home.abbr)===conf)
-      .sort((a,b)=>((b.home.abbr===one||b.away.abbr===one)?1:0)
-        -((a.home.abbr===one||a.away.abbr===one)?1:0));
-    games.slice(0,2).forEach((g,i)=>{
+      .filter(g=>confOf(g.home.abbr)===conf).slice(0,2);
+    const taken=new Set();
+    games.forEach(g=>{
+      const involvesOne=g.home.abbr===one||g.away.abbr===one;
+      let i=involvesOne?0:1;
+      if(taken.has(i)) i=1-i;
+      if(taken.has(i)) return;
+      taken.add(i);
       d[conf+"-div"+i+"a"]=g.away.abbr; d[conf+"-div"+i+"b"]=g.home.abbr;
       const w=winner(g); if(w) d[conf+"-champ"+i]=w;
     });
   });
-  /* Conference championship matchups and their winners. */
+  /* Conference championship matchups and their winners. Each finalist
+     keeps the championship slot fed by its own Divisional matchup
+     (div0 -> champ0, div1 -> champ1), even when the host comes from
+     div0; crossing the slots would make tapping that finalist in the
+     Divisional round overwrite the other finalist. */
   (DATA.weeks["3-3"]||[]).filter(real).forEach(g=>{
     const conf=confOf(g.home.abbr); if(!conf) return;
-    d[conf+"-champ0"]=g.away.abbr; d[conf+"-champ1"]=g.home.abbr;
+    const origin=abbr=>
+      (d[conf+"-div0a"]===abbr||d[conf+"-div0b"]===abbr)?0
+      :(d[conf+"-div1a"]===abbr||d[conf+"-div1b"]===abbr)?1:null;
+    let homeSlot=origin(g.home.abbr), awaySlot=origin(g.away.abbr);
+    if(homeSlot===null||awaySlot===null||homeSlot===awaySlot){
+      homeSlot=1; awaySlot=0;
+    }
+    d[conf+"-champ"+awaySlot]=g.away.abbr;
+    d[conf+"-champ"+homeSlot]=g.home.abbr;
     const w=winner(g); if(w) d["sb-"+conf]=w;
   });
   /* Super Bowl matchup and champion. */
@@ -1477,11 +1636,16 @@ function bxReseedDiv(conf){
      the other Divisional matchup. */
   const champOcc=[bxSlotTeam(conf+"-champ0"),bxSlotTeam(conf+"-champ1")];
   const divSlots=[conf+"-div0a",conf+"-div0b",conf+"-div1a",conf+"-div1b"];
+  const desiredAbbrs=new Set(Object.values(desired));
   divSlots.forEach(id=>{
     if(desired[id]) state.bxSlots[id]=desired[id];
     else{
       const occ=bxSlotTeam(id);
-      if(occ&&winners.some(w=>w.abbr===occ.abbr)) state.bxSlots[id]=null;
+      /* Clear stale copies: a picked winner who reseeded elsewhere, and
+         any team (e.g. a manually dragged No. 1 seed) who now also sits
+         in a desired slot - nobody plays two Divisional games. */
+      if(occ&&(winners.some(w=>w.abbr===occ.abbr)||desiredAbbrs.has(occ.abbr)))
+        state.bxSlots[id]=null;
     }
   });
   const newChamp=[undefined,undefined];
@@ -1553,7 +1717,10 @@ function bxAdvance(abbr,inSlot,ctx){
     render(); return;
   }
   const occ=bxSlotTeam(next);
-  if(occ&&occ.abbr===abbr){
+  const alreadyNext=Object.keys(BX_SLOTS).some(id=>
+    BX_SLOTS[id].match===BX_SLOTS[next].match
+    &&bxSlotTeam(id)&&bxSlotTeam(id).abbr===abbr);
+  if(alreadyNext){
     state.bxMsg=t("msgAlreadyIn",{name:team.name,next:bxNextName(BX_SLOTS[next].round)});
     render(); return;
   }
@@ -1576,7 +1743,9 @@ function bxChip(team,mirror,inSlot,ctx){
   }else if(inSlot){
     const next=bxNextSlot(inSlot);
     if(!next) picked=true;
-    else{ const occ=bxSlotTeam(next); picked=!!occ&&occ.abbr===team.abbr; }
+    else picked=Object.keys(BX_SLOTS).some(id=>
+      BX_SLOTS[id].match===BX_SLOTS[next].match
+      &&bxSlotTeam(id)&&bxSlotTeam(id).abbr===team.abbr);
   }
   const nextName=ctx==="wc"||ctx==="bye"?bxNextName("div")
     :inSlot&&bxNextSlot(inSlot)?bxNextName(BX_SLOTS[bxNextSlot(inSlot)].round):null;
@@ -1782,7 +1951,7 @@ function venuesView(){
       : `<div class="noph" style="background:${esc(t0.color)}">${logo(t0.abbr,52)}<span>${esc(v.name)}</span></div>`;
     const opened=VENUE_OPENED[String(v.id)];
     return `<article class="card venue-card">${media}<div class="in">
-      <h3>${esc(v.name)}</h3>
+      <h2>${esc(v.name)}</h2>
       <p class="sub" style="margin:.25rem 0">${esc(v.city)}, ${esc(v.state)} · ${esc(t(v.indoor?"indoorRetractable":"openAir"))} · ${esc(t(v.grass?"naturalGrass":"artificial"))}</p>
       ${opened?`<p class="sub" style="margin:.25rem 0"><time datetime="${esc(opened)}">${esc(t("venueOpened",{date:venueOpenedLabel(opened)}))}</time></p>`:""}
       <p style="margin:.4rem 0 0;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
@@ -2009,7 +2178,7 @@ function watchView(){
     const byNet=new Map();
     games.forEach(g=>{const k=g.broadcast||"TBA"; if(!byNet.has(k))byNet.set(k,[]); byNet.get(k).push(g);});
     byNet.forEach((gs,net)=>{
-      h+=`<h2 class="date-h">${net==="TBA"?esc(t("tba")):broadcastHtml(net)}</h2><div class="grid2">${gs.map(gameCard).join("")}</div>`;
+      h+=`<h2 class="date-h">${net==="TBA"?esc(t("tba")):broadcastHtml(net)}</h2><div class="grid2">${gs.map(g=>gameCard(g,currentWeekKey())).join("")}</div>`;
     });
     h+=`<p class="note" style="margin-top:1.25rem">${t("watchUsNote",{
       prime:broadcastHtml("Prime Video"),cbs:broadcastHtml("CBS"),fox:broadcastHtml("Fox"),
@@ -2020,11 +2189,11 @@ function watchView(){
     <div class="watch-opts">${region.options.map(watchOption).join("")}</div>
     <p class="note">${t("rightsNote",{link:`<a href="https://dazngroup.com/press-room/dazn-brings-fans-closer-to-every-moment-of-the-2026-nfl-season-with-nfl-game-pass/" target="_blank" rel="noopener">${esc(t("gamePassOnDazn"))}</a>`})}</p>`;
   const byDay=new Map();
-  games.forEach(g=>{const k=dateLabel(g.date); if(!byDay.has(k))byDay.set(k,[]); byDay.get(k).push(g);});
+  games.forEach(g=>{const k=dateLabel(g.date,g); if(!byDay.has(k))byDay.set(k,[]); byDay.get(k).push(g);});
   h+=`<h2 class="date-h">${esc(t("watchGamesH",{week:weekLabel()}))}</h2>
     <p class="note" style="margin-top:-.25rem">${esc(t("watchBadgeNote"))}</p>`;
   byDay.forEach((gs,day)=>{
-    h+=`<h3 class="date-h" style="font-size:1rem">${esc(day)}</h3><div class="grid2">${gs.map(gameCard).join("")}</div>`;
+    h+=`<h3 class="date-h" style="font-size:1rem">${esc(day)}</h3><div class="grid2">${gs.map(g=>gameCard(g,currentWeekKey())).join("")}</div>`;
   });
   return h;
 }
@@ -2034,7 +2203,7 @@ function statsView(){
   let h=pageHead(t("tab.Stats"),
     esc(t("statsSub",{season:DATA.season,week:weekLabel()})));
   h+=`<div class="grid3">${DATA.leaders.map(cat=>`<section class="card">
-    <div class="div-h"><h3>${esc(t("leader."+cat.name,{fallback:cat.displayName}))}</h3></div>
+    <div class="div-h"><h2>${esc(t("leader."+cat.name,{fallback:cat.displayName}))}</h2></div>
     ${cat.leaders.map((r,i)=>`<div class="leader-row"><span class="rank">${i+1}</span>
       ${r.teamAbbr?logo(r.teamAbbr,24):""}
       <span><strong>${esc(r.player)}</strong> <span class="sub">${esc(r.position)}${r.teamAbbr?" · "+esc(r.teamAbbr):""}</span></span>
@@ -2045,7 +2214,7 @@ function statsView(){
     const g=Math.max(1,t.wins+t.losses+t.ties);
     rows.push({t,off:t.pointsFor/g,def:t.pointsAgainst/g,diff:(t.pointsFor-t.pointsAgainst)/g});
   }));
-  const teamCard=(title,list,val,fmt)=>`<section class="card"><div class="div-h"><h3>${title}</h3></div>
+  const teamCard=(title,list,val,fmt)=>`<section class="card"><div class="div-h"><h2>${title}</h2></div>
     ${list.map(r=>`<div class="leader-row">${logo(r.t.abbr,24)}
       <span><strong>${esc(r.t.name)}</strong> <span class="sub">${recordLabel(r.t)}</span></span>
       <span class="val">${fmt(val(r))}</span></div>`).join("")}</section>`;
@@ -2069,9 +2238,9 @@ function forecastView(){
   h+=`<p class="note">${esc(t("forecastNote"))}</p>`;
   h+=forecastTop4();
   h+=`<div class="grid2" style="margin-top:1.25rem">
-    <section class="card"><div class="div-h"><h3>${esc(t("winSb"))}</h3></div>
+    <section class="card"><div class="div-h"><h2>${esc(t("winSb"))}</h2></div>
     ${rows.map(r=>bar(r,r.sbPct,maxSb,true)).join("")}</section>
-    <section class="card"><div class="div-h"><h3>${esc(t("winConf"))}</h3></div>
+    <section class="card"><div class="div-h"><h2>${esc(t("winConf"))}</h2></div>
     ${[...rows].sort((a,b)=>b.confPct-a.confPct).map(r=>bar(r,r.confPct,maxConf,false)).join("")}</section>
     </div>
     <div class="filters" style="margin-top:1rem"><button class="chip" data-go="Bracket">${esc(t("runSim"))}</button></div>`;
@@ -2114,7 +2283,7 @@ function rulebookView(){
   ];
   let h=pageHead(t("rulebookGuide"),esc(t("rulebookSub")));
   h+=`<div class="grid2">${cards.map(c=>{const pair=c[state.lang]||c.en;
-    return `<section class="card rule-card"><h3>${esc(pair[0])}</h3>${pair[1]}</section>`;}).join("")}</div>
+    return `<section class="card rule-card"><h2>${esc(pair[0])}</h2>${pair[1]}</section>`;}).join("")}</div>
   <p class="note" style="margin-top:1.25rem">${t("rulebookNote",{link:`<a href="https://findtherules.com/games/football" target="_blank" rel="noopener">${esc(t("findRules"))}</a>`})}</p>`;
   return h;
 }
@@ -2129,7 +2298,8 @@ function rulebookView(){
    current without a reload. */
 if(!DATA.seasonType) DATA.seasonType=2;
 const SNAPSHOT_AT=DATA.fetchedAt;
-const live={isLive:false,updatedAt:null,inProgress:false,inFlight:false,timer:null,signature:"",leadersAt:0,postseasonAt:0,weekFetches:{}};
+const live={isLive:false,updatedAt:null,lastOkAt:null,inProgress:false,inFlight:false,timer:null,signature:"",leadersAt:0,postseasonAt:0,weekFetches:{},pendingRender:false,
+  health:{scores:null,standings:null,scoresAt:null,standingsAt:null}};
 const ESPN_SCOREBOARD="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
 const ESPN_STANDINGS="https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3";
 const ESPN_TEAM_ABBR={"1":"ATL","2":"BUF","3":"CHI","4":"CIN","5":"CLE","6":"DAL","7":"DEN","8":"DET","9":"GB","10":"TEN",
@@ -2179,25 +2349,68 @@ function mapGame(ev,prevById){
     venueName:venue.fullName||"",venueCity:[addr.city,addr.state].filter(Boolean).join(", "),
     broadcast:broadcasts.join(" / "),weather,home:mapSide(home,status),away:mapSide(away,status)};
 }
+/* ESPN postseason week numbering is not stable: in past seasons the
+   Pro Bowl was week 4 and the Super Bowl week 5, while the 2026 season
+   (checked Dec 22, 2026) lists the Super Bowl itself as week 4 with
+   week 5 empty. So both ESPN weeks 4 and 5 map to the internal Super
+   Bowl slot "3-4", but only for a Super-Bowl-looking payload - a Pro
+   Bowl payload (AFC/NFC squads) is ignored, never written over the
+   Super Bowl. Returns true when applied, "ignored" for a Pro-Bowl-only
+   payload, false for anything invalid or partial: a truncated response
+   (say 1 game for a 16-game week) must not wipe the week or advance
+   the current week early. */
 function applyScoreboard(payload,expectedKey){
   if(!payload||!payload.season||payload.season.year!==DATA.season) return false;
   const type=payload.season.type, week=payload.week&&payload.week.number;
   if((type!==2&&type!==3)||!week||!Array.isArray(payload.events)||!payload.events.length) return false;
-  const key=type+"-"+week;
+  if(type===2&&(week<1||week>18)) return false;
+  if(type===3&&(week<1||week>5)) return false;
+  const isSuperBowlWeek=type===3&&week>=4;
+  const key=isSuperBowlWeek?"3-4":type+"-"+week;
   if(expectedKey&&key!==expectedKey) return false;
   const prevById={}; (DATA.weeks[key]||[]).forEach(g=>prevById[g.id]=g);
-  const games=payload.events.map(ev=>mapGame(ev,prevById)).filter(g=>g.date);
-  if(!games.length) return false;
+  let games=payload.events.map(ev=>mapGame(ev,prevById));
+  if(isSuperBowlWeek){
+    games=games.filter(g=>g.home.abbr!=="AFC"&&g.home.abbr!=="NFC"
+      &&g.away.abbr!=="AFC"&&g.away.abbr!=="NFC");
+    if(!games.length){ if(!expectedKey) live.reportedKey="pro-bowl"; return "ignored"; }
+  }
+  /* Sanity: complete week, unique games, no team twice, real teams in
+     the regular season (TBD is only a postseason placeholder). */
+  const expectedCount={"3-1":6,"3-2":4,"3-3":2,"3-4":1}[key];
+  const existing=(DATA.weeks[key]||[]).length;
+  if(expectedCount!=null&&games.length!==expectedCount) return false;
+  if(type===2&&(games.length<13||games.length>16)) return false;
+  if(existing&&games.length!==existing) return false;
+  const ids=new Set(), teamsSeen=new Set();
+  for(const g of games){
+    if(!g.id||ids.has(g.id)||!Number.isFinite(new Date(g.date).getTime())) return false;
+    ids.add(g.id);
+    for(const side of [g.home,g.away]){
+      if(!side.abbr) return false;
+      if(side.abbr==="TBD"){ if(type===2) return false; continue; }
+      if(teamsSeen.has(side.abbr)) return false;
+      teamsSeen.add(side.abbr);
+    }
+    if(g.home.abbr!=="TBD"&&g.home.abbr===g.away.abbr) return false;
+  }
   games.sort((a,b)=>a.date.localeCompare(b.date));
+  const changed=JSON.stringify(games)!==JSON.stringify(DATA.weeks[key]||null);
   DATA.weeks[key]=games;
+  if(changed) _forecast=null; /* playoff results feed the forecast */
   if(!expectedKey) live.reportedKey=key;
   /* The reported week is only a hint (ESPN keeps reporting a finished
      week between weeks): the current week is the first week whose
-     games have not all ended - see resolveCurrentWeekKey. */
+     games have not all ended - see resolveCurrentWeekKey. A visitor
+     viewing the current week follows it across the boundary even if
+     they touched the dropdown; a visitor who picked another week
+     stays there. */
+  const prevCurrent=currentWeekKey();
   const current=resolveCurrentWeekKey(), parts=current.split("-");
   DATA.seasonType=+parts[0]; DATA.week=+parts[1];
   live.inProgress=(DATA.weeks[current]||[]).some(g=>g.status==="inprogress");
-  if(!state.weekTouched) state.weekKey=current;
+  if(!state.weekTouched||state.weekKey===prevCurrent) state.weekKey=current;
+  if(state.weekKey===current) state.weekTouched=false;
   return true;
 }
 function applyStandings(payload){
@@ -2269,28 +2482,53 @@ async function refreshLeaders(){
       const rows=(src.leaders||[]).slice(0,5).map(l=>{
         const info=l.athlete&&athleteCache[l.athlete.$ref];
         const teamId=l.team&&l.team.$ref?(l.team.$ref.match(/\/teams\/(\d+)/)||[])[1]:null;
-        return info?{player:info.player,position:info.position,
-          teamAbbr:ESPN_TEAM_ABBR[teamId]||"",displayValue:String(l.displayValue)}:null;
-      });
-      if(rows.length===5&&rows.every(Boolean)){cat.leaders=rows;changed=true;}
+        return info&&l.displayValue!=null&&String(l.displayValue)!==""
+          ?{player:info.player,position:info.position,
+            teamAbbr:ESPN_TEAM_ABBR[teamId]||"",displayValue:String(l.displayValue)}:null;
+      }).filter(Boolean);
+      if(rows.length>=3){cat.leaders=rows;changed=true;}
     });
-    if(changed&&state.tab==="Stats") render();
+    if(changed&&state.tab==="Stats") renderUnlessEditing();
   }catch(e){/* keep snapshot leaders */}
+}
+/* The pill tells the truth about the last refresh: Live only when both
+   scores and standings loaded, Partly live when one did, Connection
+   lost when both failed after having worked, Snapshot before any
+   successful load. It never sits on "Live" with a stale timestamp. */
+function liveHealthState(){
+  const h=live.health;
+  if(h.scores&&h.standings) return "live";
+  if(h.scores||h.standings) return "partial";
+  if(live.lastOkAt) return "stale";
+  return "snapshot";
+}
+function isEditing(){
+  const ae=document.activeElement;
+  return !!(ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&$main.contains(ae));
+}
+/* A live update that lands while a dropdown is focused is deferred, not
+   dropped: it renders as soon as focus leaves the control. */
+function renderUnlessEditing(){
+  if(isEditing()){live.pendingRender=true;return;}
+  render();
 }
 function updateLiveIndicator(){
   const el=document.getElementById("live-status"); if(!el) return;
-  if(live.isLive&&live.updatedAt){
-    el.className="live-status is-live";
-    el.innerHTML='<span class="dot" aria-hidden="true"></span>'+
-      esc(t("liveUpdated",{time:new Date(live.updatedAt)
-        .toLocaleTimeString(locale(),{hour:"numeric",minute:"2-digit"})}));
-    el.title=t("liveTitle");
-  }else{
+  const health=liveHealthState();
+  live.isLive=health==="live";
+  if(health==="snapshot"){
     el.className="live-status";
     el.textContent=t("snapshotAt",{when:new Date(SNAPSHOT_AT)
       .toLocaleString(locale(),{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})});
     el.title=t("snapshotTitle");
+    return;
   }
+  const when=new Date(live.lastOkAt)
+    .toLocaleTimeString(locale(),{hour:"numeric",minute:"2-digit"});
+  el.className="live-status is-"+health;
+  el.innerHTML='<span class="dot" aria-hidden="true"></span>'+
+    esc(t(health==="live"?"liveUpdated":health==="partial"?"livePartial":"liveStale",{time:when}));
+  el.title=t(health==="live"?"liveTitle":health==="partial"?"livePartialTitle":"liveStaleTitle");
 }
 /* One timer at a time: a minute between polls while a game is in
    progress, three minutes otherwise. */
@@ -2306,17 +2544,22 @@ async function refreshLive(){
   live.inFlight=true;
   try{
     const results=await Promise.allSettled([fetchJSON(ESPN_SCOREBOARD),fetchJSON(ESPN_STANDINGS)]);
-    let ok=false;
-    if(results[0].status==="fulfilled") ok=applyScoreboard(results[0].value)||ok;
-    if(results[1].status==="fulfilled") ok=applyStandings(results[1].value)||ok;
-    if(ok){
-      live.isLive=true; live.updatedAt=Date.now();
+    const scoresOk=results[0].status==="fulfilled"
+      &&applyScoreboard(results[0].value)!==false;
+    const standingsOk=results[1].status==="fulfilled"
+      &&applyStandings(results[1].value);
+    const now=Date.now();
+    live.health.scores=!!scoresOk;
+    live.health.standings=!!standingsOk;
+    if(scoresOk) live.health.scoresAt=now;
+    if(standingsOk) live.health.standingsAt=now;
+    if(scoresOk||standingsOk) live.lastOkAt=now;
+    if(scoresOk&&standingsOk) live.updatedAt=now;
+    updateLiveIndicator();
+    if(scoresOk||standingsOk){
       const sig=JSON.stringify([DATA.seasonType,DATA.week,DATA.weeks[currentWeekKey()],DATA.divisions]);
       const changed=sig!==live.signature; live.signature=sig;
-      updateLiveIndicator();
-      const ae=document.activeElement;
-      const editing=ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&$main.contains(ae);
-      if(changed&&!editing) render();
+      if(changed) renderUnlessEditing();
       /* When ESPN still reports the finished week, the resolved current
          week's games exist only in the snapshot - fetch that week
          explicitly so its records and scores are live, not baked in. */
@@ -2326,10 +2569,9 @@ async function refreshLive(){
       if(state.teamFilter!=="ALL"||state.venueFilter!=="ALL") refreshSeasonFilterWeeks();
       else if(state.weekKey!==currentWeekKey()) refreshWeek(state.weekKey);
       refreshLeaders();
-    }else{
-      updateLiveIndicator();
     }
   }catch(e){
+    live.health.scores=false; live.health.standings=false;
     updateLiveIndicator();
   }finally{
     live.inFlight=false;
@@ -2341,23 +2583,32 @@ async function refreshWeek(key){
   const parts=key.split("-");
   live.weekFetches[key]=true;
   try{
-    const payload=await fetchJSON(ESPN_SCOREBOARD+"?seasontype="+parts[0]+"&week="+parts[1]);
-    const before=JSON.stringify(DATA.weeks[key]||null);
-    if(applyScoreboard(payload,key)){
-      if(!live.isLive){live.isLive=true;live.updatedAt=Date.now();}
-      updateLiveIndicator();
-      /* Periodic refreshes land here too; only re-render when the
-         week's games actually changed, so reading isn't disturbed. */
-      const changed=JSON.stringify(DATA.weeks[key])!==before;
-      const ae=document.activeElement;
-      const editing=ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&$main.contains(ae);
-      const seasonFilter=state.venueFilter!=="ALL"||state.teamFilter!=="ALL";
-      if(changed&&!editing&&(((state.weekKey===key||seasonFilter)&&state.tab==="Games")
-        ||(state.weekKey===key&&state.tab==="Watch")
-        ||(key.startsWith("3-")&&state.tab==="Bracket"))) render();
+    /* The Super Bowl may be ESPN postseason week 5 or week 4 depending
+       on the season (see applyScoreboard); try 5, then 4, and take the
+       first payload that is actually the Super Bowl. */
+    const espnWeeks=key==="3-4"?[5,4]:[parts[1]];
+    for(const espnWeek of espnWeeks){
+      let payload;
+      try{
+        payload=await fetchJSON(ESPN_SCOREBOARD+"?seasontype="+parts[0]+"&week="+espnWeek);
+      }catch(e){ continue; }
+      const before=JSON.stringify(DATA.weeks[key]||null);
+      if(applyScoreboard(payload,key)===true){
+        live.health.scores=true;
+        live.health.scoresAt=Date.now();
+        live.lastOkAt=Date.now();
+        updateLiveIndicator();
+        /* Periodic refreshes land here too; only re-render when the
+           week's games actually changed, so reading isn't disturbed. */
+        const changed=JSON.stringify(DATA.weeks[key])!==before;
+        const seasonFilter=state.venueFilter!=="ALL"||state.teamFilter!=="ALL";
+        if(changed&&(((state.weekKey===key||seasonFilter)&&state.tab==="Games")
+          ||(state.weekKey===key&&state.tab==="Watch")
+          ||(key.startsWith("3-")&&state.tab==="Bracket"))) renderUnlessEditing();
+        break;
+      }
     }
-  }catch(e){/* keep the snapshot week */}
-  finally{ delete live.weekFetches[key]; }
+  }finally{ delete live.weekFetches[key]; }
 }
 /* A venue/team season list is only as fresh as its oldest week: the
    snapshot's future weeks turn into finals as the season moves on, and
@@ -2384,22 +2635,45 @@ function startLive(){
     if(!document.hidden&&(!live.updatedAt||Date.now()-live.updatedAt>60000)) refreshLive();
   });
   window.addEventListener("online",()=>refreshLive());
+  document.addEventListener("focusout",()=>{
+    if(live.pendingRender&&!isEditing()){live.pendingRender=false;render();}
+  });
 }
 
 /* ---- render + routing ---- */
 const VIEWS={Games:gamesView,Divisions:divisionsView,Bracket:bracketView,Teams:teamsView,
   Venues:venuesView,Watch:watchView,Stats:statsView,Forecast:forecastView,Rulebook:rulebookView};
 function footer(){
-  const when=new Date(live.isLive&&live.updatedAt?live.updatedAt:SNAPSHOT_AT)
+  const health=liveHealthState();
+  const when=new Date(health==="snapshot"?SNAPSHOT_AT:live.lastOkAt)
     .toLocaleString(locale(), {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
-  const stamp=t(live.isLive&&live.updatedAt?"footerLive":"footerSnapshot",{when});
+  const stamp=t(health==="live"?"footerLive":health==="partial"?"footerPartial"
+    :health==="stale"?"footerStale":"footerSnapshot",{when});
   return `<footer>
     <p>${esc(stamp)}</p>
     <p>${esc(t("footerUnofficial"))}</p>
     <p class="credit">${t("footerCredit",{link:'<a href="https://26worldcup.github.io/" target="_blank" rel="noopener">https://26worldcup.github.io/</a>'})}</p>
   </footer>`;
 }
+function focusSelector(el){
+  if(!el||el===document.body||!/^(BUTTON|SELECT|INPUT|TEXTAREA|A)$/.test(el.tagName)) return null;
+  if(el.id) return "#"+el.id;
+  const attrs=["data-tab","data-go","data-status","data-team","data-conf","data-region",
+    "data-team-games","data-slot-btn","data-clear-slot","data-drag-team"];
+  const parts=[];
+  for(const a of attrs){
+    const v=el.getAttribute&&el.getAttribute(a);
+    if(v!=null) parts.push("["+a+'="'+String(v).replace(/"/g,"")+'"]');
+  }
+  if(el.getAttribute&&el.getAttribute("data-in-slot"))
+    parts.push('[data-in-slot="'+el.getAttribute("data-in-slot")+'"]');
+  if(el.getAttribute&&el.getAttribute("data-bx-ctx"))
+    parts.push('[data-bx-ctx="'+el.getAttribute("data-bx-ctx")+'"]');
+  return parts.length?parts.join(""):null;
+}
 function render(){
+  live.pendingRender=false;
+  const focusSel=focusSelector(document.activeElement);
   document.documentElement.lang=state.lang;
   document.getElementById("brand").textContent=`${DATA.season} NFL Companion`;
   document.getElementById("week-label").textContent=weekLabel();
@@ -2411,11 +2685,17 @@ function render(){
   if(langSel){langSel.value=state.lang;langSel.setAttribute("aria-label",t("language"));}
   $main.innerHTML=VIEWS[state.tab]()+footer();
   bind();
+  /* Live re-renders (every 1-3 minutes) must not drop keyboard focus
+     from chips, tabs or bracket teams. */
+  if(focusSel){
+    const el=document.querySelector(focusSel);
+    if(el&&el!==document.activeElement) el.focus({preventScroll:true});
+  }
 }
 function go(tab){
   state.tab=tab;
   const hash="#/"+tab.toLowerCase();
-  if(location.hash!==hash) history.replaceState(null,"",hash);
+  if(location.hash!==hash) location.hash=hash;
   render(); window.scrollTo(0,0);
 }
 function bind(){
@@ -2430,7 +2710,8 @@ function bind(){
   const wk=document.getElementById("week-select");
   if(wk) wk.onchange=()=>{
     if(!wk.value) return; /* "Full season" placeholder while a venue/team filter is on */
-    state.weekKey=wk.value; state.weekTouched=true;
+    state.weekKey=wk.value;
+    state.weekTouched=wk.value!==currentWeekKey();
     /* The status chip re-resolves for the new week (Live/Upcoming/All)
        unless the visitor picked All/Upcoming themselves. */
     state.venueFilter="ALL"; state.teamFilter="ALL";
@@ -2527,6 +2808,12 @@ function bind(){
         if(key&&state.bxWc[key]===occ.abbr) delete state.bxWc[key];
       }
       bxClearDownstream(occ.abbr,meta.round);
+      if(meta.round==="div"){
+        /* The remaining Wild Card winners reseed into the vacated
+           matchup; clearing the No. 1 seed's own slot stays cleared. */
+        bxReseedDiv(meta.conf);
+        if(occ.seed===1) state.bxSlots[slotId]=null;
+      }
     }
     if(state.bxTarget===slotId) state.bxTarget=null;
     state.bxMsg=""; render();
@@ -2559,7 +2846,11 @@ function bind(){
       const finalists=div.map(m=>fav(m.home,m.away));
       state.bxSlots[conf+"-champ0"]=finalists[0].abbr;
       state.bxSlots[conf+"-champ1"]=finalists[1].abbr;
-      state.bxSlots["sb-"+conf]=fav(finalists[0],finalists[1]).abbr;
+      /* Better seed hosts the conference championship, whichever
+         Divisional matchup each finalist came from. */
+      const host=finalists[0].seed<finalists[1].seed?finalists[0]:finalists[1];
+      const visitor=host===finalists[0]?finalists[1]:finalists[0];
+      state.bxSlots["sb-"+conf]=fav(host,visitor).abbr;
     });
     const n=bxSlotTeam("sb-NFC"), a=bxSlotTeam("sb-AFC");
     if(n&&a) state.bxSlots["champion"]=fav(n,a,true).abbr;
@@ -2568,7 +2859,9 @@ function bind(){
 function fromHash(){
   const name=(location.hash.replace("#/","")||"games").toLowerCase();
   const tab=TABS.find(t=>t.toLowerCase()===name);
-  if(tab&&tab!==state.tab){state.tab=tab;render();}
+  if(tab){ if(tab!==state.tab){state.tab=tab;render();} return; }
+  /* Invalid hash: put the URL back in sync with the view on screen. */
+  history.replaceState(null,"","#/"+state.tab.toLowerCase());
 }
 window.addEventListener("hashchange",fromHash);
 fromHash();
