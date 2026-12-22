@@ -737,7 +737,43 @@ function fmtLeaderVal(v){
   }
   return s;
 }
-const state = {lang:detectLang(), tab:"Games", weekKey:"2-"+DATA.week, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"inprogress", statusAuto:true,
+/* week-advance: the current week is the first week whose games have not
+   all ended, so the page rolls to the next week as soon as the previous
+   week's games finish. A week counts as ended when every game is final
+   (live ESPN data), or - when the live fetch fails and only this snapshot
+   is available, leaving finished games still marked "scheduled" - when
+   every kickoff is more than 5 hours in the past and none is in
+   progress. Placeholder kickoffs (midnight ET, 05:00Z, used for flexed
+   Week 18 and postseason dates) get 36 hours instead, so those weeks
+   roll over the morning after their real last game, not before it.
+   ESPN's default scoreboard keeps reporting a finished week for a day
+   or more after its last game (Week 15, all final, on Tue Dec 22 2026),
+   so neither the snapshot's week nor ESPN's reported week is trusted
+   for this - the schedule itself decides. */
+function orderedWeekKeys(){
+  return [...Array.from({length:18},(_,i)=>"2-"+(i+1)),"3-1","3-2","3-3","3-4"];
+}
+function weekEnded(key,now){
+  const games=DATA.weeks[key]||[];
+  if(!games.length) return true; /* no games scheduled: never the current week */
+  if(games.some(g=>g.status==="inprogress")) return false;
+  if(games.every(g=>g.status==="final")) return true;
+  return games.every(g=>{
+    const kickoff=new Date(g.date).getTime();
+    if(!Number.isFinite(kickoff)) return false;
+    const placeholder=new Date(g.date).getUTCHours()===5&&new Date(g.date).getUTCMinutes()===0;
+    return now>kickoff+(placeholder?36:5)*60*60*1000;
+  });
+}
+function resolveCurrentWeekKey(){
+  const now=Date.now(), keys=orderedWeekKeys();
+  for(const key of keys) if((DATA.weeks[key]||[]).length&&!weekEnded(key,now)) return key;
+  const played=keys.filter(k=>(DATA.weeks[k]||[]).length);
+  return played.length?played[played.length-1]:"2-"+DATA.week;
+}
+const bootWeekKey=resolveCurrentWeekKey();
+DATA.seasonType=+bootWeekKey.split("-")[0]; DATA.week=+bootWeekKey.split("-")[1];
+const state = {lang:detectLang(), tab:"Games", weekKey:bootWeekKey, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"inprogress", statusAuto:true,
   confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:"", bxScroll:0};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2154,11 +2190,14 @@ function applyScoreboard(payload,expectedKey){
   if(!games.length) return false;
   games.sort((a,b)=>a.date.localeCompare(b.date));
   DATA.weeks[key]=games;
-  if(!expectedKey){
-    DATA.seasonType=type; DATA.week=week;
-    live.inProgress=games.some(g=>g.status==="inprogress");
-    if(!state.weekTouched) state.weekKey=key;
-  }
+  if(!expectedKey) live.reportedKey=key;
+  /* The reported week is only a hint (ESPN keeps reporting a finished
+     week between weeks): the current week is the first week whose
+     games have not all ended - see resolveCurrentWeekKey. */
+  const current=resolveCurrentWeekKey(), parts=current.split("-");
+  DATA.seasonType=+parts[0]; DATA.week=+parts[1];
+  live.inProgress=(DATA.weeks[current]||[]).some(g=>g.status==="inprogress");
+  if(!state.weekTouched) state.weekKey=current;
   return true;
 }
 function applyStandings(payload){
@@ -2278,6 +2317,10 @@ async function refreshLive(){
       const ae=document.activeElement;
       const editing=ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&$main.contains(ae);
       if(changed&&!editing) render();
+      /* When ESPN still reports the finished week, the resolved current
+         week's games exist only in the snapshot - fetch that week
+         explicitly so its records and scores are live, not baked in. */
+      if(live.reportedKey!==currentWeekKey()) refreshWeek(currentWeekKey());
       /* Keep whatever else is on screen current too: a browsed week
          other than the current one, or a team/venue season list. */
       if(state.teamFilter!=="ALL"||state.venueFilter!=="ALL") refreshSeasonFilterWeeks();
