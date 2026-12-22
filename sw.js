@@ -8,15 +8,15 @@
    - everything else (ESPN API, fonts CSS): network only, untouched. */
 "use strict";
 
-const CACHE = "nfl-companion-v1";
+const CACHE = "nfl-companion-v3";
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png?v=3",
+  "./icons/icon-512.png?v=3",
+  "./icons/icon-maskable-512.png?v=3",
+  "./icons/apple-touch-icon.png?v=3",
 ];
 
 self.addEventListener("install", (event) => {
