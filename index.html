@@ -411,6 +411,15 @@ const STRINGS={
  teamVenueGamesCount:{en:"{shown} of {total} {team} games at {venue} · full {season} season",
    es:"{shown} de {total} partidos de {team} en {venue} · temporada {season} completa",
    de:"{shown} von {total} Spielen · {team} · {venue} · gesamte Saison {season}"},
+ venueWeekGamesCount:{en:"{shown} of {total} games at {venue} · {week}",
+   es:"{shown} de {total} partidos en {venue} · {week}",
+   de:"{shown} von {total} Spielen · {venue} · {week}"},
+ teamWeekGamesCount:{en:"{shown} of {total} {team} games · {week}",
+   es:"{shown} de {total} partidos de {team} · {week}",
+   de:"{shown} von {total} Spielen · {team} · {week}"},
+ teamVenueWeekGamesCount:{en:"{shown} of {total} {team} games at {venue} · {week}",
+   es:"{shown} de {total} partidos de {team} en {venue} · {week}",
+   de:"{shown} von {total} Spielen · {team} · {venue} · {week}"},
  fullSeason:{en:"Full season",es:"Temporada completa",de:"Gesamte Saison"},
  liveGames:{en:"Live now",es:"En vivo ahora",de:"Jetzt live"},
  upcomingGames:{en:"Upcoming games",es:"Próximos partidos",de:"Anstehende Spiele"},
@@ -787,7 +796,7 @@ function resolveCurrentWeekKey(){
 }
 const bootWeekKey=resolveCurrentWeekKey();
 DATA.seasonType=+bootWeekKey.split("-")[0]; DATA.week=+bootWeekKey.split("-")[1];
-const state = {lang:detectLang(), tab:"Games", weekKey:bootWeekKey, weekTouched:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"inprogress", statusAuto:true,
+const state = {lang:detectLang(), tab:"Games", weekKey:bootWeekKey, weekTouched:false, fullSeason:false, teamFilter:"ALL", venueFilter:"ALL", statusFilter:"inprogress", statusAuto:true,
   confFilter:"ALL", watchRegion:"us", bxSlots:{}, bxWc:{}, bxTarget:null, bxMsg:"", bxScroll:0};
 const $main = document.getElementById("main");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1292,15 +1301,15 @@ function allSeasonGames(){
   return out.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 }
 function gamesView(){
-  /* Picking a venue or a team switches from the single-week list to the
-     whole season for that stadium / club: past finals, live and upcoming
-     games alike, grouped below with week labels. The two filters stack
-     (a team's games at one venue). The week dropdown then reads "Full
-     season"; choosing a week returns to the week-by-week view, and the
-     status chips narrow the season list when tapped after filtering. */
+  /* The week, team and venue filters stack: picking a team or a venue
+     narrows the week already on screen instead of jumping to the whole
+     season, and picking a week keeps any team/venue filter on. The whole
+     season (past finals, live and upcoming, grouped with week labels) is
+     its own explicit choice in the week dropdown, "Full season", and the
+     status chips narrow whichever list is showing. */
   const venueMode=state.venueFilter!=="ALL";
   const teamMode=state.teamFilter!=="ALL";
-  const seasonMode=venueMode||teamMode;
+  const seasonMode=state.fullSeason;
   const seasonGames=allSeasonGames();
   const weekGames=DATA.weeks[state.weekKey]||[];
   const games=seasonMode?seasonGames:weekGames;
@@ -1334,14 +1343,20 @@ function gamesView(){
       <span class="sub">${fmtPct(r.sbPct,0)}</span></span>`).join('<span class="banner-sep" style="color:var(--border)">|</span>')}
     <span class="sub">${esc(t("sbForecast"))}</span></div>
     <button class="link-btn" data-go="Bracket">${esc(t("runSim"))}</button></div>`;
-  h+=pageHead(t("tab.Games"), seasonMode
-    ?esc(t(teamMode&&venueMode?"teamVenueGamesCount":teamMode?"teamGamesCount":"venueGamesCount",
+  const weekText=sel?sel.label:"";
+  const gamesSub=(teamMode||venueMode)
+    ?esc(t(seasonMode
+        ?(teamMode&&venueMode?"teamVenueGamesCount":teamMode?"teamGamesCount":"venueGamesCount")
+        :(teamMode&&venueMode?"teamVenueWeekGamesCount":teamMode?"teamWeekGamesCount":"venueWeekGamesCount"),
         {shown:filtered.length,total:baseFiltered.length,team:teamName,
-         venue:state.venueFilter,season:DATA.season}))
-    :esc(t("gamesCount",{shown:filtered.length,total:weekGames.length,week:sel?sel.label:""})));
+         venue:state.venueFilter,season:DATA.season,week:weekText}))
+    :esc(t("gamesCount",{shown:filtered.length,
+        total:seasonMode?seasonGames.length:weekGames.length,
+        week:seasonMode?t("fullSeason"):weekText}));
+  h+=pageHead(t("tab.Games"), gamesSub);
   h+=`<div class="filters">
     <label class="sr-only" for="week-select">${esc(t("weekWord"))}</label>
-    <select id="week-select">${seasonMode?`<option value="" selected>${esc(t("fullSeason"))}</option>`:""}${weekOptions().map(w=>`<option value="${w.key}"${!seasonMode&&w.key===state.weekKey?" selected":""}>${esc(w.label)}${w.key===currentWeekKey()?" "+esc(t("current")):""}</option>`).join("")}</select>
+    <select id="week-select"><option value="ALL"${seasonMode?" selected":""}>${esc(t("fullSeason"))}</option>${weekOptions().map(w=>`<option value="${w.key}"${!seasonMode&&w.key===state.weekKey?" selected":""}>${esc(w.label)}${w.key===currentWeekKey()?" "+esc(t("current")):""}</option>`).join("")}</select>
     <label class="sr-only" for="venue-select">${esc(t("venueWord"))}</label>
     <select id="venue-select"><option value="ALL">${esc(t("allVenues"))}</option>
       ${venues.map(v=>`<option value="${esc(v)}"${v===state.venueFilter?" selected":""}>${esc(v)}</option>`).join("")}</select>
@@ -2566,7 +2581,7 @@ async function refreshLive(){
       if(live.reportedKey!==currentWeekKey()) refreshWeek(currentWeekKey());
       /* Keep whatever else is on screen current too: a browsed week
          other than the current one, or a team/venue season list. */
-      if(state.teamFilter!=="ALL"||state.venueFilter!=="ALL") refreshSeasonFilterWeeks();
+      if(state.fullSeason) refreshSeasonFilterWeeks();
       else if(state.weekKey!==currentWeekKey()) refreshWeek(state.weekKey);
       refreshLeaders();
     }
@@ -2601,7 +2616,7 @@ async function refreshWeek(key){
         /* Periodic refreshes land here too; only re-render when the
            week's games actually changed, so reading isn't disturbed. */
         const changed=JSON.stringify(DATA.weeks[key])!==before;
-        const seasonFilter=state.venueFilter!=="ALL"||state.teamFilter!=="ALL";
+        const seasonFilter=state.fullSeason;
         if(changed&&(((state.weekKey===key||seasonFilter)&&state.tab==="Games")
           ||(state.weekKey===key&&state.tab==="Watch")
           ||(key.startsWith("3-")&&state.tab==="Bracket"))) renderUnlessEditing();
@@ -2613,7 +2628,7 @@ async function refreshWeek(key){
 /* A venue/team season list is only as fresh as its oldest week: the
    snapshot's future weeks turn into finals as the season moves on, and
    postseason venues/teams are unassigned in the snapshot until January.
-   When a season filter is picked, refresh any week whose games should
+   In the full-season view, refresh any week whose games should
    already be over, plus the postseason rounds (throttled) so playoff
    games land in the right stadium / on the right team's schedule. */
 function refreshSeasonFilterWeeks(){
@@ -2709,31 +2724,43 @@ function bind(){
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   const wk=document.getElementById("week-select");
   if(wk) wk.onchange=()=>{
-    if(!wk.value) return; /* "Full season" placeholder while a venue/team filter is on */
+    /* Choosing a week (or "Full season") keeps any team/venue filter on:
+       the filters stack, so Week 17 + Patriots stays Week 17. The status
+       chip re-resolves for the new list (Live/Upcoming/All) unless the
+       visitor picked All/Upcoming themselves. */
+    if(wk.value==="ALL"){
+      state.fullSeason=true;
+      render(); refreshSeasonFilterWeeks();
+      return;
+    }
+    state.fullSeason=false;
     state.weekKey=wk.value;
     state.weekTouched=wk.value!==currentWeekKey();
-    /* The status chip re-resolves for the new week (Live/Upcoming/All)
-       unless the visitor picked All/Upcoming themselves. */
-    state.venueFilter="ALL"; state.teamFilter="ALL";
     render(); refreshWeek(state.weekKey);
   };
   const vn=document.getElementById("venue-select");
   if(vn) vn.onchange=()=>{
     state.venueFilter=vn.value;
-    /* A fresh venue pick shows every game there, past and upcoming, so
-       clear any status narrowing; a team filter already on still stacks. */
+    /* The venue narrows the week (or full season) already showing; clear
+       any status narrowing so its games there aren't hidden. A team
+       filter already on still stacks. */
     state.statusFilter="ALL"; state.statusAuto=false;
     render();
-    if(state.venueFilter!=="ALL") refreshSeasonFilterWeeks();
+    if(state.venueFilter!=="ALL"){
+      if(state.fullSeason) refreshSeasonFilterWeeks(); else refreshWeek(state.weekKey);
+    }
   };
   document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{state.statusFilter=b.dataset.status;state.statusAuto=false;render();});
   document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{
     state.teamFilter=(state.teamFilter===b.dataset.team&&b.dataset.team!=="ALL")?"ALL":b.dataset.team;
-    /* Same as a venue pick: a fresh team pick shows the club's whole
-       season, past and future, so clear any status narrowing. */
+    /* Same as a venue pick: the team narrows the week (or full season)
+       already showing instead of jumping to the whole season; clear any
+       status narrowing so the club's game isn't hidden. */
     state.statusFilter="ALL"; state.statusAuto=false;
     render();
-    if(state.teamFilter!=="ALL") refreshSeasonFilterWeeks();
+    if(state.teamFilter!=="ALL"){
+      if(state.fullSeason) refreshSeasonFilterWeeks(); else refreshWeek(state.weekKey);
+    }
   });
   document.querySelectorAll("[data-conf]").forEach(b=>b.onclick=()=>{state.confFilter=b.dataset.conf;render();});
   document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{
@@ -2743,7 +2770,8 @@ function bind(){
   });
   document.querySelectorAll("[data-team-games]").forEach(b=>b.onclick=()=>{
     /* Team card click: that club's full-season schedule, past and future. */
-    state.teamFilter=b.dataset.teamGames; state.venueFilter="ALL"; state.statusFilter="ALL"; state.statusAuto=false;
+    state.teamFilter=b.dataset.teamGames; state.venueFilter="ALL"; state.fullSeason=true;
+    state.statusFilter="ALL"; state.statusAuto=false;
     state.weekKey=currentWeekKey(); state.weekTouched=false;
     go("Games"); refreshSeasonFilterWeeks();});
   /* Bracket board: tap a team to advance them; HTML5 drag on desktop and
