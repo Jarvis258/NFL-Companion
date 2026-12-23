@@ -184,7 +184,7 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
 .top4-card.first{border-color:var(--gold);background:var(--gold-bg)}
 .top4-card .nm{font-family:Archivo,sans-serif;font-weight:800;line-height:1.15;margin-top:.35rem}
 .top4-card .pct{font-size:.85rem;color:var(--dim);margin-top:.2rem}
-.top4-card .place-icon{display:inline-flex;line-height:0;margin-bottom:.35rem}
+.top4-card .place-icon{display:inline-flex;line-height:0;margin-bottom:.35rem;height:40px;align-items:flex-end}
 .top4-card .place{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:.45rem}
 .top4-card .place.first{color:var(--gold)}
 @media(max-width:720px){.top4-row{grid-template-columns:1fr 1fr}}
@@ -471,20 +471,11 @@ const STRINGS={
  forecastTopCap:{en:"Super Bowl LXI forecast · {season} season",
    es:"Pronóstico del Super Bowl LXI · temporada {season}",
    de:"Super-Bowl-LXI-Prognose · Saison {season}"},
- championLabel:{en:"Champion",es:"Campeón",de:"Champion"},
+ frontRunnerLabel:{en:"Front-runner",es:"Principal favorito",de:"Favorit"},
  runnerUp:{en:"Runner-up",es:"Subcampeón",de:"Vizemeister"},
- placeTitle1:{en:"Super Bowl champion — Vince Lombardi Trophy",
-   es:"Campeón del Super Bowl — Trofeo Vince Lombardi",
-   de:"Super-Bowl-Champion — Vince Lombardi Trophy"},
- placeTitle2:{en:"Super Bowl runner-up — silver NFL coin (no official second-place trophy; the runner-up's hardware is its conference title)",
-   es:"Subcampeón del Super Bowl — moneda plateada de la NFL (no hay trofeo oficial para el segundo puesto; su premio es el título de conferencia)",
-   de:"Super-Bowl-Vizemeister — silberne NFL-Münze (kein offizieller Pokal für Platz zwei; die Trophäe des Verlierers ist sein Conference-Titel)"},
- placeTitle3:{en:"Third — bronze NFL coin (the NFL awards no trophy for third)",
-   es:"Tercero — moneda de bronce de la NFL (la NFL no entrega trofeo al tercero)",
-   de:"Dritter — bronzene NFL-Münze (die NFL vergibt keinen Pokal für Platz drei)"},
- placeTitle4:{en:"Fourth — copper NFL coin (the NFL awards no trophy for fourth)",
-   es:"Cuarto — moneda de cobre de la NFL (la NFL no entrega trofeo al cuarto)",
-   de:"Vierter — kupferne NFL-Münze (die NFL vergibt keinen Pokal für Platz vier)"},
+ placeTitle1:{en:"Front-runner — Vince Lombardi Trophy",
+   es:"Principal favorito — Trofeo Vince Lombardi",
+   de:"Favorit — Vince Lombardi Trophy"},
  toWinItAll:{en:"{pct} to win it all",es:"{pct} de ganarlo todo",de:"{pct} Siegchance"},
  fullBracket:{en:"Full playoff bracket →",es:"Cuadro completo de playoffs →",de:"Komplettes Playoff-Bracket →"},
  confForecastH:{en:"Conference championship forecast",es:"Pronóstico de las finales de conferencia",
@@ -1228,11 +1219,9 @@ function gameCard(g,weekKey){
     </div>${side(g.away)}${side(g.home)}
     <p class="game-status"><span class="game-date">${gameDate(g.date,g)}</span>${status}</p></article>`;
 }
-/* Place icons, NFL-style: 1st = Vince Lombardi Trophy (football on its
-   kicking-tee pedestal); 2nd, 3rd and 4th = NFL coins (silver, bronze
-   and copper), since the league has no official runner-up trophy — the
-   runner-up's hardware is its conference title (George Halas Trophy in
-   the NFC, Lamar Hunt Trophy in the AFC), and third/fourth get nothing. */
+/* Forecast top-4 icon: only the front-runner gets the Vince Lombardi
+   Trophy (football on its kicking-tee pedestal). No medals/coins for
+   2nd-4th — those cards keep an empty icon slot so logos stay aligned. */
 function lombardiIcon(size){
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
     <g transform="translate(3 0) rotate(16 24 14)">
@@ -1248,40 +1237,13 @@ function lombardiIcon(size){
     <rect x="14.5" y="41" width="19" height="1.2" rx=".6" fill="#c9a227"/>
   </svg>`;
 }
-function nflCoinIcon(size, metal, place){
-  const c = metal==="silver"
-    ? {face:"#d7dce3",light:"#f4f6f9",mid:"#aeb6c1",edge:"#8b94a1",dark:"#5d6673"}
-    : metal==="copper"
-    ? {face:"#b0662f",light:"#d99a5f",mid:"#96501f",edge:"#743c14",dark:"#552b0e"}
-    : {face:"#cd8f52",light:"#eebd8a",mid:"#b5763a",edge:"#8a5a2b",dark:"#6e421c"};
-  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-    <circle cx="24" cy="24" r="22.4" fill="${c.face}"/>
-    <circle cx="24" cy="24" r="21.6" fill="none" stroke="${c.edge}" stroke-width="3" stroke-dasharray="2.1 1.7"/>
-    <circle cx="24" cy="24" r="19.4" fill="none" stroke="${c.dark}" stroke-width="1.1" opacity=".55"/>
-    <circle cx="24" cy="24" r="18.6" fill="${c.light}" opacity=".45"/>
-    <ellipse cx="17" cy="13.5" rx="9" ry="4.6" transform="rotate(-32 17 13.5)" fill="#ffffff" opacity=".38"/>
-    <path d="M24 10.2 33 12.8v10.4Q33 32.4 24 37Q15 32.4 15 23.2V12.8Z"
-      fill="${c.mid}" stroke="${c.dark}" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M15.6 17.4h16.8" stroke="${c.dark}" stroke-width="1.1" opacity=".7"/>
-    <text x="24" y="16" text-anchor="middle" font-family="Archivo,sans-serif" font-size="5.6"
-      font-weight="800" letter-spacing=".6" fill="${c.dark}">NFL</text>
-    <g transform="rotate(28 24 26)">
-      <ellipse cx="24" cy="26" rx="3.5" ry="5.8" fill="${c.light}" stroke="${c.dark}" stroke-width="1.2"/>
-      <path d="M20.9 22.6Q24 24.4 27.1 22.6M20.9 29.4Q24 31.2 27.1 29.4" fill="none" stroke="${c.dark}" stroke-width="1"/>
-      <path d="M24 23.4v5.2M22.9 24.7h2.2M22.9 26h2.2M22.9 27.3h2.2" stroke="${c.dark}" stroke-width="1" stroke-linecap="round"/>
-    </g>
-    <circle cx="36.5" cy="36.5" r="6.4" fill="${c.light}" stroke="${c.dark}" stroke-width="1.4"/>
-    <text x="36.5" y="39.6" text-anchor="middle" font-family="Archivo,sans-serif" font-size="8"
-      font-weight="800" fill="${c.dark}">${place}</text>
-  </svg>`;
-}
 function forecastTop4(){
   const rows=forecast().slice(0,4); if(rows.length<4)return"";
   const places=[
-    {icon:lombardiIcon(40),label:t("championLabel"),title:t("placeTitle1"),first:true},
-    {icon:nflCoinIcon(40,"silver",2),label:t("runnerUp"),title:t("placeTitle2")},
-    {icon:nflCoinIcon(40,"bronze",3),label:"",title:t("placeTitle3")},
-    {icon:nflCoinIcon(40,"copper",4),label:"",title:t("placeTitle4")}];
+    {icon:lombardiIcon(40),label:t("frontRunnerLabel"),title:t("placeTitle1"),first:true},
+    {icon:"",label:t("runnerUp"),title:""},
+    {icon:"",label:"",title:""},
+    {icon:"",label:"",title:""}];
   return `<div class="forecast-top"><p class="cap">${esc(t("forecastTopCap",{season:DATA.season}))}</p>
     <div class="top4-row">${rows.map((r,i)=>`<div class="top4-card${places[i].first?" first":""}">
       <span class="place-icon" title="${esc(places[i].title)}">${places[i].icon}</span>${logo(r.team.abbr,44)}
