@@ -43,7 +43,7 @@ Spanish, and German.
 
 - ⭐ **Player and team stat leaders**, refreshed from live data
 - 🎲 **Forecast**: Monte Carlo simulation of the rest of the season and
-  playoffs, with each team's most likely finish and Super Bowl odds;
+  playoffs, with each team's most likely finish and Super Bowl chances;
   actual playoff results lock in as they happen
 
 ### 🌍 Languages

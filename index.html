@@ -471,11 +471,11 @@ const STRINGS={
  forecastTopCap:{en:"Super Bowl LXI forecast · {season} season",
    es:"Pronóstico del Super Bowl LXI · temporada {season}",
    de:"Super-Bowl-LXI-Prognose · Saison {season}"},
- frontRunnerLabel:{en:"Front-runner",es:"Principal favorito",de:"Favorit"},
+ frontRunnerLabel:{en:"Front-runner",es:"Líder",de:"Spitzenreiter"},
  runnerUp:{en:"Runner-up",es:"Subcampeón",de:"Vizemeister"},
  placeTitle1:{en:"Front-runner — Vince Lombardi Trophy",
-   es:"Principal favorito — Trofeo Vince Lombardi",
-   de:"Favorit — Vince Lombardi Trophy"},
+   es:"Líder — Trofeo Vince Lombardi",
+   de:"Spitzenreiter — Vince Lombardi Trophy"},
  toWinItAll:{en:"{pct} to win it all",es:"{pct} de ganarlo todo",de:"{pct} Siegchance"},
  fullBracket:{en:"Full playoff bracket →",es:"Cuadro completo de playoffs →",de:"Komplettes Playoff-Bracket →"},
  confForecastH:{en:"Conference championship forecast",es:"Pronóstico de las finales de conferencia",
@@ -487,7 +487,7 @@ const STRINGS={
  seedNo:{en:"No. {seed} seed",es:"Seed n.º {seed}",de:"Seed {seed}"},
  confForecastNote:{en:"Top four contenders per conference from the same 8,000-simulation model as the Super Bowl forecast — it recomputes as the live standings change.",
    es:"Los cuatro principales contendientes por conferencia, del mismo modelo de 8.000 simulaciones que el pronóstico del Super Bowl: se recalcula a medida que cambia la clasificación en vivo.",
-   de:"Die vier Top-Favoriten pro Conference aus demselben Modell mit 8.000 Simulationen wie die Super-Bowl-Prognose — es rechnet neu, sobald sich die Live-Tabelle ändert."},
+   de:"Die vier führenden Teams pro Conference aus demselben Modell mit 8.000 Simulationen wie die Super-Bowl-Prognose — es rechnet neu, sobald sich die Live-Tabelle ändert."},
  fullForecast:{en:"Full forecast →",es:"Pronóstico completo →",de:"Komplette Prognose →"},
  divisionsSub:{en:"{season} season · {week} standings",
    es:"Temporada {season} · posiciones de la {week}",
@@ -522,7 +522,7 @@ const STRINGS={
    de:"Seeds nach aktuellem Tabellenstand: Divisionssieger 1–4, Wild Cards 5–7, die Seeds 1 mit Freilos am Wild-Card-Wochenende und bereits in der Divisional-Runde platziert. Das Bracket folgt dem Live-Playoff-Bild, und sobald Playoff-Spiele angesetzt und gespielt sind, füllen die echten Paarungen und Sieger die Plätze — Wild-Card-Sieger werden in die Divisional-Runde neu gesetzt, dann führen die NFC- und AFC-Championship-Spiele in den Super Bowl in der Mitte. Bis dahin gehört die Simulation dir: Tippe auf ein Team, und es erscheint sofort in der nächsten Runde, Gegner noch offen, falls du ihn noch nicht gewählt hast — die Divisional-Plätze können sich verschieben, während die übrigen Wild-Card-Sieger dazukommen und sich das Reseeding einpendelt. Ziehe ein Team in einen freien Platz auf seiner Conference-Seite, um eigene Paarungen zu bauen. Die Prozentwerte sind die Siegchancen jeder Paarung aus Bilanz und Punktedifferenz."},
  clearBracket:{en:"Clear bracket",es:"Borrar cuadro",de:"Bracket leeren"},
  restoreBracket:{en:"Restore current bracket",es:"Restaurar cuadro actual",de:"Aktuelles Bracket wiederherstellen"},
- autoPicks:{en:"Auto-fill favorites",es:"Rellenar con favoritos",de:"Favoriten automatisch eintragen"},
+ autoPicks:{en:"Auto-fill by forecast",es:"Rellenar según el pronóstico",de:"Nach Prognose ausfüllen"},
  cancel:{en:"Cancel",es:"Cancelar",de:"Abbrechen"},
  slotChosen:{en:"<strong>{label}</strong> slot chosen — now tap a team to place them there.",
    es:"Espacio <strong>{label}</strong> elegido: ahora toca un equipo para colocarlo ahí.",
@@ -688,9 +688,9 @@ const STRINGS={
  forecastSub:{en:"Playoff & Super Bowl LXI probabilities",
    es:"Probabilidades de playoffs y del Super Bowl LXI",
    de:"Playoff- und Super-Bowl-LXI-Wahrscheinlichkeiten"},
- forecastNote:{en:"A Monte Carlo model: each of the 14 teams currently in playoff position is rated on its record and point differential, then the bracket — Wild Card, reseeded Divisional, conference championships, and a neutral-site Super Bowl at SoFi Stadium on Feb 14, 2027 — is simulated 8,000 times, with postseason games already played locked in as results. It's a model estimate from today's standings, not betting odds, and it will swing as the final weeks shake up the seeds.",
-   es:"Un modelo Monte Carlo: cada uno de los 14 equipos actualmente en posición de playoffs se valora según su récord y diferencial de puntos, y luego el cuadro —comodines, ronda divisional reordenada, finales de conferencia y un Super Bowl en sede neutral en el SoFi Stadium el 14 feb. 2027— se simula 8.000 veces, con los partidos de postemporada ya jugados fijados como resultados. Es una estimación del modelo a partir de la clasificación actual, no cuotas de apuestas, y cambiará a medida que las últimas semanas muevan los seeds.",
-   de:"Ein Monte-Carlo-Modell: Jedes der 14 Teams, die aktuell auf einem Playoff-Platz stehen, wird nach Bilanz und Punktedifferenz bewertet, dann wird das Bracket — Wild Card, neu gesetzte Divisional-Runde, Conference Championships und ein Super Bowl an neutralem Ort im SoFi Stadium am 14. Feb. 2027 — 8.000-mal simuliert, wobei bereits gespielte Playoff-Spiele als Ergebnisse feststehen. Es ist eine Modellschätzung auf Basis der aktuellen Tabelle, keine Wettquote, und sie wird sich bewegen, sobald die letzten Wochen die Seeds durcheinanderbringen."},
+ forecastNote:{en:"A Monte Carlo model: each of the 14 teams currently in playoff position is rated on its record and point differential, then the bracket — Wild Card, reseeded Divisional, conference championships, and a neutral-site Super Bowl at SoFi Stadium on Feb 14, 2027 — is simulated 8,000 times, with postseason games already played locked in as results. It's a model estimate from today's standings, not a guarantee of how the season ends, and it will swing as the final weeks shake up the seeds.",
+   es:"Un modelo Monte Carlo: cada uno de los 14 equipos actualmente en posición de playoffs se valora según su récord y diferencial de puntos, y luego el cuadro —comodines, ronda divisional reordenada, finales de conferencia y un Super Bowl en sede neutral en el SoFi Stadium el 14 feb. 2027— se simula 8.000 veces, con los partidos de postemporada ya jugados fijados como resultados. Es una estimación del modelo a partir de la clasificación actual, no una garantía de cómo terminará la temporada, y cambiará a medida que las últimas semanas muevan los seeds.",
+   de:"Ein Monte-Carlo-Modell: Jedes der 14 Teams, die aktuell auf einem Playoff-Platz stehen, wird nach Bilanz und Punktedifferenz bewertet, dann wird das Bracket — Wild Card, neu gesetzte Divisional-Runde, Conference Championships und ein Super Bowl an neutralem Ort im SoFi Stadium am 14. Feb. 2027 — 8.000-mal simuliert, wobei bereits gespielte Playoff-Spiele als Ergebnisse feststehen. Es ist eine Modellschätzung auf Basis der aktuellen Tabelle, keine Garantie für den Saisonverlauf, und sie wird sich bewegen, sobald die letzten Wochen die Seeds durcheinanderbringen."},
  winSb:{en:"Win Super Bowl LXI",es:"Ganar el Super Bowl LXI",de:"Super Bowl LXI gewinnen"},
  winConf:{en:"Win the conference",es:"Ganar la conferencia",de:"Conference gewinnen"},
  rulebookGuide:{en:"Rulebook guide",es:"Guía del reglamento",de:"Regelwerk-Guide"},
@@ -1253,7 +1253,7 @@ function forecastTop4(){
     <div style="text-align:right;margin-top:.6rem">
     <button class="link-btn" data-go="Bracket">${esc(t("fullBracket"))}</button></div></div>`;
 }
-/* Conference-title odds come from the same Monte Carlo run as the Super
+/* Conference-title chances come from the same Monte Carlo run as the Super
    Bowl forecast: confPct is how often each team won its conference
    championship game across the 8,000 simulated brackets. */
 function conferenceForecast(){
@@ -2307,9 +2307,9 @@ function rulebookView(){
    {en:["The basics","<p>Two teams of 11. The field is 100 yards between goal lines with a 10-yard end zone at each end, 53⅓ yards wide. Four 15-minute quarters, a 13-minute halftime, and three timeouts per team per half. The play clock gives the offense 40 seconds between plays (25 after certain stoppages).</p>"],
     es:["Lo básico","<p>Dos equipos de 11. El campo mide 100 yardas entre líneas de gol, con una zona de anotación de 10 yardas en cada extremo, y 53⅓ yardas de ancho. Cuatro cuartos de 15 minutos, un medio tiempo de 13 minutos y tres tiempos fuera por equipo en cada mitad. El reloj de jugada da 40 segundos a la ofensiva entre jugadas (25 tras ciertas detenciones).</p>"],
     de:["Die Grundlagen","<p>Zwei Teams mit je 11 Spielern. Das Feld ist 100 Yards zwischen den Goal Lines lang, mit je 10 Yards Endzone an beiden Enden und 53⅓ Yards breit. Vier Viertel à 15 Minuten, 13 Minuten Halbzeitpause und drei Timeouts pro Team und Halbzeit. Die Play Clock gibt der Offense 40 Sekunden zwischen den Spielzügen (25 nach bestimmten Unterbrechungen).</p>"]},
-   {en:["Downs","<p>The offense gets <strong>four downs to gain 10 yards</strong>. Make it and the chains reset to first down; fail on fourth down and the ball turns over on downs. Most teams punt or try a field goal on fourth down unless the distance is short or the clock demands a gamble.</p>"],
-    es:["Downs (oportunidades)","<p>La ofensiva tiene <strong>cuatro downs para avanzar 10 yardas</strong>. Si lo logra, las cadenas se reinician a primer down; si falla en cuarto down, el balón cambia de manos. La mayoría de los equipos despeja o intenta un gol de campo en cuarto down, salvo que la distancia sea corta o el reloj obligue a arriesgar.</p>"],
-    de:["Downs","<p>Die Offense hat <strong>vier Downs, um 10 Yards zu schaffen</strong>. Gelingt es, beginnt die Serie von vorn mit einem First Down; scheitert sie im vierten Down, wechselt der Ballbesitz. Die meisten Teams punten oder versuchen im vierten Down ein Field Goal, außer die Distanz ist kurz oder die Uhr erzwingt ein Risiko.</p>"]},
+   {en:["Downs","<p>The offense gets <strong>four downs to gain 10 yards</strong>. Make it and the chains reset to first down; fail on fourth down and the ball turns over on downs. Most teams punt or try a field goal on fourth down unless the distance is short or the clock leaves no choice but to go for it.</p>"],
+    es:["Downs (oportunidades)","<p>La ofensiva tiene <strong>cuatro downs para avanzar 10 yardas</strong>. Si lo logra, las cadenas se reinician a primer down; si falla en cuarto down, el balón cambia de manos. La mayoría de los equipos despeja o intenta un gol de campo en cuarto down, salvo que la distancia sea corta o el reloj no deje otra opción que intentarlo.</p>"],
+    de:["Downs","<p>Die Offense hat <strong>vier Downs, um 10 Yards zu schaffen</strong>. Gelingt es, beginnt die Serie von vorn mit einem First Down; scheitert sie im vierten Down, wechselt der Ballbesitz. Die meisten Teams punten oder versuchen im vierten Down ein Field Goal, außer die Distanz ist kurz oder die Uhr lässt keine andere Wahl, als es zu versuchen.</p>"]},
    {en:["Scoring","<ul><li><strong>Touchdown — 6 points.</strong> The ball, in a player's possession, breaks the plane of the goal line.</li><li><strong>Try after a touchdown:</strong> kick from the 15-yard line for <strong>1 point</strong>, or a run/pass play from the 2 for <strong>2 points</strong>.</li><li><strong>Field goal — 3 points</strong>, kicked through the uprights. A miss gives the opponent the ball at the spot of the kick (or its 20, if closer).</li><li><strong>Safety — 2 points</strong> to the defense when the ball carrier is tackled in his own end zone.</li></ul>"],
     es:["Puntuación","<ul><li><strong>Touchdown: 6 puntos.</strong> El balón, en posesión de un jugador, cruza el plano de la línea de gol.</li><li><strong>Intento tras un touchdown:</strong> patada desde la yarda 15 por <strong>1 punto</strong>, o jugada por tierra o pase desde la 2 por <strong>2 puntos</strong>.</li><li><strong>Gol de campo: 3 puntos</strong>, pateado entre los postes. Si falla, el rival recibe el balón en el punto de la patada (o en su yarda 20, si está más cerca).</li><li><strong>Safety: 2 puntos</strong> para la defensiva cuando el portador del balón es tacleado en su propia zona de anotación.</li></ul>"],
     de:["Punkte","<ul><li><strong>Touchdown — 6 Punkte.</strong> Der Ball überquert in Ballbesitz eines Spielers die Ebene der Goal Line.</li><li><strong>Versuch nach einem Touchdown:</strong> Kick von der 15-Yard-Linie für <strong>1 Punkt</strong> oder Lauf-/Passspielzug von der 2 für <strong>2 Punkte</strong>.</li><li><strong>Field Goal — 3 Punkte</strong>, durch die Torstangen gekickt. Geht er daneben, bekommt der Gegner den Ball am Kick-Punkt (oder an seiner 20, falls näher).</li><li><strong>Safety — 2 Punkte</strong> für die Defense, wenn der Ballträger in seiner eigenen Endzone getackelt wird.</li></ul>"]},
