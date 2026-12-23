@@ -102,15 +102,15 @@ nav button.on{background:var(--pill-active-bg);color:var(--pill-active-text);fon
    card in the grid is taller. */
 .card.game-card{display:flex;flex-direction:column}
 /* Card header in two aligned columns: venue name with the city/state
-   right below it on the left; station logo with the weather right below
-   it on the right, the logo's left edge lined up with the weather icon.
-   Explicit grid areas keep that placement when broadcast or weather is
-   missing, and let the venue wrap instead of squeezing the right column. */
+   right below it on the left; station logo/name aligned to the far
+   right with the weather right below it. Explicit grid areas keep
+   that placement when broadcast or weather is missing, and let the
+   venue wrap instead of squeezing the right column. */
 .game-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
   column-gap:1rem;row-gap:.3rem;font-size:.78rem;color:var(--dim);line-height:1.35}
 .game-meta .venue{grid-area:1/1;font-weight:700;color:var(--text)}
 .game-meta .venue-city{grid-area:2/1}
-.game-meta .broadcast{grid-area:1/2;justify-self:start}
+.game-meta .broadcast{grid-area:1/2;justify-self:end;justify-content:flex-end;text-align:right}
 .weather{grid-area:2/2;justify-self:start;display:inline-flex;align-items:center;gap:.35rem;min-width:0}
 .weather svg{width:17px;height:17px;flex-shrink:0}
 .w-sun,.w-cloudSun{color:var(--gold)} .w-cloud,.w-fog,.w-wind{color:var(--dim)}
